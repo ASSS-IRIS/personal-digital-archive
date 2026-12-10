@@ -1,0 +1,303 @@
+
+/* 1. 全局基础设置 */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #f3f1eb;
+    color: #292d2a;
+    font-family: "Microsoft YaHei", sans-serif;
+    line-height: 1.8;
+}
+
+/* 2. 页面主体宽度 */
+header,
+main,
+footer {
+    max-width: 1100px;
+    margin: auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+/* 3. 顶部导航 */
+header {
+    padding-top: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #d8d5cc;
+}
+
+header h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+header p {
+    margin: 0;
+    color: #77796f;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    margin-top: 24px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav a {
+    font-size: 14px;
+    color: #666b63;
+}
+
+a:hover {
+    color: #738575;
+}
+
+/* 4. 首页主视觉 */
+#home {
+    padding-top: 110px;
+    padding-bottom: 110px;
+    border-bottom: 1px solid #d8d5cc;
+}
+
+#home > p:first-child {
+    color: #7c897b;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#home h2 {
+    max-width: 700px;
+    margin: 25px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+#home a {
+    display: inline-block;
+    margin-top: 20px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #7c897b;
+}
+
+/* 5. 内容区 */
+section:not(#home) {
+    padding-top: 65px;
+    padding-bottom: 65px;
+    border-bottom: 1px solid #d8d5cc;
+}
+
+section h2 {
+    margin-bottom: 5px;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+}
+
+section > p:nth-child(2) {
+    color: #85877e;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* 6. 精选作品卡片 */
+article {
+    margin-top: 35px;
+    padding: 30px;
+    background-color: #eae8df;
+    border: 1px solid #dedbd1;
+}
+
+article h3 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+article > p:first-child {
+    color: #7c897b;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+article a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #617565;
+}
+
+/* 7. 网站底部 */
+footer {
+    padding-top: 35px;
+    padding-bottom: 35px;
+    color: #85877e;
+    font-size: 12px;
+}
+
+/* 8. 手机屏幕适配 */
+@media (max-width: 600px) {
+    header,
+    main,
+    footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    #home {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    article {
+        padding: 20px;
+    }
+}
+
+/* 作品分类筛选按钮 */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border: 1px solid #d8d5cc;
+    background: transparent;
+    color: #666b63;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #738575;
+    border-color: #738575;
+    color: #ffffff;
+}
+
+.work-card {
+    transition: opacity 0.2s ease;
+}
+
+/* 关于档案馆 */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 40px;
+}
+
+.about-intro h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.about-intro p {
+    color: #686d65;
+    font-size: 14px;
+}
+
+.about-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.about-item {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #d8d5cc;
+}
+
+.about-item span {
+    color: #7c897b;
+    font-family: Georgia, serif;
+}
+
+.about-item h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.about-item p {
+    margin: 5px 0 0;
+    color: #77796f;
+    font-size: 13px;
+}
+
+/* 联系方式 */
+#contact {
+    padding-bottom: 90px;
+}
+
+#contact > p {
+    color: #686d65;
+}
+
+/* 手机屏幕适配 */
+@media (max-width: 700px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+/* 返回顶部按钮 */
+#back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid #d8d5cc;
+    background-color: #eae8df;
+    color: #292d2a;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+/* 显示按钮 */
+#back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#back-to-top:hover {
+    background-color: #738575;
+    color: white;
+}

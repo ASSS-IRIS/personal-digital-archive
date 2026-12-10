@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="个人数字档案馆，记录新闻专题、AIGC创作、技术实验与研究实践。">
+    <title>个人数字档案馆 | Personal Digital Archive</title>
+    <link rel="stylesheet" href="css/style.css">  
+</head>
+
+<body>
+
+    <!-- 网站顶部导航 -->
+    <header>
+        <h1>个人数字档案馆</h1>
+        <p>PERSONAL DIGITAL ARCHIVE</p>
+
+        <nav>
+    <a href="#home">首页</a>
+    <a href="#works">作品索引</a>
+    <a href="#about">关于档案馆</a>
+    <a href="#contact">联系方式</a>
+</nav>
+    </header>
+
+    <!-- 首页主视觉 -->
+    <main>
+
+        <section id="home">
+            <p>PERSONAL COLLECTION · 2026</p>
+
+            <h2>记录创作，探索数字世界。</h2>
+
+            <p>
+                这里是我的个人数字档案馆，
+                用于收录新闻专题、AIGC创作、
+                技术实验与研究实践。
+            </p>
+
+            <a href="#works">浏览作品 ↓</a>
+        </section>
+
+
+<!-- 作品索引 -->
+<section id="works">
+<div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">全部作品</button>
+    <button class="filter-btn" data-filter="news">新闻专题</button>
+    <button class="filter-btn" data-filter="aigc">AIGC创作</button>
+    <button class="filter-btn" data-filter="tech">技术实验</button>
+    <button class="filter-btn" data-filter="research">研究与实践</button>
+</div>
+    <h2>作品索引</h2>
+    <p>ARCHIVE INDEX</p>
+
+    <!-- 分类 01 -->
+   <article class="work-card" data-category="news">
+        <p>01 / NEWS PROJECTS</p>
+        <h3>新闻专题</h3>
+        <p>
+            记录新闻策划、专题报道与数字化叙事作品。
+        </p>
+        <a href="projects/diplomacy-2026.html">
+            中国外交2026 →
+        </a>
+    </article>
+
+    <!-- 分类 02 -->
+   <article class="work-card" data-category="aigc">
+        <p>02 / AIGC CREATION</p>
+        <h3>AIGC创作</h3>
+        <p>
+            收录人工智能辅助创作的视觉设计、
+            图片与视频作品。
+        </p>
+        <p>作品持续更新中。</p>
+    </article>
+
+    <!-- 分类 03 -->
+     <article class="work-card" data-category="tech">
+        <p>03 / TECHNICAL EXPERIMENTS</p>
+        <h3>技术实验</h3>
+        <p>
+            记录前端开发、交互设计、
+            AI工具与技术工作流实验。
+        </p>
+        <p>作品持续更新中。</p>
+    </article>
+
+    <!-- 分类 04 -->
+    <article class="work-card" data-category="research">
+        <p>04 / RESEARCH & PRACTICE</p>
+        <h3>研究与实践</h3>
+        <p>
+            收录学术研究、课程实践、
+            调查报告与其他研究成果。
+        </p>
+        <p>作品持续更新中。</p>
+    </article>
+
+</section>
+
+
+
+<!-- 关于档案馆 -->
+<section id="about">
+
+    <p>ABOUT THE ARCHIVE</p>
+
+    <h2>关于档案馆</h2>
+
+    <div class="about-content">
+
+        <div class="about-intro">
+            <h3>让每一次创作，都留下记录。</h3>
+
+            <p>
+                这是一个持续建设中的个人数字作品档案馆，
+                用于记录学习、创作、研究与技术实践。
+            </p>
+
+            <p>
+                我希望通过文字、影像、交互设计与数字技术，
+                探索信息表达的更多可能性。
+            </p>
+        </div>
+
+        <div class="about-details">
+
+            <div class="about-item">
+                <span>01</span>
+                <div>
+                    <h4>新闻与传播</h4>
+                    <p>专题策划、新闻表达与数字叙事。</p>
+                </div>
+            </div>
+
+            <div class="about-item">
+                <span>02</span>
+                <div>
+                    <h4>数字创作</h4>
+                    <p>AIGC视觉设计与多媒体内容制作。</p>
+                </div>
+            </div>
+
+            <div class="about-item">
+                <span>03</span>
+                <div>
+                    <h4>技术探索</h4>
+                    <p>前端开发、交互设计与人工智能工具。</p>
+                </div>
+            </div>
+
+            <div class="about-item">
+                <span>04</span>
+                <div>
+                    <h4>研究实践</h4>
+                    <p>学术研究、课程项目与社会实践。</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 联系方式 -->
+<section id="contact">
+
+    <p>CONTACT</p>
+
+    <h2>保持联系</h2>
+
+    <p>
+        欢迎交流作品、创意与技术实践。
+    </p>
+
+    <p>
+        联系方式将在后续更新。
+    </p>
+
+</section>
+
+    </main>
+<!-- 返回顶部按钮 -->
+<button id="back-to-top" aria-label="返回顶部">
+    ↑
+</button>
+    <!-- 网站底部 -->
+    <footer>
+        <p>PERSONAL DIGITAL ARCHIVE</p>
+        <p>© 2026 Personal Archive. All rights reserved.</p>
+    </footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
