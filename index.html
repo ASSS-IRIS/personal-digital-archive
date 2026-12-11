@@ -43,63 +43,132 @@
 
 
 <!-- 作品索引 -->
-<section id="works">
-<div class="filter-buttons">
-    <button class="filter-btn active" data-filter="all">全部作品</button>
-    <button class="filter-btn" data-filter="news">新闻专题</button>
-    <button class="filter-btn" data-filter="aigc">AIGC创作</button>
-    <button class="filter-btn" data-filter="tech">技术实验</button>
-    <button class="filter-btn" data-filter="research">研究与实践</button>
-</div>
-    <h2>作品索引</h2>
-    <p>ARCHIVE INDEX</p>
+<section id="works" class="works-section">
 
-    <!-- 分类 01 -->
-   <article class="work-card" data-category="news">
-        <p>01 / NEWS PROJECTS</p>
-        <h3>新闻专题</h3>
-        <p>
-            记录新闻策划、专题报道与数字化叙事作品。
+    <!-- 栏目标题 -->
+    <div class="section-heading">
+        <p class="section-eyebrow">ARCHIVE INDEX · 作品目录</p>
+        <h2>档案分类</h2>
+        <p class="section-description">
+            从不同领域出发，探索、记录与收藏每一次创作。
         </p>
-        <a href="projects/diplomacy-2026.html">
-            中国外交2026 →
-        </a>
-    </article>
+    </div>
 
-    <!-- 分类 02 -->
-   <article class="work-card" data-category="aigc">
-        <p>02 / AIGC CREATION</p>
-        <h3>AIGC创作</h3>
-        <p>
-            收录人工智能辅助创作的视觉设计、
-            图片与视频作品。
-        </p>
-        <p>作品持续更新中。</p>
-    </article>
+    <!-- 分类筛选 -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">全部档案</button>
+        <button class="filter-btn" data-filter="news">新闻专题</button>
+        <button class="filter-btn" data-filter="aigc">AIGC创作</button>
+        <button class="filter-btn" data-filter="tech">技术实验</button>
+        <button class="filter-btn" data-filter="research">研究与实践</button>
+    </div>
 
-    <!-- 分类 03 -->
-     <article class="work-card" data-category="tech">
-        <p>03 / TECHNICAL EXPERIMENTS</p>
-        <h3>技术实验</h3>
-        <p>
-            记录前端开发、交互设计、
-            AI工具与技术工作流实验。
-        </p>
-        <p>作品持续更新中。</p>
-    </article>
+    <!-- 档案分类单元 -->
+    <div class="works-grid">
 
-    <!-- 分类 04 -->
-    <article class="work-card" data-category="research">
-        <p>04 / RESEARCH & PRACTICE</p>
-        <h3>研究与实践</h3>
-        <p>
-            收录学术研究、课程实践、
-            调查报告与其他研究成果。
-        </p>
-        <p>作品持续更新中。</p>
-    </article>
+        <!-- 01 新闻专题 -->
+        <article class="work-card" data-category="news">
+
+            <div class="work-card-top">
+                <span class="work-number">01</span>
+                <span class="work-type">NEWS PROJECTS</span>
+            </div>
+
+            <div class="work-card-content">
+                <h3>新闻专题</h3>
+                <p>
+                    记录新闻策划、专题报道与数字化叙事作品。
+                </p>
+            </div>
+
+            <div class="work-card-bottom">
+                <span>COLLECTION · 01</span>
+                <a href="projects/diplomacy-2026.html">
+                    中国外交2026 <span>↗</span>
+                </a>
+            </div>
+
+        </article>
+
+        <!-- 02 AIGC创作 -->
+        <article class="work-card" data-category="aigc">
+
+            <div class="work-card-top">
+                <span class="work-number">02</span>
+                <span class="work-type">AIGC CREATION</span>
+            </div>
+
+            <div class="work-card-content">
+                <h3>AIGC创作</h3>
+                <p>
+                    收录人工智能辅助创作的视觉设计、
+                    图片与视频作品。
+                </p>
+            </div>
+
+            <div class="work-card-bottom">
+                <span>COLLECTION · 02</span>
+                <span class="work-status">持续收录中</span>
+            </div>
+
+        </article>
+
+        <!-- 03 技术实验 -->
+        <article class="work-card" data-category="tech">
+
+            <div class="work-card-top">
+                <span class="work-number">03</span>
+                <span class="work-type">TECH EXPERIMENTS</span>
+            </div>
+
+            <div class="work-card-content">
+                <h3>技术实验</h3>
+                <p>
+                    记录前端开发、交互设计、
+                    AI工具与技术工作流实验。
+                </p>
+            </div>
+
+            <div class="work-card-bottom">
+                <span>COLLECTION · 03</span>
+                <span class="work-status">持续收录中</span>
+            </div>
+
+        </article>
+
+        <!-- 04 研究与实践 -->
+        <article class="work-card" data-category="research">
+
+            <div class="work-card-top">
+                <span class="work-number">04</span>
+                <span class="work-type">RESEARCH & PRACTICE</span>
+            </div>
+
+            <div class="work-card-content">
+                <h3>研究与实践</h3>
+                <p>
+                    收录学术研究、课程实践、
+                    调查报告与其他研究成果。
+                </p>
+            </div>
+
+            <div class="work-card-bottom">
+                <span>COLLECTION · 04</span>
+                <span class="work-status">持续收录中</span>
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- 索引底部信息 -->
+    <div class="works-footer">
+        <span>PERSONAL DIGITAL ARCHIVE</span>
+        <span>END OF INDEX — 2026</span>
+    </div>
 
 </section>
+
 
 
 
