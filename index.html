@@ -2,268 +2,764 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="个人数字档案馆，记录新闻专题、AIGC创作、技术实验与研究实践。">
-    <title>个人数字档案馆 | Personal Digital Archive</title>
-    <link rel="stylesheet" href="css/style.css">  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="个人数字档案馆，记录新闻专题、AIGC创作、技术实验、研究实践与学习记录。">
+  <meta name="theme-color" content="#242722">
+  <title>个人数字档案馆 | Personal Digital Archive</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- 网站顶部导航 -->
-    <header>
-        <h1>个人数字档案馆</h1>
-        <p>PERSONAL DIGITAL ARCHIVE</p>
+  <!-- ==============================
+       顶部导航
+  ============================== -->
+  <header class="site-header" id="top">
 
-        <nav>
-    <a href="#home">首页</a>
-    <a href="#works">作品索引</a>
-    <a href="#about">关于档案馆</a>
-    <a href="#contact">联系方式</a>
-</nav>
-    </header>
+    <a class="brand" href="#home">
+      <span class="brand-mark">A</span>
+      <span class="brand-copy">
+        <strong>个人数字档案馆</strong>
+        <small>PERSONAL DIGITAL ARCHIVE</small>
+      </span>
+    </a>
 
-    <!-- 首页主视觉 -->
-    <main>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#home" class="nav-link active">首页</a>
+      <a href="#works" class="nav-link">档案索引</a>
+      <a href="#about" class="nav-link">关于</a>
+      <a href="#contact" class="nav-link">联系</a>
+    </nav>
 
-        <section id="home">
-            <p>PERSONAL COLLECTION · 2026</p>
+    <div class="header-status">
+      <span></span>
+      ARCHIVE ONLINE
+    </div>
 
-            <h2>记录创作，探索数字世界。</h2>
-
-            <p>
-                这里是我的个人数字档案馆，
-                用于收录新闻专题、AIGC创作、
-                技术实验与研究实践。
-            </p>
-
-            <a href="#works">浏览作品 ↓</a>
-        </section>
+  </header>
 
 
-<!-- 作品索引 -->
-<section id="works" class="works-section">
+  <main>
 
-    <!-- 栏目标题 -->
-    <div class="section-heading">
-        <p class="section-eyebrow">ARCHIVE INDEX · 作品目录</p>
-        <h2>档案分类</h2>
-        <p class="section-description">
-            从不同领域出发，探索、记录与收藏每一次创作。
+    <!-- ==============================
+         首页主视觉
+    ============================== -->
+    <section id="home" class="hero page-section">
+
+      <div class="hero-main">
+
+        <p class="hero-eyebrow">
+          A PERSONAL COLLECTION · EST. 2026
         </p>
-    </div>
 
-    <!-- 分类筛选 -->
-    <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">全部档案</button>
-        <button class="filter-btn" data-filter="news">新闻专题</button>
-        <button class="filter-btn" data-filter="aigc">AIGC创作</button>
-        <button class="filter-btn" data-filter="tech">技术实验</button>
-        <button class="filter-btn" data-filter="research">研究与实践</button>
-    </div>
+        <h1>
+          记录思考，<br>
+          <em>保存创造。</em>
+        </h1>
 
-    <!-- 档案分类单元 -->
-    <div class="works-grid">
+        <p class="hero-description">
+          一个持续生长的个人数字档案馆。收录新闻专题、数字创作、
+          技术实验、研究实践与学习过程，让每一次探索都留下可回溯的痕迹。
+        </p>
 
-        <!-- 01 新闻专题 -->
-        <article class="work-card" data-category="news">
+        <div class="hero-actions">
+          <a class="hero-primary" href="#works">
+            浏览档案 <span>↗</span>
+          </a>
 
-            <div class="work-card-top">
-                <span class="work-number">01</span>
-                <span class="work-type">NEWS PROJECTS</span>
-            </div>
+          <a class="hero-secondary" href="#about">
+            了解档案馆
+          </a>
+        </div>
 
-            <div class="work-card-content">
-                <h3>新闻专题</h3>
-                <p>
-                    记录新闻策划、专题报道与数字化叙事作品。
-                </p>
-            </div>
-
-            <div class="work-card-bottom">
-                <span>COLLECTION · 01</span>
-                <a href="projects/diplomacy-2026.html">
-                    中国外交2026 <span>↗</span>
-                </a>
-            </div>
-
-        </article>
-
-        <!-- 02 AIGC创作 -->
-        <article class="work-card" data-category="aigc">
-
-            <div class="work-card-top">
-                <span class="work-number">02</span>
-                <span class="work-type">AIGC CREATION</span>
-            </div>
-
-            <div class="work-card-content">
-                <h3>AIGC创作</h3>
-                <p>
-                    收录人工智能辅助创作的视觉设计、
-                    图片与视频作品。
-                </p>
-            </div>
-
-            <div class="work-card-bottom">
-                <span>COLLECTION · 02</span>
-                <span class="work-status">持续收录中</span>
-            </div>
-
-        </article>
-
-        <!-- 03 技术实验 -->
-        <article class="work-card" data-category="tech">
-
-            <div class="work-card-top">
-                <span class="work-number">03</span>
-                <span class="work-type">TECH EXPERIMENTS</span>
-            </div>
-
-            <div class="work-card-content">
-                <h3>技术实验</h3>
-                <p>
-                    记录前端开发、交互设计、
-                    AI工具与技术工作流实验。
-                </p>
-            </div>
-
-            <div class="work-card-bottom">
-                <span>COLLECTION · 03</span>
-                <span class="work-status">持续收录中</span>
-            </div>
-
-        </article>
-
-        <!-- 04 研究与实践 -->
-        <article class="work-card" data-category="research">
-
-            <div class="work-card-top">
-                <span class="work-number">04</span>
-                <span class="work-type">RESEARCH & PRACTICE</span>
-            </div>
-
-            <div class="work-card-content">
-                <h3>研究与实践</h3>
-                <p>
-                    收录学术研究、课程实践、
-                    调查报告与其他研究成果。
-                </p>
-            </div>
-
-            <div class="work-card-bottom">
-                <span>COLLECTION · 04</span>
-                <span class="work-status">持续收录中</span>
-            </div>
-
-        </article>
-
-    </div>
-
-    <!-- 索引底部信息 -->
-    <div class="works-footer">
-        <span>PERSONAL DIGITAL ARCHIVE</span>
-        <span>END OF INDEX — 2026</span>
-    </div>
-
-</section>
+      </div>
 
 
+      <aside class="hero-aside">
+
+        <div class="archive-stamp">
+          <span>PERSONAL</span>
+          <strong>ARCHIVE</strong>
+          <span>COLLECTION · 2026</span>
+        </div>
+
+        <div class="archive-meta">
+
+          <div class="archive-meta-item">
+            <span>COLLECTIONS</span>
+            <strong>05 个档案分类</strong>
+          </div>
+
+          <div class="archive-meta-item">
+            <span>LOCATION</span>
+            <strong>31° N / 121° E</strong>
+          </div>
+
+          <div class="archive-meta-item">
+            <span>STATUS</span>
+            <strong>持续更新中</strong>
+          </div>
+
+        </div>
+
+      </aside>
+
+    </section>
 
 
-<!-- 关于档案馆 -->
-<section id="about">
+    <!-- ==============================
+         档案索引
+    ============================== -->
+    <section id="works" class="works-section page-section">
 
-    <p>ABOUT THE ARCHIVE</p>
+      <div class="section-heading">
 
-    <h2>关于档案馆</h2>
+        <div>
+          <p class="section-eyebrow">THE COLLECTION</p>
+          <h2>档案索引</h2>
+          <p class="section-description">
+            沿着分类，进入不同的创作与研究现场。
+          </p>
+        </div>
 
-    <div class="about-content">
+        <div class="section-count">
+          <strong>05</strong>
+          <span>COLLECTIONS<br>IN ARCHIVE</span>
+        </div>
+
+      </div>
+
+
+      <!-- 分类筛选 -->
+      <div class="filter-buttons" role="group" aria-label="筛选档案分类">
+
+        <button
+          class="filter-btn active"
+          type="button"
+          data-filter="all"
+          aria-pressed="true">
+          全部档案 <span>05</span>
+        </button>
+
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="news"
+          aria-pressed="false">
+          新闻专题
+        </button>
+
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="aigc"
+          aria-pressed="false">
+          AIGC 创作
+        </button>
+
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="tech"
+          aria-pressed="false">
+          技术实验
+        </button>
+
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="research"
+          aria-pressed="false">
+          研究与实践
+        </button>
+
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="learning"
+          aria-pressed="false">
+          学习记录
+        </button>
+
+      </div>
+
+
+      <!-- ==============================
+           3D 档案盒展示区
+      ============================== -->
+      <div class="archive-scene" id="archive-scene">
+
+        <div class="archive-shelf">
+
+          <div class="archive-shelf-label">
+            <span>PERSONAL COLLECTION</span>
+            <span>ARCHIVE SERIES / 2026</span>
+          </div>
+
+
+          <!-- 档案盒陈列区 -->
+          <div class="archive-display" id="archive-display">
+
+
+            <!-- ==============================
+                 01 新闻专题
+            ============================== -->
+            <article class="archive-item" data-category="news">
+
+              <!-- 档案盒：独立点击区域 -->
+              <button
+                class="archive-box-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="archive-detail-news"
+                aria-label="打开新闻专题档案">
+
+                <div class="archive-box-3d" aria-hidden="true">
+
+                  <div class="archive-box-lid"></div>
+                  <div class="archive-box-side"></div>
+
+                  <div class="archive-box-front">
+                    <div class="archive-box-index">01</div>
+                    <div class="archive-box-symbol">刊</div>
+                    <div class="archive-box-name">新闻专题</div>
+                    <div class="archive-box-en">NEWS & JOURNALISM</div>
+                    <div class="archive-box-rule"></div>
+
+                    <div class="archive-box-meta">
+                      <span>专题策划</span>
+                      <span>01 / 05</span>
+                    </div>
+                  </div>
+
+                  <div class="archive-box-depth"></div>
+
+                </div>
+
+              </button>
+
+
+              <!-- 档案内容：与档案盒分离 -->
+              <section
+                class="archive-item-detail"
+                id="archive-detail-news"
+                aria-label="新闻专题档案内容">
+
+                <div class="detail-header">
+                  <span class="detail-label">ARCHIVE 01 / NEWS</span>
+                  <h3>新闻专题</h3>
+                  <p>
+                    记录专题策划、新闻报道与数据可视化作品，
+                    整理重要议题及其背景脉络。
+                  </p>
+                </div>
+
+
+                <!-- 项目列表 -->
+                <div class="detail-project-section">
+
+                  <div class="detail-project-heading">
+                    <span>PROJECT INDEX</span>
+                    <span>01 PROJECT</span>
+                  </div>
+
+                  <div class="detail-projects">
+
+                    <a
+                      class="detail-project-card"
+                      href="projects/diplomacy-2026.html">
+
+                      <span class="project-number">PROJECT 01</span>
+
+                      <span class="project-title">
+                        中国外交 2026
+                      </span>
+
+                      <span class="project-description">
+                        年度外交活动交互专题
+                      </span>
+
+                      <span class="project-enter">
+                        进入专题 ↗
+                      </span>
+
+                    </a>
+
+                  </div>
+
+                </div>
+
+                <div class="detail-status">
+                  NEWS COLLECTION
+                </div>
+
+              </section>
+
+            </article>
+
+
+            <!-- ==============================
+                 02 AIGC 创作
+            ============================== -->
+            <article class="archive-item" data-category="aigc">
+
+              <button
+                class="archive-box-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="archive-detail-aigc"
+                aria-label="打开 AIGC 创作档案">
+
+                <div class="archive-box-3d" aria-hidden="true">
+
+                  <div class="archive-box-lid"></div>
+                  <div class="archive-box-side"></div>
+
+                  <div class="archive-box-front">
+                    <div class="archive-box-index">02</div>
+                    <div class="archive-box-symbol">艺</div>
+                    <div class="archive-box-name">AIGC 创作</div>
+                    <div class="archive-box-en">GENERATIVE CREATION</div>
+                    <div class="archive-box-rule"></div>
+
+                    <div class="archive-box-meta">
+                      <span>视觉与创意</span>
+                      <span>02 / 05</span>
+                    </div>
+                  </div>
+
+                  <div class="archive-box-depth"></div>
+
+                </div>
+
+              </button>
+
+
+              <section
+                class="archive-item-detail"
+                id="archive-detail-aigc"
+                aria-label="AIGC 创作档案内容">
+
+                <div class="detail-header">
+                  <span class="detail-label">ARCHIVE 02 / AIGC</span>
+                  <h3>AIGC 创作</h3>
+                  <p>
+                    收录 AI 图像、视频、视觉设计与数字内容创作，
+                    记录从创意构思到作品呈现的过程。
+                  </p>
+                </div>
+
+                <div class="detail-project-section">
+
+                  <div class="detail-project-heading">
+                    <span>PROJECT INDEX</span>
+                    <span>COMING SOON</span>
+                  </div>
+
+                  <div class="detail-empty">
+                    暂无收录项目
+                  </div>
+
+                </div>
+
+                <div class="detail-status">
+                  CREATIVE COLLECTION
+                </div>
+
+              </section>
+
+            </article>
+
+
+            <!-- ==============================
+                 03 技术实验
+            ============================== -->
+            <article class="archive-item" data-category="tech">
+
+              <button
+                class="archive-box-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="archive-detail-tech"
+                aria-label="打开技术实验档案">
+
+                <div class="archive-box-3d" aria-hidden="true">
+
+                  <div class="archive-box-lid"></div>
+                  <div class="archive-box-side"></div>
+
+                  <div class="archive-box-front">
+                    <div class="archive-box-index">03</div>
+                    <div class="archive-box-symbol">技</div>
+                    <div class="archive-box-name">技术实验</div>
+                    <div class="archive-box-en">TECH EXPERIMENTS</div>
+                    <div class="archive-box-rule"></div>
+
+                    <div class="archive-box-meta">
+                      <span>开发与测试</span>
+                      <span>03 / 05</span>
+                    </div>
+                  </div>
+
+                  <div class="archive-box-depth"></div>
+
+                </div>
+
+              </button>
+
+
+              <section
+                class="archive-item-detail"
+                id="archive-detail-tech"
+                aria-label="技术实验档案内容">
+
+                <div class="detail-header">
+                  <span class="detail-label">ARCHIVE 03 / TECH</span>
+                  <h3>技术实验</h3>
+                  <p>
+                    记录程序开发、AI 工具部署、交互设计与技术测试，
+                    保留实验过程和阶段性成果。
+                  </p>
+                </div>
+
+                <div class="detail-project-section">
+
+                  <div class="detail-project-heading">
+                    <span>PROJECT INDEX</span>
+                    <span>COMING SOON</span>
+                  </div>
+
+                  <div class="detail-empty">
+                    暂无收录项目
+                  </div>
+
+                </div>
+
+                <div class="detail-status">
+                  TECHNICAL COLLECTION
+                </div>
+
+              </section>
+
+            </article>
+
+
+            <!-- ==============================
+                 04 研究与实践
+            ============================== -->
+            <article class="archive-item" data-category="research">
+
+              <button
+                class="archive-box-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="archive-detail-research"
+                aria-label="打开研究与实践档案">
+
+                <div class="archive-box-3d" aria-hidden="true">
+
+                  <div class="archive-box-lid"></div>
+                  <div class="archive-box-side"></div>
+
+                  <div class="archive-box-front">
+                    <div class="archive-box-index">04</div>
+                    <div class="archive-box-symbol">研</div>
+                    <div class="archive-box-name">研究与实践</div>
+                    <div class="archive-box-en">RESEARCH & PRACTICE</div>
+                    <div class="archive-box-rule"></div>
+
+                    <div class="archive-box-meta">
+                      <span>研究与分析</span>
+                      <span>04 / 05</span>
+                    </div>
+                  </div>
+
+                  <div class="archive-box-depth"></div>
+
+                </div>
+
+              </button>
+
+
+              <section
+                class="archive-item-detail"
+                id="archive-detail-research"
+                aria-label="研究与实践档案内容">
+
+                <div class="detail-header">
+                  <span class="detail-label">ARCHIVE 04 / RESEARCH</span>
+                  <h3>研究与实践</h3>
+                  <p>
+                    整理文献研究、专题分析、实验数据与课程实践，
+                    呈现问题探索和研究过程。
+                  </p>
+                </div>
+
+                <div class="detail-project-section">
+
+                  <div class="detail-project-heading">
+                    <span>PROJECT INDEX</span>
+                    <span>COMING SOON</span>
+                  </div>
+
+                  <div class="detail-empty">
+                    暂无收录项目
+                  </div>
+
+                </div>
+
+                <div class="detail-status">
+                  RESEARCH COLLECTION
+                </div>
+
+              </section>
+
+            </article>
+
+
+            <!-- ==============================
+                 05 学习记录
+            ============================== -->
+            <article class="archive-item" data-category="learning">
+
+              <button
+                class="archive-box-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="archive-detail-learning"
+                aria-label="打开学习记录档案">
+
+                <div class="archive-box-3d" aria-hidden="true">
+
+                  <div class="archive-box-lid"></div>
+                  <div class="archive-box-side"></div>
+
+                  <div class="archive-box-front">
+                    <div class="archive-box-index">05</div>
+                    <div class="archive-box-symbol">学</div>
+                    <div class="archive-box-name">学习记录</div>
+                    <div class="archive-box-en">LEARNING NOTES</div>
+                    <div class="archive-box-rule"></div>
+
+                    <div class="archive-box-meta">
+                      <span>知识与成长</span>
+                      <span>05 / 05</span>
+                    </div>
+                  </div>
+
+                  <div class="archive-box-depth"></div>
+
+                </div>
+
+              </button>
+
+
+              <section
+                class="archive-item-detail"
+                id="archive-detail-learning"
+                aria-label="学习记录档案内容">
+
+                <div class="detail-header">
+                  <span class="detail-label">ARCHIVE 05 / LEARNING</span>
+                  <h3>学习记录</h3>
+                  <p>
+                    保存课程学习、知识整理、技能训练与阶段性总结，
+                    形成持续更新的个人知识档案。
+                  </p>
+                </div>
+
+                <div class="detail-project-section">
+
+                  <div class="detail-project-heading">
+                    <span>PROJECT INDEX</span>
+                    <span>COMING SOON</span>
+                  </div>
+
+                  <div class="detail-empty">
+                    暂无收录项目
+                  </div>
+
+                </div>
+
+                <div class="detail-status">
+                  LEARNING COLLECTION
+                </div>
+
+              </section>
+
+            </article>
+
+
+          </div>
+          <!-- 档案盒陈列区结束 -->
+
+
+          <div class="archive-shelf-bottom">
+            <span>THE PERSONAL ARCHIVE</span>
+            <span>FIVE COLLECTIONS</span>
+          </div>
+
+        </div>
+
+
+        <!-- 交互提示 -->
+        <p class="archive-interaction-hint">
+          MOVE TO EXPLORE
+          <i></i>
+          CLICK TO OPEN
+          <i></i>
+          ESC TO CLOSE
+        </p>
+
+        <p
+          class="selection-status"
+          id="archive-selection-status"
+          aria-live="polite">
+          选择一只档案盒，开启对应档案
+        </p>
+
+      </div>
+      <!-- 3D 档案盒展示区结束 -->
+
+
+      <div class="works-footer">
+        <span>END OF CURRENT INDEX</span>
+        <span>MORE FILES WILL BE ADDED</span>
+      </div>
+
+    </section>
+
+
+    <!-- ==============================
+         关于档案馆
+    ============================== -->
+    <section id="about" class="about-section page-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="section-eyebrow">ABOUT THE ARCHIVE</p>
+          <h2>关于档案馆</h2>
+          <p class="section-description">
+            一个记录实践、积累经验与保存思考的个人空间。
+          </p>
+        </div>
+      </div>
+
+
+      <div class="about-content">
 
         <div class="about-intro">
-            <h3>让每一次创作，都留下记录。</h3>
 
-            <p>
-                这是一个持续建设中的个人数字作品档案馆，
-                用于记录学习、创作、研究与技术实践。
-            </p>
+          <h3>让过程留下痕迹。</h3>
 
-            <p>
-                我希望通过文字、影像、交互设计与数字技术，
-                探索信息表达的更多可能性。
-            </p>
+          <p>
+            这里不仅展示完成的作品，也记录从问题、构思、尝试到修正的过程。
+            档案馆将不同领域的探索分类保存，让零散的实践逐渐形成可追溯的知识与作品体系。
+          </p>
+
+          <p>
+            内容会随着学习与创作持续更新。
+          </p>
+
         </div>
+
 
         <div class="about-details">
 
-            <div class="about-item">
-                <span>01</span>
-                <div>
-                    <h4>新闻与传播</h4>
-                    <p>专题策划、新闻表达与数字叙事。</p>
-                </div>
+          <div class="about-item">
+            <span>01</span>
+            <div>
+              <h4>新闻与传播</h4>
+              <p>新闻专题、议题策划与可视化叙事。</p>
             </div>
+          </div>
 
-            <div class="about-item">
-                <span>02</span>
-                <div>
-                    <h4>数字创作</h4>
-                    <p>AIGC视觉设计与多媒体内容制作。</p>
-                </div>
+          <div class="about-item">
+            <span>02</span>
+            <div>
+              <h4>数字创作</h4>
+              <p>AIGC 图像、视频与视觉表达。</p>
             </div>
+          </div>
 
-            <div class="about-item">
-                <span>03</span>
-                <div>
-                    <h4>技术探索</h4>
-                    <p>前端开发、交互设计与人工智能工具。</p>
-                </div>
+          <div class="about-item">
+            <span>03</span>
+            <div>
+              <h4>技术探索</h4>
+              <p>代码实践、AI 工具与工作流实验。</p>
             </div>
+          </div>
 
-            <div class="about-item">
-                <span>04</span>
-                <div>
-                    <h4>研究实践</h4>
-                    <p>学术研究、课程项目与社会实践。</p>
-                </div>
+          <div class="about-item">
+            <span>04</span>
+            <div>
+              <h4>研究实践</h4>
+              <p>研究项目、调查报告与课程实践成果。</p>
             </div>
+          </div>
+
+          <div class="about-item">
+            <span>05</span>
+            <div>
+              <h4>学习成长</h4>
+              <p>课程笔记、阅读积累、技能训练与阶段复盘。</p>
+            </div>
+          </div>
 
         </div>
 
-    </div>
+      </div>
 
-</section>
+    </section>
 
 
-<!-- 联系方式 -->
-<section id="contact">
+    <!-- ==============================
+         联系方式
+    ============================== -->
+    <section id="contact" class="contact-section page-section">
 
-    <p>CONTACT</p>
+      <p class="section-eyebrow">GET IN TOUCH</p>
 
-    <h2>保持联系</h2>
+      <h2>保持联系</h2>
 
-    <p>
-        欢迎交流作品、创意与技术实践。
-    </p>
+      <p>
+        如果你对这里的项目、创作或技术实验感兴趣，欢迎交流。
+      </p>
 
-    <p>
-        联系方式将在后续更新。
-    </p>
+      <a class="contact-link" href="mailto:hello@example.com">
+        hello@example.com ↗
+      </a>
 
-</section>
+      <small class="contact-note">
+        请将示例邮箱替换为你实际使用的联系邮箱。
+      </small>
 
-    </main>
-<!-- 返回顶部按钮 -->
-<button id="back-to-top" aria-label="返回顶部">
+    </section>
+
+  </main>
+
+
+  <!-- ==============================
+       页脚
+  ============================== -->
+  <footer class="site-footer">
+    <span>© 2026 PERSONAL DIGITAL ARCHIVE</span>
+    <span>BUILT TO RECORD · MADE TO EXPLORE</span>
+  </footer>
+
+
+  <!-- 返回顶部 -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="返回顶部">
     ↑
-</button>
-    <!-- 网站底部 -->
-    <footer>
-        <p>PERSONAL DIGITAL ARCHIVE</p>
-        <p>© 2026 Personal Archive. All rights reserved.</p>
-    </footer>
+  </button>
 
-<script src="js/main.js"></script>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+
 </body>
 </html>
