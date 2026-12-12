@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>2026：中国外交的十二个月 · 融媒体交互 Demo</title>
+<script>
+/* 日/夜模式预置：首帧绘制前读取本地偏好，避免闪换 */
+try {
+  var m = localStorage.getItem("demo-mode");
+  if (m === "day" || m === "night") {
+    document.documentElement.setAttribute("data-mode", m);
+  }
+} catch (e) {}
+</script>
+<style>/* ================= 日 / 夜 模式令牌（仿纸日间为默认，新闻属性优先） ================= */
+:root, [data-mode="day"]{
+  --vh:1vh;
+  --bg:#f6f1e5; --bg-2:#efe8d7; --paper:#faf7ee;
+  --ink:#2b2517; --ink-2:rgba(43,37,23,.74); --ink-3:rgba(43,37,23,.48);
+  --line:rgba(90,74,44,.24); --line-strong:rgba(90,74,44,.5);
+  --accent:#b03a2e; --accent-2:#3e5c8f; --accent-soft:rgba(176,58,46,.1);
+  --gold:#9a6a1f;
+  --zone-near:#a8702a; --zone-major:#3e5c8f; --zone-south:#8a6a2a; --zone-multi:#3f8557;
+  --ocean:#cfe2f2; --land-untinted:#e3dac2;
+  --coast:rgba(96,74,40,.55); --grid:rgba(96,74,40,.14);
+  --label-bg:rgba(250,247,238,.9); --label-text:rgba(44,38,26,.9);
+  --city:#e8a24a;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;
+}
+[data-mode="night"]{
+  --bg:#12151f; --bg-2:#171b28; --paper:#1b202d;
+  --ink:#e9e4d6; --ink-2:rgba(233,228,214,.72); --ink-3:rgba(233,228,214,.45);
+  --line:rgba(233,228,214,.18); --line-strong:rgba(233,228,214,.42);
+  --accent:#d96a52; --accent-2:#7fa3d8; --accent-soft:rgba(217,106,82,.12);
+  --gold:#e0b45e;
+  --zone-near:#d8a35c; --zone-major:#7fa3d8; --zone-south:#c9a765; --zone-multi:#6cae86;
+  --ocean:#0f1f38; --land-untinted:#1e2434;
+  --coast:rgba(233,228,214,.35); --grid:rgba(233,228,214,.1);
+  --label-bg:rgba(20,24,36,.82); --label-text:rgba(233,228,214,.9);
+  --city:#e8a24a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;padding:0;width:100%;height:calc(var(--vh,1vh) * 100);
+  overflow:hidden;color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+html{background:var(--bg)}
+.ic{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app{
+  position:relative;width:100%;height:100%;display:flex;flex-direction:column;min-height:320px;
+  background:var(--bg);
+}
+/* 仿纸纹理（日间极淡，夜间关闭） */
+[data-mode="day"] .app::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg,rgba(120,96,50,.028) 0 1px,transparent 1px 3px),
+             repeating-linear-gradient(90deg,rgba(120,96,50,.02) 0 1px,transparent 1px 3px);
+}
+/* ================= 顶部 HUD ================= */
+.hud{
+  position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line);
+  background:var(--paper);
+}
+.brand{min-width:0;display:flex;align-items:baseline;gap:10px}
+.brand h1{
+  margin:0;font-size:clamp(15px,3.6vw,19px);font-weight:800;letter-spacing:.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand .sub{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-3);white-space:nowrap}
+.badge{
+  display:inline-block;padding:1px 6px;border-radius:3px;
+  border:1px solid var(--line);color:var(--accent);
+  font-size:10px;letter-spacing:.04em;background:var(--accent-soft);
+}
+.top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.btn{
+  appearance:none;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink-2);font:inherit;font-size:12px;font-weight:500;
+  min-height:36px;min-width:36px;padding:0 11px;border-radius:6px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  cursor:pointer;transition:border-color .15s,color .15s,background .15s;
+  white-space:nowrap;
+}
+.btn:hover{border-color:var(--line-strong);color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff8ec}
+.hidden{display:none!important}
+/* ================= 层级容器 ================= */
+.level{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;z-index:1}
+body[data-level="overview"] .level-atlas{display:none}
+body[data-level="atlas"] .level-overview{display:none}
+/* ============ 层级一：成果总览（3D 球面） ============ */
+/* v13.0：舞台不得被滚动。overflow:hidden 的盒子仍会因焦点 / scrollIntoView 而滚动，整块画面会被顶到
+   顶栏后面；改用 overflow:clip（不支持时回退为 hidden），内部面板一律限高、各自滚动 */
+.stage{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;overflow:clip;user-select:none;-webkit-user-select:none}
+canvas.cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.cv.dragging{cursor:grabbing}
+.pill{padding:3px 9px;border-radius:4px;background:var(--paper);border:1px solid var(--line)}
+.pill strong{color:var(--accent);font-weight:600}
+.lg-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-2)}
+.lg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.lg-count{margin-left:auto;color:var(--ink-3);font-size:10px}
+/* 顶部设置（唯一入口：显示模式 / 音乐 / 自转 / 重置） */
+.set-wrap{position:relative}
+.set-pop{
+  display:none;position:absolute;right:0;top:40px;width:224px;z-index:20;
+  background:var(--paper);border:1px solid var(--line-strong);border-radius:10px;
+  padding:8px;box-shadow:0 10px 26px rgba(30,24,10,.2);
+}
+.set-wrap.open .set-pop{display:block}
+.set-sec{font-size:10.5px;font-weight:700;color:var(--ink-3);margin:8px 4px 4px;letter-spacing:.04em}
+.set-sec:first-child{margin-top:2px}
+.set-row{
+  width:100%;display:flex;align-items:center;gap:8px;appearance:none;border:0;background:transparent;
+  font:inherit;font-size:12.5px;color:var(--ink);padding:9px 8px;border-radius:6px;cursor:pointer;text-align:left;
+}
+.set-row:hover{background:var(--bg-2)}
+.set-row .ic{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;color:var(--ink-2)}
+.set-k{flex:1}
+.set-v{font-size:11.5px;color:var(--accent);font-weight:600}
+/* 层级切换 crossfade：新层级淡入，避免任何空白帧 */
+.level{transition:opacity .18s ease}
+.level.lvl-enter{animation:lvlIn .22s ease}
+/* 注意：不能用 animation-fill-mode:both —— 页面被节流不播动画时会停在首帧 opacity:0，整页空白 */
+@keyframes lvlIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.level{transition:none}
+.level.lvl-enter{animation:none}}
+/* 设置托盘（左上角悬停/点按展开） */
+.tray-wrap{position:absolute;left:10px;top:10px;z-index:14}
+.tray-wrap.open .tray-pop,.tray-wrap:hover .tray-pop{display:block}
+.tool-col{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.tool-col .tool-chip{justify-content:flex-start}
+.tray-reset{
+  width:100%;margin-top:8px;appearance:none;cursor:pointer;font:inherit;font-size:11.5px;
+  padding:7px 8px;border-radius:6px;border:1px solid var(--line-strong);
+  background:var(--bg-2);color:var(--ink-2);
+}
+.tray-reset:hover{border-color:var(--accent);color:var(--accent)}
+.tray-ov{top:44px}
+/* 本篇意义（新闻草稿 · 每章结论） */
+.np-meaning{
+  margin:2px 0 0;padding:8px 10px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 6px 6px 0;
+  font-size:12.5px;line-height:1.7;color:var(--ink-2);
+}
+.np-meaning b{display:block;font-size:11.5px;color:var(--accent);margin-bottom:2px;letter-spacing:.04em}
+.guide-btn.ready{opacity:1;transform:none;pointer-events:auto}
+.guide-btn .ic{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+@keyframes nh{0%,100%{opacity:.55;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(3px)}}
+/* 右侧快讯面板：与时间刻度同步（横版球右 / 竖版球下） */
+
+
+
+/* 移动端总览层级：地图上方分割，控件区下方，不遮挡 */
+@media (max-width:719px){
+  body[data-level="overview"] .stage{flex:0 0 44%;min-height:300px}
+  body[data-level="overview"] .dock{flex-shrink:0}
+  .on-list{max-height:none}
+}
+.btn.bgm-on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.dock{
+  position:relative;z-index:25;background:var(--paper);border-top:1px solid var(--line);
+  padding:8px 14px calc(6px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:8px;
+}
+/* ============ 层级二：新闻地图（平面，独立布局） ============ */
+.level-atlas{flex-direction:row}
+.atlas-map{position:relative;flex:0 0 66.666%;min-width:0;overflow:hidden;background:var(--ocean);user-select:none;-webkit-user-select:none}
+.tool-chip{
+  appearance:none;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink-2);font:inherit;font-size:11px;min-height:30px;padding:0 9px;
+  border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.tool-chip .sw{width:8px;height:8px;border-radius:2px;background:var(--ink-3)}
+.tool-chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
+.tool-chip.on .sw{background:var(--accent)}
+.org-label{font-size:11px;color:var(--ink-3);padding:0 2px}
+.map-legend{
+  position:absolute;left:10px;bottom:10px;z-index:10;
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;
+  padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--ink-2);
+}
+.map-legend .lg-title{font-weight:700;color:var(--ink);font-size:11px;margin-bottom:2px}
+.atlas-legal{
+  position:absolute;right:10px;bottom:10px;z-index:10;max-width:min(46%,320px);
+  font-size:10px;color:var(--ink-3);text-align:right;line-height:1.5;
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 9px;
+}
+/* ================= 详情卡 ================= */
+.card{
+  position:fixed;left:10px;right:10px;bottom:calc(132px + env(safe-area-inset-bottom));
+  z-index:40;max-height:48vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border:1px solid var(--line-strong);border-radius:8px;
+  padding:8px 16px 14px;box-shadow:0 10px 28px rgba(30,24,10,.22);
+  display:flex;flex-direction:column;gap:8px;
+  transform:translateY(calc(100% + 160px));opacity:0;pointer-events:none;
+  transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease;
+}
+.card.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;border:1px solid currentColor;background:var(--accent-soft)}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.card-close{
+  appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-2);
+  width:36px;height:36px;border-radius:6px;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.card-close:hover{border-color:var(--line-strong);color:var(--ink)}
+.card-title{margin:0;font-size:16px;font-weight:700;line-height:1.4}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--line);flex-wrap:wrap}
+.card-nav{display:flex;align-items:center;gap:8px}
+body[data-level="atlas"] .card{left:auto;right:10px;width:calc(33.334% - 20px);bottom:calc(64px + env(safe-area-inset-bottom))}
+/* ================= 年度导语 ================= */
+.essay-page{
+  position:fixed;inset:0;z-index:60;background:var(--bg);display:none;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.essay-page.open{display:block}
+.essay-inner{max-width:680px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 40px}
+.essay-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.essay-page h2{font-size:22px;font-weight:800;margin:6px 0 4px;letter-spacing:.02em}
+.essay-meta{font-size:12px;color:var(--ink-3);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.essay-body p{font-size:15px;line-height:1.9;color:var(--ink-2);margin:0 0 14px;text-align:justify}
+/* ================= 法务声明（各层级常驻） ================= */
+.legal{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  font-size:10px;color:var(--ink-3);padding-top:6px;border-top:1px solid var(--line);line-height:1.55;
+}
+.legal .legal-main{display:flex;flex-direction:column;gap:1px}
+.legal .ver{white-space:nowrap;flex-shrink:0;padding-top:1px}
+/* ================= 降级列表 ================= */
+.fallback{display:none;position:absolute;inset:0;overflow:auto;padding:16px;background:var(--bg);z-index:50}
+.fallback.show{display:block}
+.fb-item{padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+/* ================= 响应式 ================= */
+@media (max-width:719px){
+  body[data-level="atlas"] .level-atlas{flex-direction:column}
+  .atlas-map{flex:0 0 auto;height:33.5%;min-height:230px}
+  .atlas-news{max-width:none;border-left:0;border-top:1px solid var(--line)}
+  .map-tools{gap:4px}
+  .tool-chip{min-height:30px;font-size:10.5px;padding:0 8px}
+  body[data-level="atlas"] .card{left:10px;right:10px;width:auto;top:calc(33.5% + 96px);bottom:auto;max-height:50vh}
+  .map-legend{display:none}
+  .atlas-legal{display:none}
+}
+/* 首页（data-phase="intro"）：3D 地球 + 年度热点 + 八大主题入口 */
+body[data-phase="intro"] .dock{display:flex}
+/* 右侧阅读栏加宽（横屏），文字面积更大 */
+@media (min-width:900px){
+  body[data-level="atlas"] .atlas-map{flex:0 0 60%}
+  body[data-level="atlas"] .atlas-news{max-width:none;flex:1 1 40%}
+}
+.st-item:hover .t{color:var(--accent)}
+.st-item .d{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.st-item .t{font-size:14px;line-height:1.5;color:var(--ink)}
+/* 双边内容面板：只占右侧文字区/地图下方，绝不覆盖地图主体 */
+/* 只占右侧文字栏（桌面）/地图下方（移动），永不覆盖地图 */
+.bilateral{
+  position:fixed;z-index:16;right:10px;top:66px;bottom:104px;width:min(420px,32%);
+  overflow-y:auto;display:none;flex-direction:column;gap:6px;
+  background:var(--paper);border:1px solid var(--accent);border-radius:10px;
+  padding:10px 12px;box-shadow:0 10px 26px rgba(30,24,10,.18);
+}
+.bilateral.open{display:flex}
+.bi-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.bi-head b{font-size:13px;color:var(--accent)}
+.bi-close{appearance:none;border:1px solid var(--line);background:transparent;border-radius:6px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2)}
+.bi-body{display:flex;flex-direction:column;gap:6px}
+.bi-item{border-left:3px solid var(--accent);padding:6px 8px;background:var(--bg-2);border-radius:4px;cursor:pointer}
+.bi-item .d{font-size:11px;color:var(--accent);font-weight:700}
+.bi-item .t{font-size:13px;color:var(--ink);line-height:1.5;margin-top:2px}
+.bi-empty{font-size:12px;color:var(--ink-3)}
+@media (max-width:719px){.bilateral{left:10px;right:10px;width:auto;top:calc(33.5% + 12px);bottom:10px}}
+/* 备注层（版权/来源/用途/联系方式，与新闻内容独立） */
+.notes-page{
+  position:fixed;inset:0;z-index:80;background:var(--bg);display:none;overflow-y:auto;
+  padding:clamp(16px,4vw,48px);
+}
+.notes-page.open{display:block}
+.notes-inner{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.notes-inner h2{margin:8px 0 0;font-size:20px}
+.notes-inner h3{margin:10px 0 0;font-size:13.5px;color:var(--accent)}
+.notes-inner p,.notes-inner li{font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.notes-inner ul{margin:0;padding-left:18px}
+.notes-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* 隐水印：极低不透明度、不干扰可视化 */
+.watermark{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.012;
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:88px 132px;
+  overflow:hidden;transform:rotate(-18deg) scale(1.35);
+}
+.watermark span{font-size:24px;font-weight:800;letter-spacing:.34em;color:var(--ink)}
+/* 桌面端界面重排：详情卡停靠右侧栏（与快讯同位），不再横压地球 */
+@media (min-width:900px){
+  .card{
+    left:auto;right:16px;top:66px;bottom:auto;
+    width:min(340px,36%);max-height:calc(100vh - 240px);
+    transform:translateX(calc(100% + 40px));
+  }
+  .card.open{transform:translateX(0)}
+  /* 2D：卡片贴右栏，宽度与新闻读报栏对齐，尽量少压地图 */
+  body[data-level="atlas"] .card{left:auto;right:10px;width:min(480px,33.5%)}
+}
+@media (max-width:480px){.hud{flex-wrap:wrap;row-gap:6px;padding-left:10px;padding-right:10px}
+.brand{flex:1 1 100%;justify-content:space-between}
+.sub > span:first-child{display:none}
+.top-actions{width:100%;justify-content:flex-end}
+.btn,.tool-chip,.card-close{min-height:44px}
+.card-close{width:44px;height:44px}
+.dock,.hud{padding-left:10px;padding-right:10px}}
+/* ================= v8：编辑式排版与新增组件 ================= */
+/* 标题层级：专题名 / 章节名 / 新闻标题 / 正文 / 元信息，字号与行高成组变化 */
+.brand h1{font-size:clamp(16px,3.3vw,21px);letter-spacing:.01em}
+.card-title{font-size:19px;line-height:1.45}
+.badge-status[data-status="scheduled"]{border-color:var(--gold);color:var(--gold);background:transparent}
+.bilateral{padding:10px;overflow-y:auto;gap:9px}
+.bi-filterbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--ink-3);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.bi-clear{margin-left:auto;appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-2);font:inherit;font-size:11px;padding:3px 8px;border-radius:4px;cursor:pointer}
+.bi-clear:hover{border-color:var(--accent);color:var(--accent)}
+.bi-sec{display:flex;flex-direction:column;gap:6px}
+.bi-sec-h{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.bi-sec-h i{font-style:normal;color:var(--accent)}
+.bi-item{appearance:none;text-align:left;font:inherit;display:grid;grid-template-columns:1fr auto;gap:1px 8px;border:0;border-left:3px solid var(--line-strong);background:var(--bg-2);padding:6px 8px;border-radius:4px;cursor:pointer;width:100%}
+.bi-item:hover{border-left-color:var(--accent)}
+.bi-item .d{grid-column:1;font-size:11px;color:var(--accent);font-weight:600}
+.bi-item .t{grid-column:1;font-size:13.5px;color:var(--ink);line-height:1.5;display:block}
+.bi-tag{grid-column:2;grid-row:1/3;font-size:10px;color:var(--ink-3);align-self:center;border:1px solid var(--line);padding:1px 4px;border-radius:3px;white-space:nowrap}
+.bi-empty,.bi-note{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:0}
+.bi-note{padding-top:6px;border-top:1px dashed var(--line)}
+.essay-body .essay-line{font-size:16px;font-weight:700;color:var(--accent);text-align:right}
+.essay-note{font-size:12px!important;color:var(--ink-3)!important;border-top:1px solid var(--line);padding-top:10px}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.topic-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.topic-strip::-webkit-scrollbar{display:none}
+.tp-chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tp-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tp-n{font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.topic-nav{flex:0 0 176px;display:flex;flex-direction:column;gap:3px;padding:10px 8px;background:var(--paper);border-right:1px solid var(--line);overflow-y:auto}
+.tn-head{font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;padding:0 4px 6px}
+.tn-item{appearance:none;font:inherit;cursor:pointer;display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:6px;padding:8px 6px;border:0;border-radius:4px;background:transparent;color:var(--ink-2);text-align:left;font-size:12.5px;line-height:1.35}
+.tn-item:hover{background:var(--bg-2)}
+.tn-item.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.tn-no{font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tn-n{font-size:10px;color:var(--ink-3)}
+.tn-home{margin-top:auto;justify-content:center}
+.topic-head h2{margin:2px 0;font-size:17px;font-weight:800}
+.th-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.th-count{margin:6px 0 0;font-size:11.5px;color:var(--ink-3)}
+.th-count b{color:var(--accent)}
+.topic-subs{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+.topic-subs::-webkit-scrollbar{display:none}
+.sub-chip{appearance:none;font:inherit;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink-2);font-size:11.5px}
+.sub-chip i{font-style:normal;color:var(--ink-3);font-size:10px}
+.sub-chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.topic-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+.ev-card{appearance:none;text-align:left;font:inherit;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;padding:9px 10px;border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:4px;background:var(--bg-2);color:var(--ink)}
+.ev-card:hover{border-left-color:var(--accent)}
+.ev-d{grid-column:1;font-size:11px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.ev-t{grid-column:2;font-size:13px;font-weight:600;line-height:1.45}
+.ev-m{grid-column:2;font-size:11px;color:var(--ink-3)}
+.ev-s{grid-column:3;grid-row:1/span 2;align-self:center;font-size:10px;color:var(--ink-3);border:1px solid var(--line);border-radius:3px;padding:1px 5px;white-space:nowrap}
+.ev-s.ok{color:#2f7a4f;border-color:#2f7a4f}
+.tp-empty{font-size:12px;color:var(--ink-3);padding:10px 2px}
+body .card.dpage{left:auto;right:0;top:0;bottom:0;width:min(560px,46vw);max-height:none;border-radius:0;border-left:1px solid var(--line-strong);transform:translateX(102%);opacity:1;padding:12px 18px 16px;gap:10px;overflow:hidden}
+body .card.dpage.open{transform:translateX(0);opacity:1}
+.card.dpage .card-head{align-items:center}
+.card.dpage .card-title{font-size:19px;line-height:1.35}
+.card-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.d-sec h4{margin:0 0 4px;font-size:11.5px;letter-spacing:.04em;color:var(--ink-3)}
+.d-sec p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2);text-align:justify}
+.d-missing{margin:0;padding:9px 10px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.d-src{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.d-src li{font-size:12px;line-height:1.6;display:flex;flex-direction:column}
+.d-src li.d-none span{color:var(--ink-3)}
+.d-src em{font-style:normal;font-size:10.5px;color:var(--ink-3)}
+.d-note{margin:6px 0 0;font-size:10.5px;color:var(--ink-3)}
+.d-chips{display:flex;flex-wrap:wrap;gap:6px}
+.d-related{display:flex;flex-direction:column;gap:5px}
+.d-rel{appearance:none;text-align:left;font:inherit;cursor:pointer;display:flex;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:var(--bg-2);color:var(--ink)}
+.d-rel-d{font-size:10.5px;color:var(--accent);font-weight:700;white-space:nowrap}
+.d-rel-t{font-size:12.5px;line-height:1.45}
+@media (max-width:899px){.topic-nav{display:none}
+body .card.dpage{left:0;right:0;top:auto;bottom:0;width:auto;height:82vh;border-left:0;border-top:1px solid var(--line-strong);border-radius:10px 10px 0 0;transform:translateY(102%)}
+body .card.dpage.open{transform:translateY(0)}
+.atlas-map{flex:0 0 auto;height:34%;min-height:210px}}
+/* ================= v11.2：配图（仅核验通过的照片） ================= */
+.ev-card.has-img{grid-template-columns:78px auto 1fr auto;align-items:start}
+.d-hero{margin:0;flex-shrink:0;border-radius:4px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
+.d-hero img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 32%}
+.d-hero figcaption{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;padding:6px 8px;font-size:10.5px;color:var(--ink-3);line-height:1.5}
+.d-hero em{font-style:normal;color:var(--ink-3)}
+.d-thumbs{display:flex;gap:6px}
+.d-thumb{appearance:none;padding:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:none;cursor:pointer;width:72px;height:48px}
+.d-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.d-thumb.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.ev-card.in{animation:evIn .26s ease both}
+@keyframes evIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ev-card.in{animation:none}}
+#home-topics,#topic-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.tp-card{appearance:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:1px;padding:7px 8px;border:1px solid var(--line);border-top:3px solid var(--tc);border-radius:4px;background:var(--paper);color:var(--ink);text-align:left;transition:transform .12s,border-color .15s}
+.tp-card:hover{transform:translateY(-1px);border-color:var(--line-strong)}
+.tp-card.on{background:var(--accent-soft);border-color:var(--accent)}
+.tp-no{font-size:9.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tp-card .tp-name{font-size:11.5px;font-weight:600;line-height:1.3}
+.tp-card .tp-n{font-size:10px;color:var(--ink-3)}
+@media (max-width:999px){#home-topics,#topic-strip{display:flex;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+#home-topics::-webkit-scrollbar,#topic-strip::-webkit-scrollbar{display:none}
+.tp-card{flex:0 0 104px}}
+/* ================= v11.5：地图角标（只标注"仅供参考"，不画任何界线） ================= */
+.map-ref{
+  position:absolute;left:12px;bottom:12px;z-index:12;pointer-events:none;
+  padding:3px 9px;border-radius:3px;font-size:10px;letter-spacing:.04em;
+  color:var(--ink-3);background:var(--paper);border:1px solid var(--line);
+}
+#ref-atlas{left:10px;top:52px;bottom:auto}
+/* 桌面端有左侧主题导航，顶部横条只在窄屏出现，避免压住地图与图层按钮 */
+@media (min-width:900px){ #topic-strip{display:none} }
+@media (max-width:719px){.map-ref{font-size:9.5px;padding:2px 7px}}
+/* ================= 封面：首页只做介绍 ================= */
+#stage-ov .cover{position:absolute;z-index:6;left:clamp(18px,5.5vw,84px);top:50%;transform:translateY(-50%);width:min(500px,40%);display:flex;flex-direction:column;gap:10px;pointer-events:none}
+#stage-ov .cover>*{pointer-events:auto}
+.cover-k{font-size:12px;font-weight:600;letter-spacing:.34em;color:var(--accent)}
+.cover-t{margin:0;font-size:clamp(30px,4.4vw,56px);line-height:1.08;letter-spacing:.02em;font-weight:800;color:var(--ink)}
+.cover-t em{font-style:normal;color:var(--accent)}
+.cover-s{margin:0;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.cover-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cover-go{background:var(--accent);border-color:var(--accent);color:#fff}
+.cover-k,.cover-t,.cover-s,.cover-a{animation:coverIn .7s cubic-bezier(.2,.7,.2,1) both}
+.cover-t{animation-delay:.08s}
+.cover-s{animation-delay:.18s}
+.cover-a{animation-delay:.28s}
+@keyframes coverIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.level-overview.cover-exit #stage-ov{transform-origin:64% 50%;animation:coverPush .62s cubic-bezier(.55,0,.85,.45) both}
+.level-overview.cover-exit .cover,.level-overview.cover-exit .dock{animation:coverFade .34s ease both}
+@keyframes coverPush{from{transform:scale(1);opacity:1}to{transform:scale(1.55);opacity:0}}
+@keyframes coverFade{to{opacity:0}}
+/* ================= 主题页：地图全幅，信息弹出 ================= */
+body[data-level="atlas"] .level-atlas .atlas-map{flex:1 1 auto}
+.topic-bar{position:absolute;z-index:12;right:10px;top:10px;left:auto;width:min(620px,calc(100% - 200px));padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:rgba(250,247,238,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:4px}
+[data-mode="night"] .topic-bar{background:rgba(27,32,45,.88)}
+.topic-bar .th-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topic-bar .th-top h2{margin:0;font-size:15px;font-weight:800}
+.topic-bar .th-count{margin:0}
+.topic-bar .btn{padding:3px 8px;font-size:11.5px}
+.topic-bar .th-live{min-height:0}
+.topic-intro{position:absolute;z-index:13;right:10px;top:86px;width:min(460px,calc(100% - 200px));padding:10px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--paper);box-shadow:0 8px 24px rgba(30,24,10,.16);font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.topic-intro p{margin:0}
+.topic-intro .np-meaning{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.topic-intro .np-meaning b{display:block;margin-bottom:2px;color:var(--ink)}
+.ev-pop.out{animation:popOut .2s ease both}
+@keyframes popIn{from{transform:scale(.72) translateY(6px)}to{transform:none}}
+@keyframes popOut{to{opacity:0;transform:scale(.86)}}
+.ep-m i.ok{color:#2f7a4f;border-color:#2f7a4f}
+.topic-stack{position:absolute;z-index:13;right:10px;bottom:40px;width:min(292px,34%);max-height:min(46%,380px);display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:6px;background:var(--paper);box-shadow:0 8px 22px rgba(30,24,10,.14);overflow:hidden;transition:width .2s ease}
+.stack-h{appearance:none;font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 10px;border:0;border-bottom:1px solid var(--line);background:var(--bg-2);color:var(--ink);text-align:left}
+.stack-h b{font-size:11.5px}
+.stack-h span{font-size:10.5px;color:var(--ink-3)}
+.stack-h .stack-fold{margin-left:auto;font-style:normal;font-size:10.5px;color:var(--accent)}
+.topic-stack .topic-list{flex:1;min-height:0;overflow-y:auto;padding:6px}
+.topic-stack .ev-card{grid-template-columns:auto 1fr auto;gap:2px 8px;padding:6px 8px;border-left:3px solid var(--tc);background:transparent}
+.topic-stack .ev-card .ev-d{color:var(--ink-3)}
+.topic-stack .ev-card:hover,.topic-stack .ev-card.live{background:var(--accent-soft);border-color:var(--accent)}
+.topic-stack .tp-empty{padding:8px;font-size:12px;color:var(--ink-3);margin:0}
+.topic-stack.folded .topic-list{display:none}
+.topic-stack.folded{width:auto;max-height:none}
+.topic-stack.folded .stack-h{border-bottom:0}
+.bilateral{top:70px;bottom:auto;max-height:calc(100% - 190px);width:min(320px,34%)}
+@media (prefers-reduced-motion:reduce){.cover-k,.cover-t,.cover-s,.cover-a,.ev-pop{animation:none}
+.level-overview.cover-exit #stage-ov,.level-overview.cover-exit .cover,.level-overview.cover-exit .dock{animation:none}}
+@media (max-width:899px){#stage-ov .cover{left:16px;right:16px;top:auto;bottom:16px;transform:none;width:auto}
+#stage-ov .cover-s{display:none}
+body[data-level="atlas"] .level-atlas .atlas-map{flex:1 1 auto;height:auto;min-height:0}
+.topic-bar{left:8px;right:8px;top:48px;width:auto}
+.topic-intro{left:8px;right:8px;width:auto;top:122px}
+.topic-stack{left:8px;right:8px;bottom:8px;width:auto;max-height:34%}}
+/* ================= v13.0：首页三步（封面 -> 年度热点 -> 主题探索） ================= */
+/* 同一个球面画布贯穿三步：步骤显隐只切 opacity / visibility，不重建画布、不闪白 */
+#stage-ov .cover{transition:opacity .3s ease,transform .3s ease,visibility 0s linear 0s}
+#level-overview[data-step="highlights"] .cover,#level-overview[data-step="explore"] .cover{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-50%) translateX(-18px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+@media (max-width:899px){#level-overview[data-step="highlights"] .cover,#level-overview[data-step="explore"] .cover{transform:none}}
+#stage-ov .tray-ov{top:10px}
+.level-overview.cover-exit .xp-panel,.level-overview.cover-exit .xp-hl,.level-overview.cover-exit .hl-layer{animation:coverFade .34s ease both}
+/* 第 2 页：年度热点新闻卡。位置由脚本贴着事件点摆放（窄屏改为底部面板）。
+   限高时卡片内部滚动、控件条吸底 */
+.hl-layer{position:absolute;inset:0;z-index:14;pointer-events:none}
+.hl-card{position:absolute;left:0;top:0;width:min(344px,32%);max-height:calc(100% - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:auto;display:flex;flex-direction:column;gap:10px;padding:12px 16px;border:1px solid var(--line-strong);border-left:3px solid var(--tc);border-radius:6px;background:var(--paper);box-shadow:0 16px 38px rgba(30,24,10,.22);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+.hl-card.in{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .3s ease,visibility 0s linear 0s}
+/* 年度热点卡只在第 2 页出现：回到封面或进入主题探索后一律收起 */
+#level-overview:not([data-step="highlights"]) .hl-card{opacity:0!important;pointer-events:none!important}
+.hl-hero{display:block;flex-shrink:0;width:100%;aspect-ratio:16/9;max-height:132px;object-fit:cover;object-position:50% 30%;border-radius:4px;background:var(--bg-2)}
+.hl-card .img-slot{max-height:132px}
+.hl-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--tc)}
+.hl-k em{font-style:normal;font-weight:500;letter-spacing:0;color:var(--ink-3)}
+.hl-t{margin:0;font-size:20px;line-height:1.35;font-weight:800;letter-spacing:.01em}
+.hl-p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2);text-align:justify}
+.hl-i{padding:8px 11px;border-left:3px solid var(--tc);background:var(--bg-2);font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.hl-i b{display:block;font-size:11px;letter-spacing:.04em;color:var(--tc);margin-bottom:2px}
+.hl-a{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+/* 控件条吸底：矮窗口里卡片限高可滚动，不用滚动卡片就能暂停 / 切换 / 跳过 */
+.hl-ctl{position:sticky;bottom:0;z-index:1;display:flex;align-items:center;gap:6px;margin:0 -16px;padding:8px 16px 0;border-top:1px solid var(--line);background:var(--paper)}
+.hl-prog{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.hl-prog i{display:block;height:100%;width:0;background:var(--tc)}
+.hl-ctl .btn{min-height:28px;min-width:28px;padding:0 6px}
+.hl-ctl .ic{width:14px;height:14px}
+.hl-ctl .th-skip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;font-size:11px}
+.hl-ctl .th-skip:hover{border-color:var(--tc);color:var(--tc)}
+/* 窄屏专用的「详情」：桌面端隐藏（选择器须与上面的 .hl-ctl .th-skip 同级才盖得住） */
+.hl-ctl .hl-open-mini{display:none}
+.d-hero .img-slot{border:0;border-radius:0}
+/* 配图位：图片后续处理，先留空位（不生成、不外链任何图片）。flex-shrink:0 —— 卡片限高时不能把它压没 */
+.img-slot{position:relative;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;aspect-ratio:16/9;border:1px dashed var(--line-strong);border-radius:4px;background:var(--bg-2);color:var(--ink-3);font-size:11.5px;line-height:1.5;text-align:center;overflow:hidden}
+.img-slot b{font-weight:600;font-size:12px;color:var(--ink-2)}
+.img-slot em{font-style:normal}
+.img-slot .slot-k{position:absolute;left:7px;top:5px;font-size:9.5px;letter-spacing:.06em;color:var(--ink-3)}
+/* 第 3 页：主题探索。八大主题逐条弹出，球面保持可交互 */
+.xp-panel{position:absolute;z-index:13;left:clamp(18px,4.5vw,72px);top:50%;transform:translateY(-50%);width:min(432px,33%);max-height:calc(100% - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px 16px 12px;border:1px solid var(--line);border-radius:8px;background:var(--label-bg);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
+#level-overview[data-step="explore"] .xp-panel{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease}
+.xp-t{margin:0;font-size:clamp(21px,2.2vw,28px);line-height:1.28;font-weight:800;letter-spacing:.01em}
+.xp-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+/* 旧版首页主题条给 #home-topics 设过 8 列网格，这里必须用同等优先级覆盖回纵向列表 */
+#home-topics.xp-list{display:flex;flex-direction:column;gap:0;overflow:visible}
+.xp-item{appearance:none;font:inherit;cursor:pointer;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;padding:8px 6px 8px 8px;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;background:transparent;color:var(--ink);text-align:left;opacity:0}
+#level-overview[data-step="explore"] .xp-item{animation:xpIn .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 55ms + .12s)}
+.xp-item:hover,.xp-item:focus-visible{border-left-color:var(--tc);background:var(--bg-2)}
+@keyframes xpIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.xp-no{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.xp-name{font-size:14px;font-weight:600;line-height:1.35}
+.xp-meta{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.xp-h{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:var(--tc);color:#fff;font-size:10px;font-weight:700}
+/* 年度热点回顾：宽屏时列在球面右侧 */
+.xp-hl{position:absolute;z-index:13;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%);width:264px;max-height:calc(100% - 24px);overflow-y:auto;padding:12px 10px 10px;border:1px solid var(--line);border-radius:8px;background:var(--label-bg);display:none;flex-direction:column;gap:2px}
+@media (min-width:1440px){#level-overview[data-step="explore"] .xp-hl{display:flex}}
+/* 主题探索：左下角被主题面板占用，角标移到右上（仍常驻可见） */
+@media (min-width:900px){ #level-overview[data-step="explore"] #ref-ov{left:auto;right:12px;top:10px;bottom:auto} }
+.xh-h{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;padding:0 6px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.xh-item{appearance:none;font:inherit;cursor:pointer;display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:start;padding:7px 6px;border:0;border-left:3px solid transparent;background:transparent;color:var(--ink);text-align:left}
+.xh-item:hover,.xh-item:focus-visible{background:var(--bg-2);border-left-color:var(--tc)}
+.xh-n{font-size:11px;font-weight:700;color:var(--tc);font-variant-numeric:tabular-nums;padding-top:2px}
+.xh-d{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.5}
+.xh-t{display:block;font-size:12.5px;line-height:1.4}
+/* 详情面板打开时，首页步骤控件让位 */
+body.detail-open .hl-layer,body.detail-open .xp-panel,body.detail-open .xp-hl{opacity:0!important;pointer-events:none!important}
+.img-slot.sm{aspect-ratio:4/3;font-size:9.5px;padding:4px 2px;gap:0}
+.img-slot.sm b{font-size:10.5px}
+@media (max-width:899px){body[data-level="overview"] .stage{flex:1 1 auto;min-height:0}
+/* 窄屏的球面角标移到右上方：封面按钮在底部，不能被角标压住 */
+  #stage-ov .map-ref{left:auto;right:10px;top:52px;bottom:auto}
+.hl-card{left:10px!important;right:10px;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-height:54%;padding:12px 14px;transform:translateY(14px)}
+.hl-card.in{transform:none}
+/* 窄屏卡片限高可滚动：控件条吸底（左右内边距随窄屏卡片收窄），不用滚动就能暂停 / 跳过 / 看详情。
+     进度条换成「详情」按钮：卡片里的「查看详情」在折叠线以下，主动作要始终可见；触控目标加高 */
+  .hl-ctl{margin:0 -14px;padding:8px 14px 0}
+.hl-prog{display:none}
+.hl-ctl .hl-open-mini{display:inline-flex}
+.hl-ctl .btn,.hl-ctl .th-skip{min-height:34px}
+.hl-t{font-size:17.5px}
+.hl-p{font-size:13px;line-height:1.7}
+.hl-hero,.hl-card .img-slot{max-height:132px}
+/* 窄屏主题探索：面板收矮、两列紧凑单行，把更多画面留给可交互的球面 */
+  .xp-panel{left:10px;right:10px;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));transform:none;width:auto;max-height:44%;overflow-y:auto;padding:12px 12px 10px;background:var(--paper)}
+.xp-t{font-size:16.5px}
+.xp-s,.xp-hint,.xp-h{display:none}
+#home-topics.xp-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;border-top:0}
+.xp-item{grid-template-columns:20px minmax(0,1fr) auto;padding:6px 4px;border-left:0;border-bottom:0}
+.xp-item:nth-child(-n+4){border-bottom:1px solid var(--line)}
+.xp-name{font-size:13px;white-space:nowrap}
+.xp-hl{display:none!important}}
+@media (max-width:480px){.tray-ov .btn span{display:none}
+.pg span{display:none}
+.pg{padding:4px 8px}}
+/* 矮窗口（笔记本横屏 / 嵌入面板，视口高 <=680px）：收紧卡片与面板，保证标题和控件都落在可视区内 */
+@media (max-height:680px){
+  .hl-card{gap:8px}
+  .hl-t{font-size:17px}
+  .hl-p{font-size:12.5px;line-height:1.7}
+  .hl-i{font-size:12px;line-height:1.6;padding:6px 9px}
+  .hl-hero,.hl-card .img-slot{max-height:124px}
+  .xp-t{font-size:19px}
+  .xp-s,.xp-hint{display:none}
+  .xp-item{padding-top:6px;padding-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){#stage-ov .cover,#level-overview[data-step="highlights"] .cover,#level-overview[data-step="explore"] .cover{transition:none}
+#level-overview[data-step="explore"] .xp-item{animation:none;opacity:1}
+.hl-card{transition:none}}
+/* ================= v14.0：扁平化 / 圆角图标按钮 / 合并菜单 / 图钉 / 通用轮播卡片 ================= */
+.app *{box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ib{appearance:none;border:0;background:transparent;color:var(--ink-2);width:36px;height:36px;min-width:36px;min-height:36px;margin:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s,color .15s}
+.ib:hover{background:var(--bg-2);color:var(--ink)}
+.ib .ic{width:18px;height:18px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 封面：只留标题、导语、一个主按钮和滑动提示；页眉只留菜单 */
+body[data-step="cover"] .brand{display:none}
+/* ================= v14.2：封面地球作背景 + 全屏手势；底部分页器已去掉 ================= */
+/* 薄纱：左侧（窄屏为底部）压一层纸色渐变，标题压在地球上仍然可读 */
+:root{--cover-veil-mid:rgba(250,247,238,.82);--cover-veil-0:rgba(250,247,238,0)}
+[data-mode="night"]{--cover-veil-mid:rgba(27,32,45,.82);--cover-veil-0:rgba(27,32,45,0)}
+.cover-veil{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s ease;background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 22%,var(--cover-veil-mid) 40%,var(--cover-veil-0) 62%)}
+#level-overview[data-step="cover"] .cover-veil{opacity:1}
+/* 全屏手势层：盖住球面画布，进入前地球只作背景、不可操控 */
+.cover-swipe{position:absolute;inset:0;z-index:5;display:none;touch-action:none}
+#level-overview[data-step="cover"] .cover-swipe{display:block}
+body[data-step="cover"] .hud,body[data-step="cover"] .dock{touch-action:none}
+@media (max-width:899px){.cover-veil{background:linear-gradient(0deg,var(--paper) 0%,var(--paper) 26%,var(--cover-veil-mid) 46%,var(--cover-veil-0) 74%)}}
+.cover-hint{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line-strong);border-radius:50%;color:var(--ink-2);animation:hintBob 1.5s ease-in-out infinite}
+@keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+/* 合并菜单：显示 / 图层 / 阅读，点击才展开 */
+.set-pop{width:272px;max-height:calc(var(--vh,1vh) * 100 - 64px);overflow-y:auto}
+/* 设置按钮在屏幕左半边时（宽屏封面不显示页眉标题，按钮落在左上角），菜单左对齐展开，否则会弹出屏幕外 */
+.set-wrap.from-left .set-pop{left:0;right:auto}
+.set-pop .tool-col{gap:0}
+.set-pop .tool-chip{border:0;background:transparent;min-height:30px;justify-content:flex-start;padding:0 6px}
+.set-pop .tool-chip.on{background:var(--accent-soft)}
+body[data-level="overview"] .at-only,body[data-level="atlas"] .ov-only{display:none!important}
+/* 分页器：只显示当前一步的名称；未解锁的下一步置灰 */
+.pg span{display:none}
+.pg[aria-current="page"] span{display:inline}
+.pg[disabled]{opacity:.38;cursor:not-allowed}
+/* 轮播卡片：航线一行、点按放大态、图标控件 */
+.hl-route{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;font-size:12px;color:var(--ink-2)}
+.hl-route .ic{color:var(--tc)}
+.hl-card.zoom{outline:2px solid var(--tc);outline-offset:-2px}
+.hl-ctl .ib{width:28px;height:28px;min-width:28px;min-height:28px}
+/* 主题页：目录默认收起成一个圆角条 */
+.stack-h{gap:6px;padding:4px 8px 4px 10px;border-radius:6px}
+.stack-h .ic{color:var(--accent)}
+.set-pop #atlas-org-chips{flex-direction:row;flex-wrap:wrap;gap:4px}
+.set-pop #atlas-org-chips .tool-chip{border:1px solid var(--line);padding:0 8px;min-height:26px}
+.set-pop .org-label{display:none}
+/* 目录：收起时贴在主题条下方，展开时不压右下角的合规说明 */
+.topic-stack{bottom:96px}
+.topic-stack.folded{top:var(--bar-b,150px);bottom:auto}
+.topic-bar .ib{width:30px;height:30px;min-width:30px;min-height:30px}
+.topic-bar .ib .ic{width:16px;height:16px}
+@media (max-width:899px){
+  .topic-stack{top:var(--bar-b,128px);right:8px;bottom:auto;left:auto;width:auto;max-height:none}
+  .topic-stack:not(.folded){left:8px;max-height:34%}
+  .hl-ctl .ib{width:34px;height:34px;min-width:34px;min-height:34px}
+}
+@media (prefers-reduced-motion:reduce){.cover-hint{animation:none}}
+/* ================= v15.1：卡片点任意处进详情 / 播放与突出键更醒目 ================= */
+/* 控件条：突出键与详情键带文字，播放键实心强调；窄屏只留图标 */
+.hl-card .hl-ctl{gap:6px}
+.hl-card .hl-ctl .ib{height:30px;min-height:30px;border-radius:15px}
+.hl-card .hl-ctl .hl-zoom,.hl-card .hl-ctl .hl-detail{width:auto;min-width:0;padding:0 10px;gap:5px;font-size:11.5px;font-weight:700}
+.hl-card .hl-ctl .hl-zoom{border:1px solid var(--accent);color:var(--accent);background:transparent}
+.hl-card .hl-ctl .hl-zoom:hover{background:var(--accent-soft)}
+.hl-card .hl-ctl .hl-zoom[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff8ec}
+.hl-card .hl-ctl .hl-detail{border:1px solid var(--line-strong);color:var(--ink-2)}
+.hl-card .hl-ctl .hl-detail:hover{border-color:var(--accent);color:var(--accent)}
+.hl-card .hl-ctl .hl-toggle{width:auto;min-width:0;padding:0 12px;height:34px;min-height:34px;gap:5px;background:var(--accent);color:#fff8ec;border-radius:17px;font-weight:700}
+.hl-card .hl-ctl .hl-toggle:hover{opacity:.92}
+.hl-card .hl-ctl .hl-step:hover{background:var(--accent-soft);color:var(--accent)}
+.hl-card .hl-ctl .ctl-lbl{white-space:nowrap}
+/* 整张卡片可点：手形提示「点任意处看详情」 */
+.hl-card{cursor:pointer}
+.hl-card .hl-ctl button{cursor:pointer}
+@media (max-width:899px){
+.hl-card .hl-ctl{gap:4px}
+.hl-card .hl-ctl .ctl-lbl{display:none}
+.hl-card .hl-ctl .hl-zoom,.hl-card .hl-ctl .hl-detail{width:34px;min-width:34px;padding:0;border-radius:50%}
+.hl-card .hl-ctl .hl-toggle{width:34px;min-width:34px;padding:0;border-radius:50%}
+}
+/* ================= v15.2：结尾页（全年 2D 地图 + 全部航线 + 结语） ================= */
+.ending{position:absolute;z-index:14;left:12px;top:12px;bottom:12px;width:min(420px,38%);display:none;flex-direction:column;gap:0;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);overflow:hidden}
+body[data-page="ending"] .ending{display:flex}
+/* 结尾页隐藏主题页的一套控件，让地图铺满 */
+body[data-page="ending"] #topic-bar,body[data-page="ending"] #topic-stack,body[data-page="ending"] #topic-strip,body[data-page="ending"] #topic-nav{display:none}
+body[data-page="ending"] .atlas-map{padding:0}
+.ending-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.ending-head b{display:block;font-size:15px;font-weight:800;letter-spacing:.06em}
+.ending-head span{display:block;margin-top:2px;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+.ending-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px}
+.ending-body p{margin:0 0 10px;font-size:13px;line-height:1.85;color:var(--ink-2);text-align:justify}
+.ending-body .ending-quote{margin:14px 0 4px;font-size:17px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-align:center}
+.ending-foot{display:flex;justify-content:flex-end;padding:10px 12px;border-top:1px solid var(--line)}
+.xp-ending{margin-top:8px;width:100%;justify-content:center;gap:6px;border-color:var(--accent);color:var(--accent);font-weight:700}
+.xp-ending:hover{background:var(--accent-soft)}
+@media (max-width:899px){.ending{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:62%}}
+</style>
+</head>
+<body data-level="overview" data-phase="intro">
+
+<!-- 扁平化图标库（内联 SVG symbol，禁用 emoji） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9.5M18.5 7H20M4 12h3.5M12.5 12H20M4 17h11.5M20.5 17H20"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.5V17M12 7.2v.3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.5 11.2 12 4.8l7.5 6.4"/><path d="M6.8 10v8.2a1.2 1.2 0 0 0 1.2 1.2h8a1.2 1.2 0 0 0 1.2-1.2V10"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h10M9 12h10M9 17.5h10"/><circle cx="5" cy="6.5" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="17.5" r="1.3"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10.5 12 16l6-5.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 17.6c5.4-2.2 2.2-8 7.6-11.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="watermark" aria-hidden="true"><span>Ebi</span><span>Ebi</span><span>Ebi</span><span>Ebi</span><span>Ebi</span><span>Ebi</span><span>Ebi</span><span>Ebi</span><span>Ebi</span><span>Ebi</span><span>Ebi</span><span>Ebi</span></div>
+
+<div class="app" id="app">
+  <header class="hud">
+    <div class="brand">
+      <h1>2026：中国外交的十二个月</h1>
+      <div class="sub"><span>融媒体交互专题</span><span class="badge">v15.2</span></div>
+    </div>
+    <div class="top-actions">
+      <div class="set-wrap" id="set-wrap">
+        <button id="btn-settings" class="ib" type="button" aria-expanded="false" aria-label="设置" title="设置"><svg class="ic"><use href="#i-sliders"/></svg></button>
+        <div class="set-pop" id="set-pop">
+          <div class="set-sec">显示</div>
+          <button class="set-row" id="btn-mode" type="button"><svg class="ic ic-mode"><use href="#i-moon"/></svg><span class="set-k">显示模式</span><span class="set-v mode-lbl">日间</span></button>
+          <div class="set-sec">地球</div>
+          <button class="set-row" id="btn-spin" type="button" aria-pressed="true"><svg class="ic"><use href="#i-spin"/></svg><span class="set-k">自动旋转</span><span class="set-v spin-lbl">开</span></button>
+          <button class="set-row" id="btn-reset" type="button"><svg class="ic"><use href="#i-target"/></svg><span class="set-k">重置视角</span></button>
+          <div class="set-sec ov-only">球面图层</div>
+          <div class="tool-col ov-only" id="ov-layer-chips"></div>
+          <div class="set-sec at-only">图层</div>
+          <div class="tool-col at-only" id="atlas-layer-chips"></div>
+          <div class="set-sec at-only">国际组织</div>
+          <div class="tool-col at-only" id="atlas-org-chips"></div>
+          <button class="tray-reset" type="button" id="layer-reset">重置图层</button>
+          <div class="set-sec">阅读</div>
+          <button class="set-row" id="btn-essay" type="button"><svg class="ic"><use href="#i-book"/></svg><span class="set-k">年度导语</span></button>
+          <button class="set-row" id="btn-notes" type="button"><svg class="ic"><use href="#i-info"/></svg><span class="set-k">备注与版权</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 层级一：3D 球面首页，三步：封面 -> 年度热点 -> 主题探索 ============ -->
+  <section class="level level-overview" id="level-overview" data-step="cover">
+    <main class="stage" id="stage-ov">
+      <canvas class="cv" id="cv-overview" aria-label="2026年中国外交地球仪"></canvas>
+
+      <!-- 封面：地球只作背景（薄纱保证标题可读）；全屏手势层盖住画布，进入前球面不可操控 -->
+      <div class="cover-veil" aria-hidden="true"></div>
+      <div class="cover-swipe" id="cover-swipe" aria-hidden="true"></div>
+
+      <!-- 第 1 步：封面，地球作背景；全屏下滑 / 右滑进入专题 -->
+      <div class="cover" id="cover">
+        <span class="cover-k">融媒体交互专题</span>
+        <h1 class="cover-t">中国外交 <em>2026</em></h1>
+        <p class="cover-s" id="cover-lead"></p>
+        <div class="cover-a">
+          <button class="btn cover-go" id="btn-cover-go" type="button">进入专题</button>
+          <span class="cover-hint" id="cover-hint"><svg class="ic"><use href="#i-down"/></svg><span class="sr-only">下滑或右滑开始</span></span>
+        </div>
+      </div>
+
+      <!-- 轮播卡片：年度热点步贴在球面事件点旁；主题页时移到地图层 -->
+      <div class="hl-layer" id="hl-layer"><article class="hl-card" id="hl-card"></article></div>
+
+      <!-- 第 3 步：主题探索。八大主题逐条弹出，球面保持可交互 -->
+      <aside class="xp-panel" id="xp-panel" aria-label="八大主题探索">
+        <span class="cover-k">主题探索</span>
+        <h2 class="xp-t">从八个方向，观察中国与世界的联系</h2>
+        <div class="xp-list" id="home-topics"></div>
+        <button class="btn xp-ending" id="btn-ending" type="button"><svg class="ic"><use href="#i-route"/></svg>全年外交航线 · 结语</button>
+      </aside>
+      <aside class="xp-hl" id="xp-hl" aria-label="年度热点回顾"></aside>
+
+      <div class="map-ref" id="ref-ov">地图为效果表现 · 不画任何界线 · 仅供参考</div>
+    </main>
+
+    <footer class="dock">
+      <div class="legal">
+        <div class="legal-main">
+          <span>本图为示意底图，不含国界线，不作领土与边界表达依据；国家名称为文字标注锚点，大洲分色为示意性地理分区，均不代表任何边界主张。本图仅为视觉效果表现，供事件位置参考，不作为任何领土与边界表达依据。</span>
+          <span>底图数据 Natural Earth（公有领域）· 年度热点事件 6 条、八大主题年度事件 30 条据 A稿已核实 · 其余 35 条为待核验条目 · 正式发布前须经地图规范审查</span>
+        </div>
+        <span class="ver">v15.2 / 2026-12</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ 层级二：新闻地图（平面，独立层级） ============ -->
+  <section class="level level-atlas" id="level-atlas">
+    <nav class="topic-nav" id="topic-nav" aria-label="八大主题导航">
+      <div class="tn-head">八大主题</div>
+      <div id="topic-nav-list"></div>
+      <button class="ib tn-home" id="nav-home" type="button" title="返回首页" aria-label="返回首页"><svg class="ic"><use href="#i-home"/></svg></button>
+    </nav>
+    <div class="atlas-map" id="atlas-map">
+      <canvas class="cv" id="cv-atlas" aria-label="2026年中国外交新闻地图"></canvas>
+      <div class="topic-strip topic-strip-map" id="topic-strip"></div>
+      <aside class="bilateral" id="bilateral-panel" aria-hidden="true">
+        <div class="bi-head">
+          <b id="bi-title">双边外交</b>
+          <button class="ib bi-close" id="bi-close" type="button" aria-label="关闭双边面板" title="关闭"><svg class="ic"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="bi-body" id="bi-body"></div>
+      </aside>
+      <aside class="ending" id="ending-panel" aria-label="结语">
+        <div class="ending-head"><div><b>结语</b><span id="ending-sub"></span></div><button class="ib" id="ending-close" type="button" title="返回首页" aria-label="返回首页"><svg class="ic"><use href="#i-close"/></svg></button></div>
+        <div class="ending-body" id="ending-body"></div>
+        <div class="ending-foot"><button class="btn" id="ending-home" type="button">返回首页</button></div>
+      </aside>
+      <div class="map-legend" id="atlas-legend"></div>
+      <div class="map-ref" id="ref-atlas">地图为效果表现 · 不画任何界线 · 仅供参考</div>
+      <div class="atlas-legal">
+        地图为效果表现，大洲分色与分区色块均为示意；本图在不绘制国界与海域界线的前提下，仅供事件位置参考
+        <span>本图不绘制国界与海域界线，仅海岸线与事件标记；色块与标注不代表任何边界主张</span>
+      </div>
+
+      <!-- 主题条：返回、主题名、条数、导语、二级分类（浮在地图右上） -->
+      <div class="topic-bar" id="topic-bar">
+        <div class="topic-head" id="topic-head"></div>
+        <div class="topic-subs" id="topic-subs"></div>
+      </div>
+      <div class="topic-intro" id="topic-intro" hidden>
+        <p id="topic-desc"></p>
+        <div class="np-meaning" id="topic-meaning" hidden></div>
+      </div>
+      <!-- 轮播卡片层（与球面共用同一张 #hl-card） -->
+      <div class="hl-layer" id="hl-layer-at"></div>
+      <!-- 事件目录：可折叠 -->
+      <aside class="topic-stack" id="topic-stack">
+        <button class="stack-h" id="stack-toggle" type="button" aria-expanded="false" title="事件目录" aria-label="事件目录"><svg class="ic"><use href="#i-list"/></svg><b>目录</b><span id="stack-n"></span></button>
+        <div class="topic-list" id="topic-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 新闻详情：桌面右侧面板 / 移动底部抽屉 -->
+  <aside class="card dpage" id="card" role="dialog" aria-label="新闻详情" aria-hidden="true">
+    <div class="card-head">
+      <button class="ib d-back" id="c-back" type="button" title="返回" aria-label="返回"><svg class="ic"><use href="#i-prev"/></svg></button>
+      <div class="card-meta" id="c-meta"></div>
+      <button class="ib card-close" id="card-close" type="button" aria-label="关闭详情" title="关闭"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <h2 class="card-title" id="c-title"></h2>
+    <div class="card-body" id="c-body"></div>
+    <div class="card-foot">
+      <div class="card-nav">
+        <button class="ib" id="btn-prev" type="button" title="上一条" aria-label="上一条"><svg class="ic"><use href="#i-prev"/></svg></button>
+        <button class="ib" id="btn-next" type="button" title="下一条" aria-label="下一条"><svg class="ic"><use href="#i-next"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 年度导语 -->
+  <div class="essay-page" id="essay-page" role="dialog" aria-label="年度导语">
+    <div class="essay-inner">
+      <div class="essay-top">
+        <button class="ib" id="btn-essay-back" type="button" title="返回" aria-label="返回"><svg class="ic"><use href="#i-prev"/></svg></button>
+        <span class="badge">年度导读</span>
+      </div>
+      <h2>2026：中国外交的十二个月</h2>
+      <div class="essay-meta">据《中国外交（新闻文稿）第二版》整理 · 2026 年 12 月</div>
+      <div class="essay-body">
+        <p id="essay-lead"></p>
+        <p id="essay-closing"></p>
+        <p class="essay-line" id="essay-line"></p>
+        <p class="essay-note">说明：本文为课程作业的年度导读，事件条目仍在逐条核验；具体访问性质、日期、职务与成果表述以正式通稿为准。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 备注层：版权 / 来源 / 用途 / 联系方式 -->
+  <div class="notes-page" id="notes-page" role="dialog" aria-label="备注与版权">
+    <div class="notes-inner">
+      <div class="notes-top">
+        <button class="ib" id="btn-notes-back" type="button" title="返回" aria-label="返回"><svg class="ic"><use href="#i-prev"/></svg></button>
+        <span class="badge">备注与版权</span>
+      </div>
+      <h2>备注与版权</h2>
+      <div id="notes-body"></div>
+    </div>
+  </div>
+
+  <div class="fallback" id="fallback">
+    <h2>2026：中国外交的十二个月（静态降级列表）</h2>
+    <div id="fallback-list"></div>
+  </div>
+</div>
+
+<script src="assets/land-110m.js"></script>
+<script src="assets/borders.js"></script>
+<script src="data.js"></script>
+<script src="app.min.js"></script>
+</body>
+</html>
