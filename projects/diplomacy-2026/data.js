@@ -271,6 +271,8 @@ window.NEWS_PANELS = [
  * 事件由新闻稿节点规则化导入，主分类与二级分类为编辑规则推断，未经逐条核定。
  * previewAllowPending：预览期允许展示 pending 事件（页面一律标注"待核验"）；
  * 正式发布置为 false，按逻辑稿 §7.5 只展示 published。
+ * v15.7：正式版口径，置 false —— 未经核实的条目不出现在读者页面上，
+ * 页面也不再显示"待核验"等编辑状态标记；核验字段仍留在数据里供门禁与后续修订使用。
  * 核验口径（v13.0）：A稿"年度热点事件"6 条已由编辑部确认核实，status = published；
  * 其余条目核验前一律为 draft，页面标注"待核验"，不得因门禁或展示需要改为已核实。 */
 window.DATA_META = {
@@ -279,7 +281,7 @@ window.DATA_META = {
   today: "2026-12-12",
   period: "2026-01-01 至 2026-12-01",
   imported: 53,
-  previewAllowPending: true,
+  previewAllowPending: false,
   note: "年度热点事件 6 条照录 A稿并已核实（published）；其余事件为新闻文稿节点导入，逐条核验前一律按 draft（初稿）处理，主分类为规则推断。状态枚举：draft / reviewing / verified / published。"
 };
 
@@ -792,3 +794,73 @@ window.IMAGE_CREDIT = "外交部";
     e.relatedIds = e.rel || [];
   }
 })();
+
+/* ———— 参考资料（v15.7） ————
+ * 全部引用资料集中在此，终章末尾的"参考资料"栏默认折叠，读者主动展开。
+ * 每条含发布机构、标题、发布日期、原文链接；按正文事件顺序分组，正文详情页不再重复列来源。
+ * event 为所属事件的 id（与 DATA 对应），title 为读者看到的事件名。 */
+window.REFS = [
+  {
+    section: "年度热点",
+    groups: [
+      { event: "d20260513-17", title: "特朗普时隔9年再次访华", items: [
+        { org: "中华人民共和国外交部", title: "习近平同美国总统特朗普会谈", date: "2026-05-14", url: "https://www.fmprc.gov.cn/wjdt_674879/gjldrhd_674881/202605/t20260514_11910264.shtml" },
+        { org: "中华人民共和国外交部", title: "外交部发言人就美国总统特朗普访华情况答记者问", date: "2026-05-15", url: "https://www.fmprc.gov.cn/fyrbt_673021/dhdw_673027/202605/t20260515_11910969.shtml" }
+      ]},
+      { event: "d20260520-19", title: "普京访华，中俄元首举行会谈", items: [
+        { org: "中华人民共和国外交部", title: "习近平同俄罗斯总统普京会谈", date: "2026-05-20", url: "https://www.fmprc.gov.cn/wjdt_674879/gjldrhd_674881/202605/t20260520_11914167.shtml" },
+        { org: "中华人民共和国外交部", title: "中华人民共和国和俄罗斯联邦关于进一步加强全面战略协作、深化睦邻友好合作的联合声明", date: "2026-05-21", url: "https://www.fmprc.gov.cn/ziliao_674904/1179_674909/202605/t20260521_11914932.shtml" }
+      ]},
+      { event: "d20260923-41", title: "习近平主席对美国进行国事访问", items: [
+        { org: "中华人民共和国外交部", title: "习近平抵达华盛顿对美国进行国事访问", date: "2026-09-24", url: "https://www.fmprc.gov.cn/zyxw/202609/t20260924_12030114.shtml" },
+        { org: "中华人民共和国外交部", title: "中美达成八点成果共识", date: "2026-09-26", url: "https://www.fmprc.gov.cn/zyxw/202609/t20260926_12031616.shtml" }
+      ]},
+      { event: "d20261118-51", title: "亚太经合组织第三十三次领导人非正式会议在深圳举行", items: [
+        { org: "中华人民共和国外交部", title: "习近平主持亚太经合组织第三十三次领导人非正式会议并发表重要讲话", date: "2026-11-19", url: "https://www.fmprc.gov.cn/gjhdq_676201/gjhdqzz_681964/lhg_682278/xgxw_682284/202611/t20261119_12062707.shtml" },
+        { org: "中华人民共和国外交部", title: "中国担任2026年亚太经合组织东道主成果清单", date: "2026-11-19", url: "https://www.fmprc.gov.cn/web/gjhdq_676201/gjhdqzz_681964/zgzyjz_148206/zywj_688970/202611/t20261119_12063130.shtml" }
+      ]},
+      { event: "d20261119-52", title: "中俄美元首在深圳举行历史性会晤", items: [
+        { org: "中华人民共和国外交部", title: "习近平主持中俄美元首会晤", date: "2026-11-19", url: "https://www.fmprc.gov.cn/web/wjb_673085/zzjg_673183/xws_674681/xgxw_674683/202611/t20261119_12063234.shtml" },
+        { org: "中华人民共和国外交部", title: "中俄美元首和平宣言", date: "2026-11-19", url: "https://www.fmprc.gov.cn/web/wjb_673085/zzjg_673183/xws_674681/xgxw_674683/202611/t20261119_12063191.shtml" }
+      ]},
+      { event: "d20261201-55", title: "金正恩对中国进行国事访问", items: [
+        { org: "中华人民共和国外交部", title: "习近平同朝鲜劳动党总书记、国务委员长金正恩会谈", date: "2026-12-01", url: "https://www.fmprc.gov.cn/web/zyxw/202612/t20261201_12070971.shtml" }
+      ]}
+    ]
+  },
+  {
+    section: "主题 01 · 推进周边友好合作",
+    groups: [
+      { event: "d20260414-11", title: "越共中央总书记、国家主席苏林访华", items: [
+        { org: "中华人民共和国外交部", title: "中华人民共和国和越南社会主义共和国关于在新时期持续深化全面战略合作伙伴关系、推动构建更高水平具有战略意义的中越命运共同体的联合声明", date: "2026-04-17", url: "https://www.fmprc.gov.cn/web/gjhdq_676201/gjhdqzz_681964/zgzyjz_148206/zywj_688970/202604/t20260417_11893770.shtml" },
+        { org: "中华人民共和国外交部", title: "中越签署一系列合作文件", date: "2026-04-17", url: "https://www.fmprc.gov.cn/ziliao_674904/1179_674909/202604/t20260417_11893964.shtml" }
+      ]},
+      { event: "a20260615-1", title: "缅甸总统敏昂莱访华", items: [
+        { org: "中华人民共和国外交部", title: "中华人民共和国和缅甸联邦共和国关于加快构建中缅命运共同体的联合声明", date: "2026-06-17", url: "https://www.fmprc.gov.cn/web/gjhdq_676201/gj_676203/yz_676205/1206_676788/1207_676800/202606/t20260617_11947835.shtml" }
+      ]},
+      { event: "a20260622-1", title: "孟加拉国总理塔里克·拉赫曼访华", items: [
+        { org: "中华人民共和国外交部", title: "中华人民共和国和孟加拉人民共和国联合公报", date: "2026-06-26", url: "https://www.fmprc.gov.cn/zyxw/202606/t20260626_11953123.shtml" }
+      ]},
+      { event: "a20260722-1", title: "中国—东盟外长会在马尼拉举行", items: [
+        { org: "中华人民共和国外交部", title: "中国—东盟外长会在马尼拉举行", date: "2026-07-23", url: "https://www.fmprc.gov.cn/wjbzhd/202607/t20260723_11990058.shtml" },
+        { org: "中华人民共和国外交部", title: "中国—东盟外长关于应对中东局势演变对本地区影响及加强区域能源合作的联合声明", date: "2026-07-24", url: "https://www.fmprc.gov.cn/wjb_673085/zzjg_673183/yzs_673193/xwlb_673195/202607/t20260724_11991217.shtml" }
+      ]},
+      { event: "a20260825-1", title: "中印边界问题特别代表举行第25次会晤", items: [
+        { org: "中华人民共和国外交部", title: "中印边界问题特别代表第25次会晤达成8点成果共识", date: "2026-08-26", url: "https://www.fmprc.gov.cn/zyxw/202608/t20260826_12011000.shtml" }
+      ]},
+      { event: "d20260830-35", title: "习近平主席对吉尔吉斯斯坦进行国事访问", items: [
+        { org: "中华人民共和国外交部", title: "习近平同吉尔吉斯斯坦总统扎帕罗夫会谈", date: "2026-08-31", url: "https://www.fmprc.gov.cn/wjb_673085/zzjg_673183/xws_674681/xgxw_674683/202608/t20260831_12013109.shtml" },
+        { org: "中华人民共和国外交部", title: "中华人民共和国和吉尔吉斯共和国永久睦邻友好合作条约", date: "2026-08-31", url: "https://www.fmprc.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676548/1207_676560/202608/t20260831_12013426.shtml" },
+        { org: "中华人民共和国外交部", title: "中华人民共和国和吉尔吉斯共和国关于高质量发展新时代全面战略伙伴关系的联合宣言", date: "2026-09-01", url: "https://www.fmprc.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676548/1207_676560/202609/t20260901_12013542.shtml" }
+      ]},
+      { event: "d20260901-36", title: "上海合作组织成员国元首理事会第二十六次会议在比什凯克举行", items: [
+        { org: "中华人民共和国外交部", title: "习近平出席上海合作组织成员国元首理事会第二十六次会议并发表重要讲话", date: "2026-09-01", url: "https://www.fmprc.gov.cn/wjdt_674879/gjldrhd_674881/202609/t20260901_12013896.shtml" },
+        { org: "中华人民共和国外交部", title: "上海合作组织二十五周年比什凯克宣言", date: "2026-09-02", url: "https://www.fmprc.gov.cn/zyxw/202609/t20260902_12014335.shtml" }
+      ]},
+      { event: "a20261130-1", title: "第十三届中国—中亚合作论坛在南京举行", items: [
+        { org: "南京市人民政府", title: "第十三届中国—中亚合作论坛在南京开幕", date: "2026-12-03", url: "https://www.nanjing.gov.cn/njxx/202612/t20261203_6054478.html" },
+        { org: "南京市商务局", title: "以城为媒，续写丝路友好合作新篇", date: "2026-12-03", url: "https://swj.nanjing.gov.cn/bmdt/202612/t20261203_6055059.html" }
+      ]}
+    ]
+  }
+];
