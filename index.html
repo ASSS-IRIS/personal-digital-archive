@@ -1,765 +1,1921 @@
 
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="个人数字档案馆，记录新闻专题、AIGC创作、技术实验、研究实践与学习记录。">
-  <meta name="theme-color" content="#242722">
-  <title>个人数字档案馆 | Personal Digital Archive</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Ebi. Personal Digital Archive — 一个持续生长的个人数字档案馆，收藏新闻与观察，记录研究与实践，也保存值得留下的创作与想法。">
+
+    <meta name="theme-color" content="#DDE1D7">
+
+    <title>Ebi. — Personal Digital Archive</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
 </head>
+
 
 <body>
 
-  <!-- ==============================
-       顶部导航
-  ============================== -->
-  <header class="site-header" id="top">
+    <!-- =====================================================
+         01. HEADER
+    ====================================================== -->
 
-    <a class="brand" href="#home">
-      <span class="brand-mark">A</span>
-      <span class="brand-copy">
-        <strong>个人数字档案馆</strong>
-        <small>PERSONAL DIGITAL ARCHIVE</small>
-      </span>
-    </a>
+    <header class="site-header" id="top">
 
-    <nav class="site-nav" aria-label="主导航">
-      <a href="#home" class="nav-link active">首页</a>
-      <a href="#works" class="nav-link">档案索引</a>
-      <a href="#about" class="nav-link">关于</a>
-      <a href="#contact" class="nav-link">联系</a>
-    </nav>
+        <div class="header-inner">
 
-    <div class="header-status">
-      <span></span>
-      ARCHIVE ONLINE
-    </div>
+            <a href="#home" class="brand" aria-label="Ebi 首页">
 
-  </header>
+                <span class="brand-name">Ebi.</span>
+
+                <span class="brand-divider"></span>
+
+                <span class="brand-description">
+                    PERSONAL<br>
+                    DIGITAL ARCHIVE
+                </span>
+
+            </a>
 
 
-  <main>
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
 
-    <!-- ==============================
-         首页主视觉
-    ============================== -->
-    <section id="home" class="hero page-section">
+                <a href="#home" class="nav-link is-active">
+                    首页
+                </a>
 
-      <div class="hero-main">
+                <a href="#works" class="nav-link">
+                    精选作品
+                </a>
 
-        <p class="hero-eyebrow">
-          A PERSONAL COLLECTION · EST. 2026
-        </p>
+                <a href="#archive" class="nav-link">
+                    档案分类
+                </a>
 
-        <h1>
-          记录思考，<br>
-          <em>保存创造。</em>
-        </h1>
+                <a href="#about" class="nav-link">
+                    关于
+                </a>
 
-        <p class="hero-description">
-          一个持续生长的个人数字档案馆。收录新闻专题、数字创作、
-          技术实验、研究实践与学习过程，让每一次探索都留下可回溯的痕迹。
-        </p>
+                <a href="#contact" class="nav-link">
+                    联系
+                </a>
 
-        <div class="hero-actions">
-          <a class="hero-primary" href="#works">
-            浏览档案 <span>↗</span>
-          </a>
-
-          <a class="hero-secondary" href="#about">
-            了解档案馆
-          </a>
-        </div>
-
-      </div>
+            </nav>
 
 
-      <aside class="hero-aside">
+            <div class="header-meta">
 
-        <div class="archive-stamp">
-          <span>PERSONAL</span>
-          <strong>ARCHIVE</strong>
-          <span>COLLECTION · 2026</span>
-        </div>
+                <span class="status-indicator"></span>
 
-        <div class="archive-meta">
+                <span>ARCHIVE ONLINE</span>
 
-          <div class="archive-meta-item">
-            <span>COLLECTIONS</span>
-            <strong>05 个档案分类</strong>
-          </div>
-
-          <div class="archive-meta-item">
-            <span>LOCATION</span>
-            <strong>31° N / 121° E</strong>
-          </div>
-
-          <div class="archive-meta-item">
-            <span>STATUS</span>
-            <strong>持续更新中</strong>
-          </div>
-
-        </div>
-
-      </aside>
-
-    </section>
+            </div>
 
 
-    <!-- ==============================
-         档案索引
-    ============================== -->
-    <section id="works" class="works-section page-section">
-
-      <div class="section-heading">
-
-        <div>
-          <p class="section-eyebrow">THE COLLECTION</p>
-          <h2>档案索引</h2>
-          <p class="section-description">
-            沿着分类，进入不同的创作与研究现场。
-          </p>
-        </div>
-
-        <div class="section-count">
-          <strong>05</strong>
-          <span>COLLECTIONS<br>IN ARCHIVE</span>
-        </div>
-
-      </div>
-
-
-      <!-- 分类筛选 -->
-      <div class="filter-buttons" role="group" aria-label="筛选档案分类">
-
-        <button
-          class="filter-btn active"
-          type="button"
-          data-filter="all"
-          aria-pressed="true">
-          全部档案 <span>05</span>
-        </button>
-
-        <button
-          class="filter-btn"
-          type="button"
-          data-filter="news"
-          aria-pressed="false">
-          新闻专题
-        </button>
-
-        <button
-          class="filter-btn"
-          type="button"
-          data-filter="aigc"
-          aria-pressed="false">
-          AIGC 创作
-        </button>
-
-        <button
-          class="filter-btn"
-          type="button"
-          data-filter="tech"
-          aria-pressed="false">
-          技术实验
-        </button>
-
-        <button
-          class="filter-btn"
-          type="button"
-          data-filter="research"
-          aria-pressed="false">
-          研究与实践
-        </button>
-
-        <button
-          class="filter-btn"
-          type="button"
-          data-filter="learning"
-          aria-pressed="false">
-          学习记录
-        </button>
-
-      </div>
-
-
-      <!-- ==============================
-           3D 档案盒展示区
-      ============================== -->
-      <div class="archive-scene" id="archive-scene">
-
-        <div class="archive-shelf">
-
-          <div class="archive-shelf-label">
-            <span>PERSONAL COLLECTION</span>
-            <span>ARCHIVE SERIES / 2026</span>
-          </div>
-
-
-          <!-- 档案盒陈列区 -->
-          <div class="archive-display" id="archive-display">
-
-
-            <!-- ==============================
-                 01 新闻专题
-            ============================== -->
-            <article class="archive-item" data-category="news">
-
-              <!-- 档案盒：独立点击区域 -->
-              <button
-                class="archive-box-trigger"
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
                 type="button"
+                aria-label="打开导航菜单"
                 aria-expanded="false"
-                aria-controls="archive-detail-news"
-                aria-label="打开新闻专题档案">
+                aria-controls="site-nav">
 
-                <div class="archive-box-3d" aria-hidden="true">
+                <span></span>
+                <span></span>
 
-                  <div class="archive-box-lid"></div>
-                  <div class="archive-box-side"></div>
+            </button>
 
-                  <div class="archive-box-front">
-                    <div class="archive-box-index">01</div>
-                    <div class="archive-box-symbol">刊</div>
-                    <div class="archive-box-name">新闻专题</div>
-                    <div class="archive-box-en">NEWS & JOURNALISM</div>
-                    <div class="archive-box-rule"></div>
+        </div>
 
-                    <div class="archive-box-meta">
-                      <span>专题策划</span>
-                      <span>01 / 05</span>
+    </header>
+
+
+
+    <main>
+
+
+        <!-- =================================================
+             02. HERO
+        ================================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-background">
+
+                <div class="hero-grid"></div>
+
+                <div class="hero-orbit hero-orbit-one"></div>
+
+                <div class="hero-orbit hero-orbit-two"></div>
+
+                <span class="hero-coordinate hero-coordinate-one">
+                    31° N / 121° E
+                </span>
+
+                <span class="hero-coordinate hero-coordinate-two">
+                    PERSONAL ARCHIVE / 2026
+                </span>
+
+                <span class="hero-cross hero-cross-one">+</span>
+
+                <span class="hero-cross hero-cross-two">+</span>
+
+            </div>
+
+
+            <div class="hero-container container">
+
+
+                <div class="hero-topline">
+
+                    <span>PERSONAL DIGITAL ARCHIVE</span>
+
+                    <span>AN ONGOING COLLECTION</span>
+
+                </div>
+
+
+
+                <div class="hero-main">
+
+
+                    <!-- Hero interactive archive -->
+
+                    <div class="hero-aside">
+
+                        <div class="hero-explorer">
+
+
+                            <div class="explorer-top">
+
+                                <span>ARCHIVE / INDEX</span>
+
+                                <span>01 — 03</span>
+
+                            </div>
+
+
+
+                            <div class="explorer-stage">
+
+                                <div class="explorer-orbit orbit-a"></div>
+
+                                <div class="explorer-orbit orbit-b"></div>
+
+                                <div class="explorer-core"></div>
+
+
+                                <!-- Default state -->
+
+                                <div class="explorer-default">
+
+                                    <span class="explorer-big-number">
+                                        E.
+                                    </span>
+
+                                    <span class="explorer-default-label">
+                                        A SPACE FOR IDEAS
+                                    </span>
+
+                                </div>
+
+
+                                <!-- News reveal -->
+
+                                <div class="explorer-reveal reveal-news">
+
+                                    <span class="reveal-number">
+                                        01 / NEWS
+                                    </span>
+
+                                    <span class="reveal-title">
+                                        观察世界
+                                    </span>
+
+                                    <span class="reveal-desc">
+                                        NEWS &amp; PERSPECTIVES
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Creative reveal -->
+
+                                <div class="explorer-reveal reveal-creative">
+
+                                    <span class="reveal-number">
+                                        02 / CREATIVE
+                                    </span>
+
+                                    <span class="reveal-title">
+                                        创造表达
+                                    </span>
+
+                                    <span class="reveal-desc">
+                                        CREATIVE WORKS
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Research reveal -->
+
+                                <div class="explorer-reveal reveal-research">
+
+                                    <span class="reveal-number">
+                                        03 / RESEARCH
+                                    </span>
+
+                                    <span class="reveal-title">
+                                        研究与思考
+                                    </span>
+
+                                    <span class="reveal-desc">
+                                        RESEARCH &amp; IDEAS
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="explorer-list">
+
+
+                                <button
+                                    class="explorer-item"
+                                    type="button"
+                                    data-explorer="news"
+                                    aria-label="查看观察世界">
+
+                                    <span class="explorer-item-number">
+                                        01
+                                    </span>
+
+                                    <span class="explorer-item-name">
+                                        观察世界
+                                    </span>
+
+                                    <span class="explorer-item-en">
+                                        OBSERVE
+                                    </span>
+
+                                    <span class="explorer-item-mark">
+                                        +
+                                    </span>
+
+                                </button>
+
+
+
+                                <button
+                                    class="explorer-item"
+                                    type="button"
+                                    data-explorer="creative"
+                                    aria-label="查看创造表达">
+
+                                    <span class="explorer-item-number">
+                                        02
+                                    </span>
+
+                                    <span class="explorer-item-name">
+                                        创造表达
+                                    </span>
+
+                                    <span class="explorer-item-en">
+                                        CREATE
+                                    </span>
+
+                                    <span class="explorer-item-mark">
+                                        +
+                                    </span>
+
+                                </button>
+
+
+
+                                <button
+                                    class="explorer-item"
+                                    type="button"
+                                    data-explorer="research"
+                                    aria-label="查看研究与思考">
+
+                                    <span class="explorer-item-number">
+                                        03
+                                    </span>
+
+                                    <span class="explorer-item-name">
+                                        研究与思考
+                                    </span>
+
+                                    <span class="explorer-item-en">
+                                        EXPLORE
+                                    </span>
+
+                                    <span class="explorer-item-mark">
+                                        +
+                                    </span>
+
+                                </button>
+
+
+                            </div>
+
+
+
+                            <div class="explorer-bottom">
+
+                                <span>THOUGHTS / WORKS / RECORDS</span>
+
+                                <span>EBI. ARCHIVE</span>
+
+                            </div>
+
+
+                        </div>
+
                     </div>
-                  </div>
 
-                  <div class="archive-box-depth"></div>
+
+
+                    <!-- Hero text -->
+
+                    <div class="hero-copy">
+
+
+                        <div class="hero-eyebrow">
+
+                            <span class="eyebrow-line"></span>
+
+                            <span>
+                                A PERSONAL DIGITAL ARCHIVE
+                            </span>
+
+                        </div>
+
+
+
+                        <h1 class="hero-title">
+
+                            记录思考，<br>
+
+                            <span class="hero-title-accent">
+                                保存创造。
+                            </span>
+
+                        </h1>
+
+
+
+                        <p class="hero-description">
+
+                            一个持续生长的个人数字档案馆。<br>
+
+                            收藏新闻与观察，记录研究与实践，<br>
+
+                            也保存那些值得留下的创作与想法。
+
+                        </p>
+
+
+
+                        <div class="hero-actions">
+
+                            <a href="#archive" class="hero-primary-link">
+
+                                <span>探索档案</span>
+
+                                <span class="link-arrow">→</span>
+
+                            </a>
+
+
+                            <a href="#about" class="hero-secondary-link">
+
+                                了解这个档案馆
+
+                            </a>
+
+                        </div>
+
+
+                    </div>
+
 
                 </div>
 
-              </button>
 
 
-              <!-- 档案内容：与档案盒分离 -->
-              <section
-                class="archive-item-detail"
-                id="archive-detail-news"
-                aria-label="新闻专题档案内容">
+                <div class="hero-bottom">
 
-                <div class="detail-header">
-                  <span class="detail-label">ARCHIVE 01 / NEWS</span>
-                  <h3>新闻专题</h3>
-                  <p>
-                    记录专题策划、新闻报道与数据可视化作品，
-                    整理重要议题及其背景脉络。
-                  </p>
+                    <div class="hero-bottom-left">
+
+                        <span class="hero-bottom-index">
+                            EST. 2026
+                        </span>
+
+                        <span>
+                            AN ONGOING COLLECTION
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-scroll">
+
+                        <span>SCROLL TO EXPLORE</span>
+
+                        <span class="scroll-line"></span>
+
+                    </div>
+
+
+                    <span>05 COLLECTIONS</span>
+
                 </div>
 
 
-                <!-- 项目列表 -->
-                <div class="detail-project-section">
+            </div>
 
-                  <div class="detail-project-heading">
-                    <span>PROJECT INDEX</span>
-                    <span>01 PROJECT</span>
-                  </div>
+        </section>
 
-                  <div class="detail-projects">
+
+
+
+        <!-- =================================================
+             03. SELECTED WORKS
+        ================================================== -->
+
+        <section class="works-section page-section" id="works">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-index">
+                            01 / SELECTED WORKS
+                        </span>
+
+                        <h2 class="section-title">
+                            精选作品
+                        </h2>
+
+                        <p class="section-description">
+                            从档案中选取的部分项目与实践。
+                        </p>
+
+                    </div>
+
+
+                    <div class="section-heading-aside">
+
+                        SELECTED<br>
+                        PROJECTS / 2026
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="featured-projects-grid">
+
+
+                    <!-- Real project -->
 
                     <a
-                      class="detail-project-card"
-                      href="projects/diplomacy-2026.html">
+                        href="projects/diplomacy-2026.html"
+                        class="featured-project-link">
 
-                      <span class="project-number">PROJECT 01</span>
 
-                      <span class="project-title">
-                        中国外交 2026
-                      </span>
+                        <div class="featured-project-visual">
 
-                      <span class="project-description">
-                        年度外交活动交互专题
-                      </span>
+                            <span class="featured-project-number">
+                                PROJECT / 001
+                            </span>
 
-                      <span class="project-enter">
-                        进入专题 ↗
-                      </span>
+
+                            <div class="featured-project-art">
+
+                                <div class="project-art-circle"></div>
+
+                                <div class="project-art-ring"></div>
+
+                                <div class="project-art-line"></div>
+
+                                <span class="project-art-label">
+                                    CHINA / WORLD / 2026
+                                </span>
+
+                            </div>
+
+
+                            <span class="featured-project-category">
+                                NEWS / INTERACTIVE STORY
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="featured-project-info">
+
+                            <div>
+
+                                <span class="project-meta">
+                                    2026 · NEWS FEATURE
+                                </span>
+
+                                <h3>
+                                    中国外交 2026
+                                </h3>
+
+                                <p>
+                                    年度外交活动数据可视化与交互专题
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
 
                     </a>
 
-                  </div>
-
-                </div>
-
-                <div class="detail-status">
-                  NEWS COLLECTION
-                </div>
-
-              </section>
-
-            </article>
 
 
-            <!-- ==============================
-                 02 AIGC 创作
-            ============================== -->
-            <article class="archive-item" data-category="aigc">
+                    <!-- Empty project slot -->
 
-              <button
-                class="archive-box-trigger"
-                type="button"
-                aria-expanded="false"
-                aria-controls="archive-detail-aigc"
-                aria-label="打开 AIGC 创作档案">
+                    <div class="featured-project-placeholder">
 
-                <div class="archive-box-3d" aria-hidden="true">
 
-                  <div class="archive-box-lid"></div>
-                  <div class="archive-box-side"></div>
+                        <div class="featured-project-visual">
 
-                  <div class="archive-box-front">
-                    <div class="archive-box-index">02</div>
-                    <div class="archive-box-symbol">艺</div>
-                    <div class="archive-box-name">AIGC 创作</div>
-                    <div class="archive-box-en">GENERATIVE CREATION</div>
-                    <div class="archive-box-rule"></div>
+                            <span class="featured-project-number">
+                                PROJECT / 002
+                            </span>
 
-                    <div class="archive-box-meta">
-                      <span>视觉与创意</span>
-                      <span>02 / 05</span>
+
+                            <div class="placeholder-visual">
+
+                                <span class="placeholder-plus">
+                                    +
+                                </span>
+
+                                <span class="placeholder-text">
+                                    NEXT PROJECT
+                                </span>
+
+                            </div>
+
+
+                            <span class="featured-project-category">
+                                TO BE CONTINUED
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="featured-project-info">
+
+                            <div>
+
+                                <span class="project-meta">
+                                    FUTURE COLLECTION
+                                </span>
+
+                                <h3>
+                                    更多作品，持续整理中
+                                </h3>
+
+                                <p>
+                                    下一份值得记录的创作与实践。
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
                     </div>
-                  </div>
 
-                  <div class="archive-box-depth"></div>
 
                 </div>
 
-              </button>
+
+            </div>
+
+        </section>
 
 
-              <section
-                class="archive-item-detail"
-                id="archive-detail-aigc"
-                aria-label="AIGC 创作档案内容">
-
-                <div class="detail-header">
-                  <span class="detail-label">ARCHIVE 02 / AIGC</span>
-                  <h3>AIGC 创作</h3>
-                  <p>
-                    收录 AI 图像、视频、视觉设计与数字内容创作，
-                    记录从创意构思到作品呈现的过程。
-                  </p>
-                </div>
-
-                <div class="detail-project-section">
-
-                  <div class="detail-project-heading">
-                    <span>PROJECT INDEX</span>
-                    <span>COMING SOON</span>
-                  </div>
-
-                  <div class="detail-empty">
-                    暂无收录项目
-                  </div>
-
-                </div>
-
-                <div class="detail-status">
-                  CREATIVE COLLECTION
-                </div>
-
-              </section>
-
-            </article>
 
 
-            <!-- ==============================
-                 03 技术实验
-            ============================== -->
-            <article class="archive-item" data-category="tech">
+        <!-- =================================================
+             04. ARCHIVE INDEX
+        ================================================== -->
 
-              <button
-                class="archive-box-trigger"
-                type="button"
-                aria-expanded="false"
-                aria-controls="archive-detail-tech"
-                aria-label="打开技术实验档案">
+        <section class="archive-section page-section" id="archive">
 
-                <div class="archive-box-3d" aria-hidden="true">
+            <div class="container">
 
-                  <div class="archive-box-lid"></div>
-                  <div class="archive-box-side"></div>
 
-                  <div class="archive-box-front">
-                    <div class="archive-box-index">03</div>
-                    <div class="archive-box-symbol">技</div>
-                    <div class="archive-box-name">技术实验</div>
-                    <div class="archive-box-en">TECH EXPERIMENTS</div>
-                    <div class="archive-box-rule"></div>
+                <div class="section-heading">
 
-                    <div class="archive-box-meta">
-                      <span>开发与测试</span>
-                      <span>03 / 05</span>
+                    <div>
+
+                        <span class="section-index">
+                            02 / ARCHIVE INDEX
+                        </span>
+
+                        <h2 class="section-title">
+                            档案索引
+                        </h2>
+
+                        <p class="section-description">
+                            五个方向，构成一个持续生长的个人档案系统。
+                        </p>
+
                     </div>
-                  </div>
-
-                  <div class="archive-box-depth"></div>
-
-                </div>
-
-              </button>
 
 
-              <section
-                class="archive-item-detail"
-                id="archive-detail-tech"
-                aria-label="技术实验档案内容">
+                    <div class="archive-heading-note">
 
-                <div class="detail-header">
-                  <span class="detail-label">ARCHIVE 03 / TECH</span>
-                  <h3>技术实验</h3>
-                  <p>
-                    记录程序开发、AI 工具部署、交互设计与技术测试，
-                    保留实验过程和阶段性成果。
-                  </p>
-                </div>
+                        SELECT A COLLECTION<br>
+                        TO EXPLORE
 
-                <div class="detail-project-section">
-
-                  <div class="detail-project-heading">
-                    <span>PROJECT INDEX</span>
-                    <span>COMING SOON</span>
-                  </div>
-
-                  <div class="detail-empty">
-                    暂无收录项目
-                  </div>
-
-                </div>
-
-                <div class="detail-status">
-                  TECHNICAL COLLECTION
-                </div>
-
-              </section>
-
-            </article>
-
-
-            <!-- ==============================
-                 04 研究与实践
-            ============================== -->
-            <article class="archive-item" data-category="research">
-
-              <button
-                class="archive-box-trigger"
-                type="button"
-                aria-expanded="false"
-                aria-controls="archive-detail-research"
-                aria-label="打开研究与实践档案">
-
-                <div class="archive-box-3d" aria-hidden="true">
-
-                  <div class="archive-box-lid"></div>
-                  <div class="archive-box-side"></div>
-
-                  <div class="archive-box-front">
-                    <div class="archive-box-index">04</div>
-                    <div class="archive-box-symbol">研</div>
-                    <div class="archive-box-name">研究与实践</div>
-                    <div class="archive-box-en">RESEARCH & PRACTICE</div>
-                    <div class="archive-box-rule"></div>
-
-                    <div class="archive-box-meta">
-                      <span>研究与分析</span>
-                      <span>04 / 05</span>
                     </div>
-                  </div>
-
-                  <div class="archive-box-depth"></div>
 
                 </div>
 
-              </button>
 
 
-              <section
-                class="archive-item-detail"
-                id="archive-detail-research"
-                aria-label="研究与实践档案内容">
 
-                <div class="detail-header">
-                  <span class="detail-label">ARCHIVE 04 / RESEARCH</span>
-                  <h3>研究与实践</h3>
-                  <p>
-                    整理文献研究、专题分析、实验数据与课程实践，
-                    呈现问题探索和研究过程。
-                  </p>
+                <div class="archive-grid" id="archive-grid">
+
+
+                    <!-- 01 News -->
+
+                    <article class="archive-card archive-card-news">
+
+                        <button
+                            class="archive-card-trigger"
+                            type="button"
+                            data-archive-trigger="news"
+                            aria-expanded="false"
+                            aria-controls="archive-detail-news">
+
+
+                            <div class="archive-card-top">
+
+                                <span class="archive-card-number">
+                                    01
+                                </span>
+
+                                <span class="archive-card-code">
+                                    NEWS / EDITORIAL
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="archive-art art-news">
+
+                                <div class="art-news-circle"></div>
+
+                                <div class="art-news-ring"></div>
+
+                                <div class="art-news-line"></div>
+
+                                <span class="art-news-coordinate">
+                                    N / 01
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="archive-card-bottom">
+
+                                <div>
+
+                                    <h3>新闻专题</h3>
+
+                                    <p>
+                                        STORIES &amp; PERSPECTIVES
+                                    </p>
+
+                                </div>
+
+                                <span class="archive-card-symbol">
+                                    +
+                                </span>
+
+                            </div>
+
+
+                        </button>
+
+                    </article>
+
+
+
+
+                    <!-- 02 Creative -->
+
+                    <article class="archive-card archive-card-creative">
+
+                        <button
+                            class="archive-card-trigger"
+                            type="button"
+                            data-archive-trigger="creative"
+                            aria-expanded="false"
+                            aria-controls="archive-detail-creative">
+
+
+                            <div class="archive-card-top">
+
+                                <span class="archive-card-number">
+                                    02
+                                </span>
+
+                                <span class="archive-card-code">
+                                    CREATIVE / ART
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="archive-art art-creative">
+
+                                <div class="art-creative-shape shape-one"></div>
+
+                                <div class="art-creative-shape shape-two"></div>
+
+                                <div class="art-creative-shape shape-three"></div>
+
+                            </div>
+
+
+
+                            <div class="archive-card-bottom">
+
+                                <div>
+
+                                    <h3>创意创作</h3>
+
+                                    <p>
+                                        IMAGE / VIDEO / DESIGN
+                                    </p>
+
+                                </div>
+
+                                <span class="archive-card-symbol">
+                                    +
+                                </span>
+
+                            </div>
+
+
+                        </button>
+
+                    </article>
+
+
+
+
+                    <!-- 03 Technology -->
+
+                    <article class="archive-card archive-card-tech">
+
+                        <button
+                            class="archive-card-trigger"
+                            type="button"
+                            data-archive-trigger="tech"
+                            aria-expanded="false"
+                            aria-controls="archive-detail-tech">
+
+
+                            <div class="archive-card-top">
+
+                                <span class="archive-card-number">
+                                    03
+                                </span>
+
+                                <span class="archive-card-code">
+                                    TECHNOLOGY / LAB
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="archive-art art-tech">
+
+                                <div class="art-tech-grid"></div>
+
+                                <div class="art-tech-core"></div>
+
+                                <div class="art-tech-cross"></div>
+
+                                <span class="art-tech-label">
+                                    T / 03
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="archive-card-bottom">
+
+                                <div>
+
+                                    <h3>技术实验</h3>
+
+                                    <p>
+                                        TOOLS &amp; EXPERIMENTS
+                                    </p>
+
+                                </div>
+
+                                <span class="archive-card-symbol">
+                                    +
+                                </span>
+
+                            </div>
+
+
+                        </button>
+
+                    </article>
+
+
+
+
+                    <!-- 04 Research -->
+
+                    <article class="archive-card archive-card-research">
+
+                        <button
+                            class="archive-card-trigger"
+                            type="button"
+                            data-archive-trigger="research"
+                            aria-expanded="false"
+                            aria-controls="archive-detail-research">
+
+
+                            <div class="archive-card-top">
+
+                                <span class="archive-card-number">
+                                    04
+                                </span>
+
+                                <span class="archive-card-code">
+                                    RESEARCH / PRACTICE
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="archive-art art-research">
+
+                                <div class="art-research-circle"></div>
+
+                                <div class="art-research-axis"></div>
+
+                                <div class="art-research-point"></div>
+
+                                <span class="art-research-label">
+                                    R / 04
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="archive-card-bottom">
+
+                                <div>
+
+                                    <h3>研究与实践</h3>
+
+                                    <p>
+                                        RESEARCH &amp; PRACTICE
+                                    </p>
+
+                                </div>
+
+                                <span class="archive-card-symbol">
+                                    +
+                                </span>
+
+                            </div>
+
+
+                        </button>
+
+                    </article>
+
+
+
+
+                    <!-- 05 Learning -->
+
+                    <article class="archive-card archive-card-learning">
+
+                        <button
+                            class="archive-card-trigger"
+                            type="button"
+                            data-archive-trigger="learning"
+                            aria-expanded="false"
+                            aria-controls="archive-detail-learning">
+
+
+                            <div class="archive-card-top">
+
+                                <span class="archive-card-number">
+                                    05
+                                </span>
+
+                                <span class="archive-card-code">
+                                    LEARNING / NOTES
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="archive-art art-learning">
+
+                                <div class="art-learning-sheet sheet-one"></div>
+
+                                <div class="art-learning-sheet sheet-two"></div>
+
+                                <div class="art-learning-lines"></div>
+
+                                <span class="art-learning-label">
+                                    L / 05
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="archive-card-bottom">
+
+                                <div>
+
+                                    <h3>学习记录</h3>
+
+                                    <p>
+                                        NOTES &amp; KNOWLEDGE
+                                    </p>
+
+                                </div>
+
+                                <span class="archive-card-symbol">
+                                    +
+                                </span>
+
+                            </div>
+
+
+                        </button>
+
+                    </article>
+
+
                 </div>
 
-                <div class="detail-project-section">
 
-                  <div class="detail-project-heading">
-                    <span>PROJECT INDEX</span>
-                    <span>COMING SOON</span>
-                  </div>
 
-                  <div class="detail-empty">
-                    暂无收录项目
-                  </div>
+
+                <div
+                    class="archive-selection-status"
+                    id="archive-selection-status"
+                    aria-live="polite">
+
+                    <span class="status-indicator"></span>
+
+                    <span>
+                        SELECT A COLLECTION TO VIEW ITS CONTENTS
+                    </span>
 
                 </div>
 
-                <div class="detail-status">
-                  RESEARCH COLLECTION
+
+
+
+                <!-- Archive detail panels -->
+
+                <div class="archive-detail-area">
+
+
+
+                    <!-- NEWS DETAILS -->
+
+                    <section
+                        class="archive-detail"
+                        id="archive-detail-news"
+                        data-detail="news"
+                        hidden>
+
+
+                        <div class="archive-detail-header">
+
+                            <div>
+
+                                <span class="detail-index">
+                                    COLLECTION / 01
+                                </span>
+
+                                <h3>新闻专题</h3>
+
+                                <p>
+                                    以专题策划、新闻叙事和交互表达记录现实。
+                                </p>
+
+                            </div>
+
+                            <span class="detail-count">
+                                02 ITEMS
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="archive-project-list">
+
+
+                            <a
+                                href="projects/diplomacy-2026.html"
+                                class="archive-project">
+
+                                <span class="archive-project-number">
+                                    001
+                                </span>
+
+                                <span class="archive-project-title">
+                                    中国外交 2026
+                                </span>
+
+                                <span class="archive-project-type">
+                                    INTERACTIVE FEATURE
+                                </span>
+
+                                <span class="archive-project-arrow">
+                                    →
+                                </span>
+
+                            </a>
+
+
+
+                            <div class="archive-project is-placeholder">
+
+                                <span class="archive-project-number">
+                                    002
+                                </span>
+
+                                <span class="archive-project-title">
+                                    待整理项目
+                                </span>
+
+                                <span class="archive-project-type">
+                                    COMING SOON
+                                </span>
+
+                                <span></span>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+
+
+
+                    <!-- CREATIVE DETAILS -->
+
+                    <section
+                        class="archive-detail"
+                        id="archive-detail-creative"
+                        data-detail="creative"
+                        hidden>
+
+
+                        <div class="archive-detail-header">
+
+                            <div>
+
+                                <span class="detail-index">
+                                    COLLECTION / 02
+                                </span>
+
+                                <h3>创意创作</h3>
+
+                                <p>
+                                    视觉设计、AIGC 图片与视频，以及其他创意作品。
+                                </p>
+
+                            </div>
+
+                            <span class="detail-count">
+                                02 ITEMS
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="archive-project-list">
+
+
+                            <div class="archive-project is-placeholder">
+
+                                <span class="archive-project-number">
+                                    001
+                                </span>
+
+                                <span class="archive-project-title">
+                                    待整理项目
+                                </span>
+
+                                <span class="archive-project-type">
+                                    COMING SOON
+                                </span>
+
+                                <span></span>
+
+                            </div>
+
+
+
+                            <div class="archive-project is-placeholder">
+
+                                <span class="archive-project-number">
+                                    002
+                                </span>
+
+                                <span class="archive-project-title">
+                                    待整理项目
+                                </span>
+
+                                <span class="archive-project-type">
+                                    COMING SOON
+                                </span>
+
+                                <span></span>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+
+
+
+                    <!-- TECH DETAILS -->
+
+                    <section
+                        class="archive-detail"
+                        id="archive-detail-tech"
+                        data-detail="tech"
+                        hidden>
+
+
+                        <div class="archive-detail-header">
+
+                            <div>
+
+                                <span class="detail-index">
+                                    COLLECTION / 03
+                                </span>
+
+                                <h3>技术实验</h3>
+
+                                <p>
+                                    工具、程序、数字产品与技术实践。
+                                </p>
+
+                            </div>
+
+                            <span class="detail-count">
+                                02 ITEMS
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="archive-project-list">
+
+
+                            <div class="archive-project is-placeholder">
+
+                                <span class="archive-project-number">
+                                    001
+                                </span>
+
+                                <span class="archive-project-title">
+                                    待整理项目
+                                </span>
+
+                                <span class="archive-project-type">
+                                    COMING SOON
+                                </span>
+
+                                <span></span>
+
+                            </div>
+
+
+
+                            <div class="archive-project is-placeholder">
+
+                                <span class="archive-project-number">
+                                    002
+                                </span>
+
+                                <span class="archive-project-title">
+                                    待整理项目
+                                </span>
+
+                                <span class="archive-project-type">
+                                    COMING SOON
+                                </span>
+
+                                <span></span>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+
+
+
+                    <!-- RESEARCH DETAILS -->
+
+                    <section
+                        class="archive-detail"
+                        id="archive-detail-research"
+                        data-detail="research"
+                        hidden>
+
+
+                        <div class="archive-detail-header">
+
+                            <div>
+
+                                <span class="detail-index">
+                                    COLLECTION / 04
+                                </span>
+
+                                <h3>研究与实践</h3>
+
+                                <p>
+                                    学术研究、实验数据、调查与专业实践。
+                                </p>
+
+                            </div>
+
+                            <span class="detail-count">
+                                02 ITEMS
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="archive-project-list">
+
+
+                            <div class="archive-project is-placeholder">
+
+                                <span class="archive-project-number">
+                                    001
+                                </span>
+
+                                <span class="archive-project-title">
+                                    待整理项目
+                                </span>
+
+                                <span class="archive-project-type">
+                                    COMING SOON
+                                </span>
+
+                                <span></span>
+
+                            </div>
+
+
+
+                            <div class="archive-project is-placeholder">
+
+                                <span class="archive-project-number">
+                                    002
+                                </span>
+
+                                <span class="archive-project-title">
+                                    待整理项目
+                                </span>
+
+                                <span class="archive-project-type">
+                                    COMING SOON
+                                </span>
+
+                                <span></span>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+
+
+
+                    <!-- LEARNING DETAILS -->
+
+                    <section
+                        class="archive-detail"
+                        id="archive-detail-learning"
+                        data-detail="learning"
+                        hidden>
+
+
+                        <div class="archive-detail-header">
+
+                            <div>
+
+                                <span class="detail-index">
+                                    COLLECTION / 05
+                                </span>
+
+                                <h3>学习记录</h3>
+
+                                <p>
+                                    知识积累、课程笔记、阅读与阶段性总结。
+                                </p>
+
+                            </div>
+
+                            <span class="detail-count">
+                                02 ITEMS
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="archive-project-list">
+
+
+                            <div class="archive-project is-placeholder">
+
+                                <span class="archive-project-number">
+                                    001
+                                </span>
+
+                                <span class="archive-project-title">
+                                    待整理项目
+                                </span>
+
+                                <span class="archive-project-type">
+                                    COMING SOON
+                                </span>
+
+                                <span></span>
+
+                            </div>
+
+
+
+                            <div class="archive-project is-placeholder">
+
+                                <span class="archive-project-number">
+                                    002
+                                </span>
+
+                                <span class="archive-project-title">
+                                    待整理项目
+                                </span>
+
+                                <span class="archive-project-type">
+                                    COMING SOON
+                                </span>
+
+                                <span></span>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+
                 </div>
 
-              </section>
 
-            </article>
+            </div>
+
+        </section>
 
 
-            <!-- ==============================
-                 05 学习记录
-            ============================== -->
-            <article class="archive-item" data-category="learning">
 
-              <button
-                class="archive-box-trigger"
-                type="button"
-                aria-expanded="false"
-                aria-controls="archive-detail-learning"
-                aria-label="打开学习记录档案">
 
-                <div class="archive-box-3d" aria-hidden="true">
+        <!-- =================================================
+             05. ABOUT
+        ================================================== -->
 
-                  <div class="archive-box-lid"></div>
-                  <div class="archive-box-side"></div>
+        <section class="about-section page-section" id="about">
 
-                  <div class="archive-box-front">
-                    <div class="archive-box-index">05</div>
-                    <div class="archive-box-symbol">学</div>
-                    <div class="archive-box-name">学习记录</div>
-                    <div class="archive-box-en">LEARNING NOTES</div>
-                    <div class="archive-box-rule"></div>
+            <div class="container">
 
-                    <div class="archive-box-meta">
-                      <span>知识与成长</span>
-                      <span>05 / 05</span>
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-index">
+                            03 / ABOUT THE ARCHIVE
+                        </span>
+
+                        <h2 class="section-title">
+                            关于档案馆
+                        </h2>
+
                     </div>
-                  </div>
-
-                  <div class="archive-box-depth"></div>
-
-                </div>
-
-              </button>
 
 
-              <section
-                class="archive-item-detail"
-                id="archive-detail-learning"
-                aria-label="学习记录档案内容">
+                    <div class="section-heading-aside">
 
-                <div class="detail-header">
-                  <span class="detail-label">ARCHIVE 05 / LEARNING</span>
-                  <h3>学习记录</h3>
-                  <p>
-                    保存课程学习、知识整理、技能训练与阶段性总结，
-                    形成持续更新的个人知识档案。
-                  </p>
-                </div>
+                        ABOUT<br>
+                        EBI.
 
-                <div class="detail-project-section">
-
-                  <div class="detail-project-heading">
-                    <span>PROJECT INDEX</span>
-                    <span>COMING SOON</span>
-                  </div>
-
-                  <div class="detail-empty">
-                    暂无收录项目
-                  </div>
+                    </div>
 
                 </div>
 
-                <div class="detail-status">
-                  LEARNING COLLECTION
+
+
+
+                <div class="about-layout">
+
+
+                    <div class="about-intro">
+
+                        <span class="about-intro-label">
+                            PERSONAL COLLECTION
+                        </span>
+
+                        <span class="about-mark">
+                            E.
+                        </span>
+
+                        <span class="about-intro-label">
+                            ESTABLISHED / 2026
+                        </span>
+
+                    </div>
+
+
+
+
+                    <div class="about-content">
+
+
+                        <h3>
+                            记录，是为了让思考留下痕迹。
+                        </h3>
+
+
+                        <p>
+                            Ebi. 是一个持续生长的个人数字档案馆，
+                            用来整理作品、保存观察、记录学习与实践。
+                            它既是个人创作的展示空间，也是一个不断积累的数字记录系统。
+                        </p>
+
+
+                        <p>
+                            从新闻专题到创意表达，从技术实验到学术研究，
+                            不同方向的内容在这里被分类、整理，并逐渐形成自己的联系。
+                        </p>
+
+
+
+
+                        <div class="about-fields">
+
+
+                            <div class="about-field">
+
+                                <span class="field-number">01</span>
+
+                                <span class="field-name">
+                                    新闻与传播
+                                </span>
+
+                                <span class="field-description">
+                                    JOURNALISM &amp; MEDIA
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="about-field">
+
+                                <span class="field-number">02</span>
+
+                                <span class="field-name">
+                                    创意与设计
+                                </span>
+
+                                <span class="field-description">
+                                    CREATIVE &amp; DESIGN
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="about-field">
+
+                                <span class="field-number">03</span>
+
+                                <span class="field-name">
+                                    技术与实验
+                                </span>
+
+                                <span class="field-description">
+                                    TECHNOLOGY &amp; LAB
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="about-field">
+
+                                <span class="field-number">04</span>
+
+                                <span class="field-name">
+                                    研究与学习
+                                </span>
+
+                                <span class="field-description">
+                                    RESEARCH &amp; LEARNING
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
                 </div>
 
-              </section>
 
-            </article>
+            </div>
 
-
-          </div>
-          <!-- 档案盒陈列区结束 -->
+        </section>
 
 
-          <div class="archive-shelf-bottom">
-            <span>THE PERSONAL ARCHIVE</span>
-            <span>FIVE COLLECTIONS</span>
-          </div>
+
+
+        <!-- =================================================
+             06. CONTACT
+        ================================================== -->
+
+        <section class="contact-section page-section" id="contact">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-index">
+                            04 / CONTACT
+                        </span>
+
+                        <h2 class="section-title">
+                            保持联系
+                        </h2>
+
+                        <p class="section-description">
+                            欢迎交流、合作与分享。
+                        </p>
+
+                    </div>
+
+
+                    <div class="section-heading-aside">
+
+                        GET IN TOUCH<br>
+                        CONNECT WITH EBI
+
+                    </div>
+
+                </div>
+
+
+
+
+                <div class="contact-grid contact-grid-compact">
+
+
+                    <!-- Email -->
+
+                    <div class="contact-card">
+
+                        <span class="contact-icon-wrap">
+
+                            <svg class="contact-icon icon-email"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true">
+
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+
+                                <path d="M4 7L12 13L20 7"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="contact-name">
+                            邮箱
+                        </span>
+
+                        <span class="contact-label">
+                            EMAIL
+                        </span>
+
+                    </div>
+
+
+
+
+                    <!-- Feishu -->
+
+                    <div class="contact-card">
+
+                        <span class="contact-icon-wrap">
+
+                            <svg class="contact-icon icon-feishu"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true">
+
+                                <path d="M4 13.5L19.5 4L15 20L10.5 13.5L4 13.5Z"></path>
+
+                                <path d="M10.5 13.5L19.5 4"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="contact-name">
+                            飞书
+                        </span>
+
+                        <span class="contact-label">
+                            FEISHU
+                        </span>
+
+                    </div>
+
+
+
+
+                    <!-- Bilibili -->
+
+                    <div class="contact-card">
+
+                        <span class="contact-icon-wrap">
+
+                            <svg class="contact-icon icon-bilibili"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true">
+
+                                <rect x="3" y="7" width="18" height="13" rx="3"></rect>
+
+                                <path d="M8 4L10 7"></path>
+
+                                <path d="M16 4L14 7"></path>
+
+                                <path d="M9 12V15"></path>
+
+                                <path d="M15 12V15"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="contact-name">
+                            哔哩哔哩
+                        </span>
+
+                        <span class="contact-label">
+                            BILIBILI
+                        </span>
+
+                    </div>
+
+
+
+
+                    <!-- Weibo -->
+
+                    <div class="contact-card">
+
+                        <span class="contact-icon-wrap">
+
+                            <svg class="contact-icon icon-weibo"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true">
+
+                                <path d="M3 12C5.5 7.5 9 5.5 12 5.5C15 5.5 18.5 7.5 21 12C18.5 16.5 15 18.5 12 18.5C9 18.5 5.5 16.5 3 12Z"></path>
+
+                                <circle cx="12" cy="12" r="3"></circle>
+
+                                <circle cx="12" cy="12" r="1"></circle>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="contact-name">
+                            微博
+                        </span>
+
+                        <span class="contact-label">
+                            WEIBO
+                        </span>
+
+                    </div>
+
+
+
+
+                    <!-- Rednote -->
+
+                    <div class="contact-card">
+
+                        <span class="contact-icon-wrap">
+
+                            <svg class="contact-icon icon-rednote"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true">
+
+                                <path d="M4 5.5C4 4.7 4.7 4 5.5 4H18.5C19.3 4 20 4.7 20 5.5V19L12 16L4 19V5.5Z"></path>
+
+                                <path d="M8 8H16"></path>
+
+                                <path d="M8 11H15"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="contact-name">
+                            小红书
+                        </span>
+
+                        <span class="contact-label">
+                            REDNOTE
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+
+                <div class="contact-bottom">
+
+                    <span>
+                        CONTACT INFORMATION WILL BE UPDATED
+                    </span>
+
+                    <span>
+                        EBI. / 2026
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         07. FOOTER
+    ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+
+            <div class="footer-brand">
+
+                <span class="footer-brand-name">
+                    Ebi.
+                </span>
+
+                <span class="footer-brand-description">
+                    PERSONAL DIGITAL ARCHIVE
+                </span>
+
+            </div>
+
+
+
+            <div class="footer-meta">
+
+                <span>
+                    © 2026 EBI.
+                </span>
+
+                <span>
+                    ALL RECORDS ARE PART OF AN ONGOING COLLECTION.
+                </span>
+
+            </div>
+
+
+
+            <a href="#top" class="back-to-top">
+
+                <span>
+                    BACK TO TOP
+                </span>
+
+                <span>
+                    ↑
+                </span>
+
+            </a>
+
 
         </div>
 
-
-        <!-- 交互提示 -->
-        <p class="archive-interaction-hint">
-          MOVE TO EXPLORE
-          <i></i>
-          CLICK TO OPEN
-          <i></i>
-          ESC TO CLOSE
-        </p>
-
-        <p
-          class="selection-status"
-          id="archive-selection-status"
-          aria-live="polite">
-          选择一只档案盒，开启对应档案
-        </p>
-
-      </div>
-      <!-- 3D 档案盒展示区结束 -->
+    </footer>
 
 
-      <div class="works-footer">
-        <span>END OF CURRENT INDEX</span>
-        <span>MORE FILES WILL BE ADDED</span>
-      </div>
-
-    </section>
 
 
-    <!-- ==============================
-         关于档案馆
-    ============================== -->
-    <section id="about" class="about-section page-section">
+    <!-- Main JavaScript -->
 
-      <div class="section-heading">
-        <div>
-          <p class="section-eyebrow">ABOUT THE ARCHIVE</p>
-          <h2>关于档案馆</h2>
-          <p class="section-description">
-            一个记录实践、积累经验与保存思考的个人空间。
-          </p>
-        </div>
-      </div>
-
-
-      <div class="about-content">
-
-        <div class="about-intro">
-
-          <h3>让过程留下痕迹。</h3>
-
-          <p>
-            这里不仅展示完成的作品，也记录从问题、构思、尝试到修正的过程。
-            档案馆将不同领域的探索分类保存，让零散的实践逐渐形成可追溯的知识与作品体系。
-          </p>
-
-          <p>
-            内容会随着学习与创作持续更新。
-          </p>
-
-        </div>
-
-
-        <div class="about-details">
-
-          <div class="about-item">
-            <span>01</span>
-            <div>
-              <h4>新闻与传播</h4>
-              <p>新闻专题、议题策划与可视化叙事。</p>
-            </div>
-          </div>
-
-          <div class="about-item">
-            <span>02</span>
-            <div>
-              <h4>数字创作</h4>
-              <p>AIGC 图像、视频与视觉表达。</p>
-            </div>
-          </div>
-
-          <div class="about-item">
-            <span>03</span>
-            <div>
-              <h4>技术探索</h4>
-              <p>代码实践、AI 工具与工作流实验。</p>
-            </div>
-          </div>
-
-          <div class="about-item">
-            <span>04</span>
-            <div>
-              <h4>研究实践</h4>
-              <p>研究项目、调查报告与课程实践成果。</p>
-            </div>
-          </div>
-
-          <div class="about-item">
-            <span>05</span>
-            <div>
-              <h4>学习成长</h4>
-              <p>课程笔记、阅读积累、技能训练与阶段复盘。</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ==============================
-         联系方式
-    ============================== -->
-    <section id="contact" class="contact-section page-section">
-
-      <p class="section-eyebrow">GET IN TOUCH</p>
-
-      <h2>保持联系</h2>
-
-      <p>
-        如果你对这里的项目、创作或技术实验感兴趣，欢迎交流。
-      </p>
-
-      <a class="contact-link" href="mailto:hello@example.com">
-        hello@example.com ↗
-      </a>
-
-      <small class="contact-note">
-        请将示例邮箱替换为你实际使用的联系邮箱。
-      </small>
-
-    </section>
-
-  </main>
-
-
-  <!-- ==============================
-       页脚
-  ============================== -->
-  <footer class="site-footer">
-    <span>© 2026 PERSONAL DIGITAL ARCHIVE</span>
-    <span>BUILT TO RECORD · MADE TO EXPLORE</span>
-  </footer>
-
-
-  <!-- 返回顶部 -->
-  <button
-    id="back-to-top"
-    type="button"
-    aria-label="返回顶部">
-    ↑
-  </button>
-
-
-  <!-- JavaScript -->
-  <script src="js/main.js"></script>
+    <script src="js/main.js" defer></script>
 
 </body>
+
 </html>
