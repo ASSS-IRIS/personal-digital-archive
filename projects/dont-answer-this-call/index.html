@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F7F4EC">
+<title>别接这通电话｜四段话术，15个陷阱</title>
+<meta name="description" content="校园反诈互动融合新闻：四个由公安机关公开通报话术改编的模拟场景，15个陷阱。全部体验完成后解锁真实案例与来源。">
+<meta name="author" content="Ebi">
+<meta name="copyright" content="Ebi">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="别接这通电话｜四段话术，15个陷阱">
+<meta property="og:description" content="来电、借钱、兼职、短信，一屏一个场景，15个陷阱。所有情节为虚构演示，真实案例与数据均标注来源。">
+<meta property="og:image" content="assets/img/share-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="别接这通电话">
+<meta name="twitter:image" content="assets/img/share-cover.png">
+
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/experience.css">
+<link rel="stylesheet" href="assets/css/news.css">
+<link rel="stylesheet" href="assets/css/immersive.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <span class="topbar__brand">别接这通电话</span>
+    <div class="topbar__right">
+      <span class="topbar__tag" id="topCount">陷阱 0 / 15</span>
+      <button class="sound" id="soundBtn" type="button" aria-pressed="true">
+        <i class="sound__dot" aria-hidden="true"></i><span id="soundLabel">声音 开</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="stage">
+
+  <!-- 开场 -->
+  <section class="screen screen--intro" id="screenIntro">
+    <div class="mast">
+      <div class="wrap">
+        <p class="mast__kicker">校园反诈 · 互动融合新闻</p>
+        <h1 class="mast__title">别接这通电话</h1>
+        <p class="mast__sub">四段话术，<span data-trap-total>15</span> 个陷阱。你能一个都不踩吗？</p>
+
+        <p class="mast__lead">
+          四个场景，全部改编自公安机关公开通报的真实话术。走完，才解锁文末的真实案例。
+        </p>
+
+        <div class="mast__cta">
+          <button class="btn btn--primary" id="startBtn" type="button">开始体验</button>
+        </div>
+
+        <ul class="mast__strip">
+          <li><b>4</b>个场景</li>
+          <li><b data-trap-total>15</b>个陷阱</li>
+          <li><b>0</b>项信息采集</li>
+        </ul>
+        <p class="mast__note">模拟情节为虚构演示，人物与机构均不指向真实主体。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景 1 -->
+  <section class="screen screen--immersive" id="screenScene1" hidden>
+    <div class="wrap">
+      <div class="scene__copy">
+        <div class="step"><span class="step__num">场景 1 / 4</span></div>
+        <h2 class="screen__title">来电：不关就要扣 800</h2>
+        <p class="screen__lead">平台客服说，你误开了"百万保障"，今晚起每月扣费。</p>
+
+        <p class="demo-badge">模拟来电 · 不会拨出任何真实电话</p>
+      </div>
+
+      <div class="phone">
+        <div class="phone__notch" aria-hidden="true"></div>
+        <div class="phone__screen" id="phoneScreen" aria-live="polite"></div>
+      </div>
+
+      <p class="screen__note">先制造“正在损失”，再以帮忙的姿态接管流程。</p>
+
+      <div class="result-card" id="phoneResult" hidden></div>
+    </div>
+  </section>
+
+  <!-- 场景 2 -->
+  <section class="screen screen--tint screen--immersive" id="screenScene2" hidden>
+    <div class="wrap">
+      <div class="scene__copy">
+        <div class="step"><span class="step__num">场景 2 / 4</span></div>
+        <h2 class="screen__title">借钱：头像对了，声音也对了</h2>
+        <p class="screen__lead">同学说手机摔了，急需 2000 元，还要你转到"朋友的账户"。</p>
+
+        <p class="demo-badge">模拟微信聊天 · 不连接任何真实账号</p>
+      </div>
+
+      <div class="chat" id="chatBox">
+        <div class="statusbar statusbar--light" aria-hidden="true">
+          <span>21:47</span>
+          <span class="statusbar__icons"><i class="ic-signal"></i><i class="ic-wifi"></i><i class="ic-battery"></i></span>
+        </div>
+        <div class="chat__bar">
+          <span class="chat__back" aria-hidden="true">‹</span>
+          <span class="chat__avatar" aria-hidden="true">周</span>
+          <div class="chat__who">
+            <strong>周雨（虚构）</strong>
+            <small>同专业同学</small>
+          </div>
+          <span class="chat__fake">模拟</span>
+          <span class="chat__more" aria-hidden="true">···</span>
+        </div>
+        <div class="chat__body" id="chatBody" aria-live="polite"></div>
+        <div id="chatChoices"></div>
+        <div class="chat__input" aria-hidden="true">
+          <span class="chat__voiceIco"></span>
+          <span class="chat__field">发送消息</span>
+          <span class="chat__emoji"></span>
+          <span class="chat__plus">＋</span>
+        </div>
+      </div>
+
+      <div class="result-card" id="chatResult" hidden></div>
+    </div>
+  </section>
+
+  <!-- 场景 3 -->
+  <section class="screen screen--immersive" id="screenScene3" hidden>
+    <div class="wrap">
+      <div class="scene__copy">
+        <div class="step"><span class="step__num">场景 3 / 4</span></div>
+        <h2 class="screen__title">兼职：日结 150，先垫 50</h2>
+        <p class="screen__lead">五步之内，一个人可以从"赚零花钱"走到"交解冻费"。</p>
+
+        <p class="demo-badge">模拟兼职群 · 不涉及真实平台与转账</p>
+      </div>
+
+      <div class="job" id="jobBox">
+        <div class="statusbar statusbar--light" aria-hidden="true">
+          <span>21:52</span>
+          <span class="statusbar__icons"><i class="ic-signal"></i><i class="ic-wifi"></i><i class="ic-battery"></i></span>
+        </div>
+        <div class="job__head">
+          <span class="job__back" aria-hidden="true">‹</span>
+          <span class="job__group">兼职群 (23)</span>
+          <span class="job__step" id="jobStep">环节 1 / 5</span>
+          <span class="job__more" aria-hidden="true">···</span>
+        </div>
+        <div class="job__body">
+          <div class="job__msg" id="jobMsg"></div>
+          <div class="job__ask" id="jobAsk"></div>
+          <div class="job__choices" id="jobChoices"></div>
+          <div class="job__feedback" id="jobFeedback" hidden></div>
+        </div>
+        <div class="job__input" aria-hidden="true">
+          <span class="chat__voiceIco"></span>
+          <span class="chat__field">发送消息</span>
+          <span class="chat__emoji"></span>
+          <span class="chat__plus">＋</span>
+        </div>
+      </div>
+
+      <div class="result-card" id="jobResult" hidden></div>
+    </div>
+  </section>
+
+  <!-- 场景 4 -->
+  <section class="screen screen--tint screen--immersive" id="screenScene4" hidden>
+    <div class="wrap">
+      <div class="scene__copy">
+        <div class="step"><span class="step__num">场景 4 / 4</span></div>
+        <h2 class="screen__title">短信：学籍补录，今晚截止</h2>
+        <p class="screen__lead">短信里有一个链接，页面看起来像学校的教务系统。</p>
+
+        <p class="demo-badge">模拟短信与网页 · 不连接真实系统</p>
+      </div>
+
+      <div class="phone phone--sms">
+        <div class="phone__notch" aria-hidden="true"></div>
+        <div class="phone__screen phone__screen--light" id="smsScreen" aria-live="polite"></div>
+      </div>
+
+      <p class="screen__note">短信里的链接不等于学校官网。域名、协议和登录方式，都是判断依据。</p>
+
+      <div class="result-card" id="smsResult" hidden></div>
+    </div>
+  </section>
+
+  <!-- 结算 -->
+  <section class="screen screen--summary" id="screenSummary" hidden>
+    <div class="wrap">
+      <div class="step"><span class="step__num">结算</span></div>
+      <h2 class="screen__title">你的陷阱报告</h2>
+
+      <div id="summaryBody"></div>
+
+      <div class="gate" id="newsGate">
+        <p class="gate__text" id="gateText">继续下滑，阅读真实案例</p>
+        <span class="gate__arrow" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新闻（滑到结算底部后出现） -->
+  <section class="screen screen--news" id="screenNews" hidden>
+
+    <div class="reader" id="reader">
+      <div class="reader__inner wrap">
+        <div class="reader__meta">
+          <span class="reader__kicker">语音</span>
+          <span class="reader__state" id="readerState" aria-live="polite">未开始</span>
+        </div>
+        <div class="reader__actions">
+          <button class="speakBtn speakBtn--main" id="readAll" type="button" aria-pressed="false" hidden>
+            <span class="speakBtn__ico" aria-hidden="true"></span>
+            <span id="readAllLabel">朗读全文</span>
+          </button>
+          <button class="speakBtn" id="readStop" type="button" hidden>停止</button>
+          <button class="speakBtn speakBtn--ghost" id="ttsToggle" type="button" aria-pressed="true">朗读 开</button>
+        </div>
+      </div>
+      <div class="reader__progress" aria-hidden="true"><i id="readProgress"></i></div>
+    </div>
+
+    <div class="news-seam">
+      <div class="wrap">
+        <span class="news-seam__kick">体验结束 · 进入阅读</span>
+        <p class="news-seam__text">你刚走过的四段话术，都能在公开通报里找到几乎相同的版本。</p>
+      </div>
+    </div>
+
+    <div class="news-open">
+      <div class="wrap">
+        <p class="news-open__kicker">真实案例与数据</p>
+        <h2 class="news-open__title">这些话术，都有出处</h2>
+        <p class="news-open__lead" id="leadText">
+          这些场景不是编的。公安部、人民公安报及多地公安机关 2026 年公布的案例中，
+          出现了几乎相同的话术。来源列在文末。
+        </p>
+        <button class="speakInline" id="speakLead" type="button" hidden>朗读导语</button>
+
+        <div class="statgrid" id="statGrid"></div>
+        <p class="src-inline">数据来源：<a class="cite" href="#src-1">[1]</a> 公安部2026年6月12日新闻发布会。</p>
+        <button class="speakInline" id="speakStats" type="button" hidden>朗读数据</button>
+      </div>
+    </div>
+
+    <div class="news-cases">
+      <div class="wrap">
+        <h3 class="news-h3">四个真实案例</h3>
+        <div id="caseList"></div>
+
+        <h3 class="news-h3">只做三件事</h3>
+        <ol class="actions" id="actionList">
+          <li><span>停</span><div><strong>挂断</strong><p>催你"现在马上""别告诉别人"的，都在剥夺你核实的时间。</p></div></li>
+          <li><span>核</span><div><strong>换渠道</strong><p>用你自己找到的官方入口，不打对方给的号码。</p></div></li>
+          <li><span>报</span><div><strong>报警</strong><p>已转账打110；拿不准打96110。</p></div></li>
+        </ol>
+        <button class="speakInline" id="speakActions" type="button" hidden>朗读这三步</button>
+
+        <div class="numbers" id="numberList">
+          <div>
+            <strong>96110</strong>
+            <p>反诈专用号码，2019年11月8日启用，全国31个省区市均已开通：预警劝阻、防骗咨询、涉诈举报。</p>
+            <small>来源：公安部，2026年6月15日 <a class="cite" href="#src-6">[6]</a></small>
+          </div>
+          <div>
+            <strong>110</strong>
+            <p>说清转账时间、金额、对方账号，申请紧急止付；保存聊天记录与转账凭证。</p>
+            <small>来源：人民公安报，2026年8月20日</small>
+          </div>
+        </div>
+        <button class="speakInline" id="speakNumbers" type="button" hidden>朗读求助方式</button>
+
+        <div class="sources-block">
+          <h3 class="news-h3">资料来源</h3>
+          <ol id="sourceList"></ol>
+          <p class="sources-note">
+            以上链接均于2026年12月核验。四个模拟场景为虚构演示，人物、机构、号码均不指向真实主体。
+          </p>
+        </div>
+
+        <footer class="foot">
+          <p>《别接这通电话》· 校园反诈互动融合新闻 · 2026年12月</p>
+          <p class="foot__muted">用于新闻传播与公共教育。具体案件以公安机关受理为准。</p>
+          <p class="foot__mark">© Ebi · 2026</p>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="ebi-mark" aria-hidden="true"><span>Ebi</span><span class="ebi-mark__c">© 2026</span></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scenarios.js"></script>
+<script src="assets/js/sfx.js"></script>
+<script src="assets/js/life.js"></script>
+<script src="assets/js/tts.js"></script>
+<script src="assets/js/traps.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/phone.js"></script>
+<script src="assets/js/chat.js"></script>
+<script src="assets/js/job.js"></script>
+<script src="assets/js/sms.js"></script>
+</body>
+</html>

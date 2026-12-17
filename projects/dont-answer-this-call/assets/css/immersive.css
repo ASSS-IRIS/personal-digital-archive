@@ -1,0 +1,1107 @@
+/* ============================================================
+   沉浸层：电话 / 微信 / 短信的强拟真外壳
+   加载顺序：base.css → experience.css → news.css → immersive.css
+   只作用于四个互动场景，不影响开场、结算与新闻的编辑排版。
+   ============================================================ */
+
+/* ---------- 设备外框与状态栏 ---------- */
+
+.phone,
+.chat,
+.job {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 390px);
+  max-width: 390px;
+  height: auto;
+  aspect-ratio: 39 / 64;
+  margin: 0 auto;
+  padding: 10px;
+  background: #0B0B0C;
+  border: 0;
+  border-radius: 44px;
+  box-shadow:
+    0 24px 60px rgba(27, 27, 24, 0.22),
+    0 4px 12px rgba(27, 27, 24, 0.16);
+  overflow: hidden;
+}
+
+.phone::before,
+.chat::before,
+.job::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 5;
+  width: 92px;
+  height: 24px;
+  transform: translateX(-50%);
+  background: #000;
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.phone__notch { display: none; }
+
+.phone__screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  border-radius: 35px;
+  background: #111113;
+  color: #fff;
+  overflow: hidden;
+}
+
+.phone__screen--light {
+  background: #F7F7F7;
+  color: #111;
+}
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 20px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #fff;
+  flex: 0 0 auto;
+}
+.statusbar--light { color: #111; }
+
+.statusbar__icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 12px;
+}
+.ic-signal {
+  display: block;
+  width: 15px;
+  height: 9px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 2px,
+    transparent 2px 4px
+  );
+}
+.ic-wifi {
+  position: relative;
+  display: block;
+  width: 13px;
+  height: 10px;
+}
+.ic-wifi::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+.ic-wifi::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ic-battery {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.ic-battery::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  bottom: 1px;
+  width: 11px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.ic-battery::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 2px;
+  width: 2px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 0 1px 1px 0;
+}
+
+/* ---------- 场景一：通话界面 ---------- */
+
+.phone .incoming {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto;
+  align-items: center;
+  padding: 16px 20px 18px;
+  text-align: center;
+  color: #fff;
+}
+.phone .incoming__note {
+  justify-content: center;
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+}
+.phone .incoming__note::before { background: #34C759; }
+
+.phone .incoming__avatar {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: #2A2A2E;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 27px;
+}
+.phone .incoming__name {
+  margin: 0 0 5px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+.phone .incoming__num {
+  margin: 0 0 4px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.phone .incoming__sub {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+}
+.phone .incoming__actions {
+  display: flex;
+  justify-content: center;
+  gap: 52px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.phone .callbtn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+}
+.phone .callbtn__ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: #fff;
+  background: #2C2C2E;
+}
+.phone .callbtn--reject .callbtn__ico { background: #D92D20; }
+.phone .callbtn--answer .callbtn__ico { background: #1FA855; }
+.phone .callbtn svg {
+  width: 25px;
+  height: 25px;
+  fill: currentColor;
+}
+.phone .callbtn--reject svg { transform: rotate(135deg); }
+.phone .callbtn__label { display: block; font-size: 10.5px; letter-spacing: 0.04em; }
+.phone .callbtn:active .callbtn__ico { transform: scale(0.95); }
+
+.phone .call {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  background: #111113;
+  color: #fff;
+}
+.phone .call__top {
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+}
+.phone .call__tag::before { background: #34C759; }
+.phone .call__voiceStop {
+  color: rgba(255, 255, 255, 0.62);
+  border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+.phone .call__who {
+  padding: 12px 20px 2px;
+  border: 0;
+  text-align: center;
+}
+.phone .call__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: #2A2A2E;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-serif);
+  font-size: 24px;
+}
+.phone .call__who strong {
+  margin-bottom: 3px;
+  color: #fff;
+  font-size: 21px;
+}
+.phone .call__who small {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+.phone .call__live {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+.phone .call__log {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  padding: 8px 18px 10px;
+  overflow-y: auto;
+  gap: 10px;
+}
+.phone .cb {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.phone .cb--caller::before { color: #34C759; }
+.phone .cb--you {
+  max-width: 88%;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(52, 199, 89, 0.16);
+  color: #fff;
+  text-align: right;
+}
+.phone .cb--you::before { color: rgba(255, 255, 255, 0.45); }
+.phone .cb--note {
+  padding-left: 10px;
+  border-left-color: #FF9F0A;
+  color: rgba(255, 255, 255, 0.56);
+}
+.phone .cb .speakMini {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.56);
+}
+.phone .call.is-choosing .call__avatar { display: none; }
+.phone .call.is-choosing .call__who { padding: 10px 16px 0; }
+.phone .call.is-choosing .call__who strong { margin-bottom: 1px; font-size: 18px; }
+.phone .call.is-choosing .call__live { display: none; }
+
+.phone .call__choices {
+  flex: 0 0 auto;
+  max-height: 58%;
+  margin-top: 0;
+  padding: 6px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.2);
+}
+.phone .call__choices:empty { display: none; }
+
+.phone .call__choices .cnext { color: var(--ink); }
+.phone .call__choices .cchoice {
+  padding: 11px 8px 11px 0;
+  color: var(--ink);
+  border-bottom-color: var(--line);
+  font-size: 13px;
+}
+.phone .call__choices .cchoice::before { content: none; }
+.phone .call__choices .cchoice:hover { background: var(--accent-soft); }
+.phone .call__choices .cfb { color: var(--ink-2); }
+.phone .call__choices .cfb__label { color: var(--ink-3); }
+
+.phone .call__end {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  align-items: center;
+  padding: 26px 22px;
+  text-align: center;
+  color: #fff;
+}
+.phone .call__endIcon {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+}
+.phone .call__endText { color: #fff; }
+.phone .call__end p { color: rgba(255, 255, 255, 0.48); }
+
+/* ---------- 场景二：微信界面 ---------- */
+
+.chat {
+  border-radius: 44px;
+  border: 0;
+}
+.chat .statusbar {
+  flex: 0 0 auto;
+  height: 44px;
+  padding-top: 4px;
+  border-radius: 35px 35px 0 0;
+  background: #EDEDED;
+  color: #111;
+}
+.chat__bar {
+  flex: 0 0 auto;
+  gap: 7px;
+  padding: 6px 12px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: #EDEDED;
+  color: #111;
+}
+.chat__back {
+  width: 22px;
+  color: #111;
+  font-size: 25px;
+  line-height: 1;
+  text-align: left;
+}
+.chat__avatar {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 4px;
+  background: #D8D8D8;
+  color: #555;
+  font-size: 13px;
+}
+.chat__who strong { font-size: 15px; color: #111; }
+.chat__who small { color: #8A8A8A; font-size: 10px; }
+.chat__fake {
+  margin-left: auto;
+  color: #B0B0B0;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+.chat__more {
+  margin-left: 2px;
+  color: #111;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.chat__body {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  gap: 14px;
+  padding: 16px 14px 18px;
+  background: #EDEDED;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.chat .msg {
+  max-width: 78%;
+  padding: 9px 12px;
+  border-radius: 4px;
+  color: #111;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.chat .msg--them {
+  position: relative;
+  background: #fff;
+}
+.chat .msg--them::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 13px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 6px 5px 0;
+  border-color: transparent #fff transparent transparent;
+}
+.chat .msg--you {
+  position: relative;
+  max-width: 74%;
+  background: #95EC69;
+}
+.chat .msg--you::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 13px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 6px;
+  border-color: transparent transparent transparent #95EC69;
+}
+.chat .msg--system {
+  align-self: stretch;
+  max-width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #9A9A9A;
+  font-size: 10.5px;
+  text-align: center;
+}
+.chat .msg--voice {
+  min-width: 190px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+}
+.chat .msg--voice::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 13px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 6px 5px 0;
+  border-color: transparent #fff transparent transparent;
+}
+.chat .voice__play { color: #111; }
+.chat .voice__play::before {
+  border-left-color: #333;
+}
+.chat .msg--voice.is-playing .voice__play::before {
+  background:
+    linear-gradient(#07C160, #07C160) left top / 2px 100% no-repeat,
+    linear-gradient(#07C160, #07C160) right top / 2px 100% no-repeat;
+}
+.chat .voice__wave i { background: #444; }
+.chat .msg--voice.is-playing .voice__wave i { background: #07C160; }
+.chat .voice__sec { color: #9A9A9A; }
+.chat .msg--voice.is-playing .voice__sec { color: #07C160; }
+.chat .msg__transcript {
+  margin-top: 8px;
+  padding: 8px;
+  border-top: 0;
+  border-radius: 4px;
+  background: #F7F7F7;
+  color: #555;
+  font-size: 12px;
+}
+.chat .msg--shot { padding: 0; background: transparent; }
+.chat .msg--shot::before { content: none; }
+.chat .shot {
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+}
+.chat .shot__stamp { color: #C0392B; }
+.chat .msg__shotNote { margin-top: 5px; color: #8A8A8A; font-size: 11px; }
+
+.chat__choices {
+  flex: 0 0 auto;
+  max-height: 56%;
+  padding: 6px 14px 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: #F7F7F7;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.chat__choices:empty { display: none; }
+.chat__prompt {
+  padding: 8px 0 6px;
+  color: #8A8A8A;
+  font-size: 10.5px;
+}
+.chat .qchoice {
+  min-height: 44px;
+  padding: 12px;
+  border-bottom: 1px solid #E5E5E5;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.chat .qchoice::before { content: none; }
+.chat .qchoice.is-next {
+  min-height: 40px;
+  margin-top: 6px;
+  padding: 0 4px;
+  border-bottom: 0;
+  background: transparent;
+  color: #576B95;
+  font-size: 12px;
+}
+.chat .qchoice.is-next::after { content: "›"; font-size: 18px; }
+.chat .qchoice .choice__verdict,
+.job .jobopt .choice__verdict,
+.phone .call__choices .cchoice .choice__verdict {
+  margin-top: 0;
+  margin-left: 8px;
+  letter-spacing: 0.08em;
+}
+.chat .qchoice.is-picked { background: #EDEDED; }
+.chat .qchoice.is-picked.is-safe { background: #E8F7EC; box-shadow: inset 3px 0 0 #1FA855; }
+.chat .qchoice.is-picked.is-warn { background: #FFF5E8; box-shadow: inset 3px 0 0 #E59A21; }
+.chat .qchoice.is-picked.is-risk { background: #FDECEA; box-shadow: inset 3px 0 0 #D92D20; }
+.chat .chat__fb {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.chat .chat__fb--safe { box-shadow: inset 3px 0 0 #1FA855; }
+.chat .chat__fb--warn { box-shadow: inset 3px 0 0 #E59A21; }
+.chat .chat__fb--risk { box-shadow: inset 3px 0 0 #D92D20; }
+.chat .chat__fbLabel {
+  display: block;
+  margin-bottom: 4px;
+  color: #8A8A8A;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.chat__input,
+.job__input {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #E1E1E1;
+  background: #F7F7F7;
+  border-radius: 0 0 35px 35px;
+}
+.chat__voiceIco {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #333;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.chat__voiceIco::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 6px;
+  height: 9px;
+  border: 1.5px solid #333;
+  border-radius: 3px;
+}
+.chat__voiceIco::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  bottom: 3px;
+  width: 1px;
+  height: 5px;
+  background: #333;
+}
+.chat__field {
+  flex: 1;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: #fff;
+  color: #B0B0B0;
+  font-size: 12px;
+  line-height: 36px;
+}
+.chat__emoji {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #333;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.chat__emoji::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  width: 7px;
+  height: 4px;
+  border-bottom: 1.5px solid #333;
+  border-radius: 0 0 6px 6px;
+}
+.chat__plus {
+  color: #333;
+  font-size: 21px;
+  line-height: 1;
+}
+
+/* ---------- 场景三：兼职群界面 ---------- */
+
+.job {
+  border: 0;
+}
+.job .statusbar {
+  flex: 0 0 auto;
+  height: 44px;
+  padding-top: 4px;
+  border-radius: 35px 35px 0 0;
+  background: #EDEDED;
+  color: #111;
+}
+.job__head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: #EDEDED;
+  color: #111;
+}
+.job__back { font-size: 25px; line-height: 1; }
+.job__group { flex: 1; font-size: 15px; font-weight: 600; }
+.job__step {
+  padding: 0;
+  border: 0;
+  color: #8A8A8A;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.job__more { color: #111; font-size: 17px; line-height: 1; }
+.job__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 12px;
+  height: auto;
+  min-height: 0;
+  padding: 16px 14px 18px;
+  background: #EDEDED;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.job__msg {
+  position: relative;
+  margin: 0;
+  padding: 10px 36px 10px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.job__msg::before {
+  content: "群助手";
+  display: block;
+  margin-bottom: 3px;
+  color: #9A9A9A;
+  font-size: 10px;
+  font-weight: 400;
+}
+.job__msg .speakMini {
+  top: 10px;
+  right: 10px;
+  margin: 0;
+  border-color: #D8D8D8;
+  color: #777;
+}
+.job__ask {
+  margin: 0;
+  padding: 0 2px;
+  color: #8A8A8A;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+.job__choices {
+  padding: 0;
+  border: 0;
+}
+.job .jobopt {
+  min-height: 44px;
+  margin-bottom: 1px;
+  padding: 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+}
+.job .jobopt::before { content: none; }
+.job .jobopt.is-picked { background: #E9E9E9; }
+.job .jobopt.is-picked.is-safe { background: #E8F7EC; box-shadow: inset 3px 0 0 #1FA855; }
+.job .jobopt.is-picked.is-warn { background: #FFF5E8; box-shadow: inset 3px 0 0 #E59A21; }
+.job .jobopt.is-picked.is-risk { background: #FDECEA; box-shadow: inset 3px 0 0 #D92D20; }
+.job .choice__verdict { color: #8A8A8A; margin-left: 8px; }
+.job__feedback {
+  margin-top: 0;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.job__feedback--safe { box-shadow: inset 3px 0 0 #1FA855; }
+.job__feedback--warn { box-shadow: inset 3px 0 0 #E59A21; }
+.job__feedback--risk { box-shadow: inset 3px 0 0 #D92D20; }
+.jobfb__label { color: #8A8A8A; }
+.job__next {
+  justify-content: center;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: #07C160;
+  color: #fff;
+  font-size: 13px;
+}
+.job__next::after { content: none; }
+.job__next:active { color: #fff; background: #06AD56; }
+.job__next[disabled] { opacity: 0.6; }
+
+/* ---------- 场景四：短信与木马页面 ---------- */
+
+.phone--sms .phone__screen {
+  background: #F7F7F7;
+  color: #111;
+  overflow: hidden;
+}
+.sms__app {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  background: #F7F7F7;
+  color: #111;
+}
+.sms__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 4px 14px;
+  border-bottom: 1px solid #E1E1E1;
+  background: #F7F7F7;
+}
+.sms__bar strong { font-size: 16px; font-weight: 600; }
+.sms__conv { flex: 1; min-width: 0; line-height: 1.25; }
+.sms__conv strong { display: block; color: #111; font-size: 14px; font-weight: 600; }
+.sms__conv small { display: block; color: #8A8A8A; font-size: 9.5px; }
+.sms__back { width: 20px; font-size: 24px; line-height: 1; }
+.sms__barMore { margin-left: auto; color: #007AFF; font-size: 16px; letter-spacing: 0.08em; }
+.sms__thread { flex: 1 1 auto; min-height: 0; padding: 12px 14px; background: #fff; overflow-y: auto; }
+.sms__sender {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.sms__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #E6E6E6;
+  color: #555;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+.sms__sender strong { display: block; color: #111; font-size: 13px; }
+.sms__sender small { display: block; color: #8A8A8A; font-size: 10px; }
+.sms__sender time { margin-left: auto; color: #8A8A8A; font-size: 10px; }
+.sms__bubble {
+  position: relative;
+  padding: 11px 13px;
+  border-radius: 16px 16px 16px 4px;
+  background: #E9E9EB;
+  color: #111;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.sms__bubble .speakMini {
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  border-color: #D0D0D0;
+  color: #777;
+}
+.sms__link {
+  color: #007AFF;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.sms__via { margin: 8px 0 0; color: #9A9A9A; font-size: 9.5px; }
+.sms__choices {
+  flex: 0 0 178px;
+  height: 178px;
+  padding: 10px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #E1E1E1;
+  background: #F7F7F7;
+  overflow-y: auto;
+}
+.sms__prompt {
+  margin: 0 0 6px;
+  color: #8A8A8A;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.sms__hint {
+  float: right;
+  margin-left: 8px;
+  color: #B0B0B0;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+.smschoice {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border: 0;
+  border-bottom: 1px solid #E5E5E5;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+.smschoice.is-dim { opacity: 0.4; }
+.smschoice:disabled { cursor: default; }
+.smschoice.is-picked { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .smschoice:not(:disabled):hover { background: #F7F7F7; }
+  .sms__next:not(:disabled):hover { background: #006FE0; }
+}
+.smschoice.is-picked.is-safe { background: #E8F7EC; box-shadow: inset 3px 0 0 #1FA855; }
+.smschoice.is-picked.is-warn { background: #FFF5E8; box-shadow: inset 3px 0 0 #E59A21; }
+.smschoice.is-picked.is-risk { background: #FDECEA; box-shadow: inset 3px 0 0 #D92D20; }
+.sms__fb {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border-radius: 6px;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.sms__fb--safe { box-shadow: inset 3px 0 0 #1FA855; }
+.sms__fb--warn { box-shadow: inset 3px 0 0 #E59A21; }
+.sms__fb--risk { box-shadow: inset 3px 0 0 #D92D20; }
+.sms__fbLabel { display: block; margin-bottom: 3px; color: #8A8A8A; font-size: 10px; letter-spacing: 0.1em; }
+.sms__next {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 4px;
+  background: #007AFF;
+  color: #fff;
+  font-size: 13px;
+}
+.sms__next:active { background: #0062CC; }
+.sms__next[disabled] { opacity: 0.6; }
+.sms__note {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 40px 26px;
+  background: #fff;
+  overflow-y: auto;
+  text-align: center;
+}
+.sms__noteKick { margin: 0 0 10px; color: #007AFF; font-size: 10px; letter-spacing: 0.16em; }
+.sms__note p { margin: 0 0 18px; color: #333; font-size: 14px; line-height: 1.8; }
+.sms__note .sms__next { max-width: 220px; margin: 0; }
+
+.webview__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid #E1E1E1;
+  background: #F1F1F1;
+}
+.webview__close { color: #555; font-size: 20px; line-height: 1; }
+.webview__url {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #fff;
+  color: #666;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.webview__more { color: #555; font-size: 15px; letter-spacing: 0.06em; }
+.webview { flex: 1 1 auto; min-height: 0; padding: 20px 16px 24px; background: #fff; overflow-y: auto; }
+.webview__brand { margin: 0 0 4px; color: #007AFF; font-size: 10px; letter-spacing: 0.12em; }
+.webview__title { margin: 0 0 7px; color: #111; font-family: var(--font-serif); font-size: 22px; line-height: 1.35; }
+.webview__sub { margin: 0; color: #666; font-size: 12px; line-height: 1.75; }
+.fakeform { margin: 16px 0; border-top: 1px solid #E5E5E5; }
+.fakefield {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #E5E5E5;
+  font-size: 13px;
+}
+.fakefield b { color: #B0B0B0; font-weight: 400; }
+.fakeform--empty { padding: 12px 0; }
+.fakefile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 6px;
+  background: #F7F7F7;
+  font-size: 12px;
+}
+.fakefile b { color: #8A8A8A; font-weight: 400; }
+.fakebtn {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 7px;
+  background: #007AFF;
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+}
+.webview__clue { margin: 12px 0 0; color: #C0392B; font-size: 10px; line-height: 1.6; }
+
+/* ---------- 桌面：标题与设备左右编排，避免把手机布局直接放大 ---------- */
+
+@media (min-width: 900px) {
+  .topbar .wrap { max-width: 900px; }
+  .screen--immersive .wrap {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) 390px;
+    column-gap: 64px;
+    align-items: start;
+    align-content: start;
+    max-width: 900px;
+  }
+  .screen--immersive .scene__copy { grid-column: 1; grid-row: 1; }
+  .screen--immersive .screen__note { grid-column: 1; grid-row: 2; align-self: end; }
+  .screen--immersive .phone,
+  .screen--immersive .chat,
+  .screen--immersive .job {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .screen--immersive .result-card { grid-column: 1 / -1; grid-row: 3; }
+  .screen--immersive .screen__title { font-size: clamp(36px, 3.4vw, 46px); }
+}
+
+/* ---------- 小屏收口 ---------- */
+
+@media (max-width: 430px) {
+  .screen--immersive { padding-top: 22px; }
+  .screen--immersive .step { margin-bottom: 14px; padding-top: 0; }
+  .screen--immersive .screen__title {
+    margin-bottom: 8px;
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.25;
+  }
+  .screen--immersive .screen__lead {
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .screen--immersive .demo-badge { margin-bottom: 10px; }
+  .statusbar { padding: 0 18px; }
+  .chat__body { padding: 14px 12px 16px; }
+  .job__body { padding: 14px 12px 16px; }
+  .sms__note { min-height: 0; }
+}
+
+@media (max-width: 359px) {
+  .screen--immersive { padding-top: 12px; }
+  .screen--immersive .step { margin-bottom: 10px; }
+  .screen--immersive .screen__title { margin-bottom: 6px; font-size: 22px; }
+  .screen--immersive .screen__lead { margin-bottom: 10px; font-size: 12px; line-height: 1.65; }
+  .screen--immersive .demo-badge { margin-bottom: 8px; }
+  .sms__choices { flex-basis: 135px; height: 135px; }
+  .phone .incoming { padding: 10px 18px 12px; }
+  .phone .incoming__note { margin-bottom: 10px; }
+  .phone .incoming__avatar { width: 60px; height: 60px; margin-bottom: 8px; }
+  .phone .incoming__sub { display: none; }
+  .phone .incoming__actions { gap: 34px; padding-top: 14px; }
+  .phone .callbtn { gap: 6px; }
+  .phone .callbtn__ico { width: 50px; height: 50px; }
+  .phone .incoming__name { font-size: 21px; }
+  .phone .call__who strong { font-size: 20px; }
+  .chat__input .chat__field { font-size: 11.5px; }
+  .webview__title { font-size: 20px; }
+}
