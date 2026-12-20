@@ -1,0 +1,10 @@
+warning: in the working copy of 'css/style.css', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'index.html', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'js/main.js', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'project-tree.txt', CRLF will be replaced by LF the next time Git touches it
+ assets/covers/photography.png |  Bin [31m663965[m -> [32m646062[m bytes
+ css/style.css                 | 2971 [32m+++++++++++++++++++++[m[31m--------------------[m
+ index.html                    | 1900 [32m++++++++++[m[31m----------------[m
+ js/main.js                    | 1616 [32m+++++++++++++++[m[31m-------[m
+ project-tree.txt              |  Bin [31m512[m -> [32m2834[m bytes
+ 5 files changed, 3384 insertions(+), 3103 deletions(-)
