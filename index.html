@@ -105,7 +105,7 @@
     <main id="main">
 
         <!-- ============ hero: the name assembles itself; the cover's own geometry stands beside it ============ -->
-        <section class="hero" id="home" aria-label="首页">
+        <section class="hero" id="home" data-dot-live="hero" data-dot-form="lens" aria-label="首页">
 
             <div class="wrap hero-grid">
 
@@ -141,6 +141,7 @@
                                 <circle class="mk mk-dot" cx="204" cy="16" r="12" fill="currentColor" stroke="none"/>
                             </g>
                             <circle class="mk mk-period" cx="247" cy="105" r="13" fill="var(--mark-dot, currentColor)"/>
+                            <circle class="mk mk-socket" cx="247" cy="105" r="13" fill="none" stroke="var(--rule-strong)" stroke-width="2"/>
                         </svg>
 
                         <span class="hero-sub" aria-hidden="true" data-in style="--in: 1080ms">Personal Digital Archive</span>
@@ -183,22 +184,19 @@
 
         </section>
 
-        <!-- ============ the five categories in one still line: each is a working entry ============ -->
-        <!-- ============ the index band: the five categories in one line, the brand between them ============ -->
+        <!-- ============ the index band: the four categories in one line, the brand between them ============ -->
         <nav class="indexline" aria-label="栏目索引">
             <div class="index-track" data-strip>
                 <span class="strip-brand" aria-hidden="true"><svg class="mark" viewBox="0 0 262 122" focusable="false"><use href="#ebi-mark"/></svg>作品、影像，与值得留下的想法</span>
                 <i class="strip-sep" aria-hidden="true"></i>
-                <button type="button" data-cat="news" data-view-open="news" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">01</span><span class="il-name">新闻</span><span class="il-scope">信息、观察与记录</span><span class="il-count">已收录 2 件</span></button>
-                <button type="button" data-cat="creative" data-view-open="creative" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">02</span><span class="il-name">创意创作</span><span class="il-scope">图像、影像与视觉表达</span><span class="il-count">待收录</span></button>
-                <button type="button" data-cat="photography" data-view-open="photography" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">03</span><span class="il-name">摄影</span><span class="il-scope">通过镜头观察与记录</span><span class="il-count">待收录</span></button>
-                <button type="button" data-cat="research" data-view-open="research" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">04</span><span class="il-name">学术研究</span><span class="il-scope">文献、问题与研究实践</span><span class="il-count">待收录</span></button>
-                <button type="button" data-cat="practice" data-view-open="practice" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">05</span><span class="il-name">数字实践</span><span class="il-scope">工具、技术与数字项目</span><span class="il-count">待收录</span></button>
+                <button type="button" data-cat="visual" data-view-open="visual" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">01</span><span class="il-name">视觉与数字创作</span><span class="il-scope">摄影、AIGC 与数字创作</span><span class="il-count">待收录</span></button>
+                <button type="button" data-cat="digital" data-view-open="digital" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">02</span><span class="il-name">数字工具</span><span class="il-scope">应用、插件与效率工具</span><span class="il-count">已收录 3 件</span></button>
+                <button type="button" data-cat="research" data-view-open="research" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">03</span><span class="il-name">研究与探索</span><span class="il-scope">文献、问题与研究实践</span><span class="il-count">待收录</span></button>
+                <button type="button" data-cat="communication" data-view-open="communication" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">04</span><span class="il-name">文字与叙事</span><span class="il-scope">新闻写作、内容叙事与公共传播</span><span class="il-count">已收录 2 件</span></button>
             </div>
         </nav>
 
-        <!-- ============ selected works: one spread at a time, told like a feature ============ -->
-        <!-- ============ selected works: one stage, the picture first; the information comes out on request ============ -->
+                 <!-- ============ selected works: the chosen few, each with its picture and its words side by side ============ -->
         <section class="section" id="works" tabindex="-1" aria-labelledby="works-title">
 
             <div class="wrap">
@@ -206,89 +204,106 @@
                     <h2 class="sec-title" id="works-title">精选作品</h2>
                 </header>
 
-                <!-- Each work is one entry: what it is, its picture, its way in. The tab strip and the
-                     category lists are read from these entries by main.js. A work that is no longer
-                     selected keeps its entry with data-featured="false": it leaves the stage, not the archive.
-                     Without the script every entry follows the other with its information in plain view. -->
-                <div class="works-stage reveal" data-works>
-                    <div class="works-track" data-works-track>
-
-                        <article class="work is-active" id="work-diplomacy-2026" data-work="diplomacy-2026" data-cat="news" data-format="image" data-year="2026" data-featured="true" data-order="1" role="tabpanel" tabindex="0" aria-label="中国外交 2026">
-                            <h3 class="work-title">中国外交 2026</h3>
-                            <div class="work-stage">
-                                <img class="wv-image" src="assets/works/diplomacy-2026-m.webp"
-                                    srcset="assets/works/diplomacy-2026-m.webp 720w, assets/works/diplomacy-2026-l.webp 1200w"
-                                    sizes="(max-width: 860px) calc(100vw - 40px), 1200px"
-                                    width="1200" height="750" loading="lazy" decoding="async"
-                                    alt="《中国外交 2026》专题封面：浅色地球上写着年度导语，左侧是标题与进入专题按钮">
+                 <!-- Each work is one entry: what it is, its picture, its way in. The category lists are read from
+                     these entries by main.js. A work that is no longer selected keeps its entry with data-featured="false":
+                     it leaves this section, not the archive. Without the script every entry follows the other with its
+                     information in plain view. -->
+                <div class="works-list" data-works>
+<article class="work reveal" id="work-diplomacy-2026" data-work="diplomacy-2026" data-cat="communication" data-tags="融合新闻|数据可视化|交互叙事|专题报道|Web" data-status="done" data-format="image" data-year="2026" data-featured="true" data-order="1" aria-labelledby="work-title-diplomacy-2026">
+                        <div class="work-stage" data-dot="view">
+                            <img class="wv-image" src="assets/works/diplomacy-2026-m.webp"
+                                srcset="assets/works/diplomacy-2026-m.webp 720w, assets/works/diplomacy-2026-l.webp 1200w"
+                                sizes="(max-width: 640px) calc(100vw - 52px), (max-width: 860px) 36vw, (max-width: 1023px) 44vw, 40vw"
+                                width="1200" height="750" loading="lazy" decoding="async"
+                                alt="《中国外交 2026》专题封面：浅色地球上写着年度导语，左侧是标题与进入专题按钮">
+                        </div>
+                        <div class="work-info">
+                            <p class="work-kicker">文字与叙事 · 数据可视化专题 · 2026</p>
+                            <h3 class="work-title" id="work-title-diplomacy-2026">中国外交 2026</h3>
+                            <p class="work-brief">把 2026 年的中国外交放进一只可以转动的地球：先看全年亮点，再按八个主题逐条阅读。</p>
+                            <dl class="work-facts">
+                                <div><dt>栏目</dt><dd>文字与叙事</dd></div>
+                                <div><dt>形态</dt><dd>融媒体交互专题</dd></div>
+                                <div><dt>时间</dt><dd>2026</dd></div>
+                                <div><dt>状态</dt><dd>已完成</dd></div>
+                            </dl>
+                            <div class="work-actions">
+                                <a class="btn btn-primary" href="projects/diplomacy-2026/" target="_blank" rel="noopener noreferrer">进入作品<span class="sr-only">（在新标签页打开）</span></a>
+                                <button class="btn" type="button" data-detail-open="diplomacy-2026">详情</button>
+                                <button class="btn" type="button" data-view-open="communication" aria-haspopup="dialog" aria-expanded="false">所属栏目：文字与叙事</button>
                             </div>
-                            <div class="work-info">
-                                <p class="work-kicker">新闻 · 数据可视化专题 · 2026</p>
-                                <p class="work-name">中国外交 2026</p>
-                                <p class="work-brief">把 2026 年的中国外交放进一只可以转动的地球：先看全年亮点，再按八个主题逐条阅读。</p>
-                                <dl class="work-facts">
-                                    <div><dt>类别</dt><dd>新闻</dd></div>
-                                    <div><dt>形态</dt><dd>融媒体交互专题</dd></div>
-                                    <div><dt>时间</dt><dd>2026</dd></div>
-                                </dl>
-                                <div class="work-actions">
-                                    <a class="btn btn-primary" href="projects/diplomacy-2026/" target="_blank" rel="noopener noreferrer">进入作品<span class="sr-only">（在新标签页打开）</span></a>
-                                    <button class="btn" type="button" data-detail-open="diplomacy-2026">详情</button>
-                                    <button class="btn" type="button" data-view-open="news" aria-haspopup="dialog" aria-expanded="false">所属栏目：新闻</button>
-                                </div>
+                        </div>
+                    </article>
+
+<article class="work reveal" id="work-call" data-work="call" data-cat="communication" data-tags="交互新闻|公共议题表达|交互叙事|移动端|Web" data-status="done" data-format="image" data-year="2026" data-featured="true" data-order="2" aria-labelledby="work-title-call">
+                        <div class="work-stage" data-dot="view">
+                            <img class="wv-image" src="assets/works/dont-answer-this-call-m.webp"
+                                srcset="assets/works/dont-answer-this-call-m.webp 720w, assets/works/dont-answer-this-call-l.webp 1200w"
+                                sizes="(max-width: 640px) calc(100vw - 52px), (max-width: 860px) 36vw, (max-width: 1023px) 44vw, 40vw"
+                                width="1200" height="750" loading="lazy" decoding="async"
+                                alt="《别接这通电话》首页：标题与一句导语，下面是 4 个场景、15 个陷阱、0 项信息采集三项数字">
+                        </div>
+                        <div class="work-info">
+                            <p class="work-kicker">文字与叙事 · 交互新闻体验 · 2026</p>
+                            <h3 class="work-title" id="work-title-call">别接这通电话</h3>
+                            <p class="work-brief">四段诈骗话术，15 个陷阱。读者亲手接一通电话、回一条微信，踩过的坑在结算时逐条复盘。</p>
+                            <dl class="work-facts">
+                                <div><dt>栏目</dt><dd>文字与叙事</dd></div>
+                                <div><dt>形态</dt><dd>移动端优先的互动新闻</dd></div>
+                                <div><dt>时间</dt><dd>2026</dd></div>
+                                <div><dt>状态</dt><dd>已完成</dd></div>
+                            </dl>
+                            <div class="work-actions">
+                                <a class="btn btn-primary" href="projects/dont-answer-this-call/" target="_blank" rel="noopener noreferrer">进入作品<span class="sr-only">（在新标签页打开）</span></a>
+                                <button class="btn" type="button" data-detail-open="call">详情与试玩</button>
+                                <button class="btn" type="button" data-view-open="communication" aria-haspopup="dialog" aria-expanded="false">所属栏目：文字与叙事</button>
                             </div>
-                            <button class="work-close" type="button" data-work-close aria-label="收起作品信息"><i class="x" aria-hidden="true"></i></button>
-                        </article>
+                        </div>
+                    </article>
 
-                        <article class="work" id="work-call" data-work="call" data-cat="news" data-format="image" data-year="2026" data-featured="true" data-order="2" role="tabpanel" tabindex="0" aria-label="别接这通电话">
-                            <h3 class="work-title">别接这通电话</h3>
-                            <div class="work-stage">
-                                <img class="wv-image" src="assets/works/dont-answer-this-call-m.webp"
-                                    srcset="assets/works/dont-answer-this-call-m.webp 720w, assets/works/dont-answer-this-call-l.webp 1200w"
-                                    sizes="(max-width: 860px) calc(100vw - 40px), 1200px"
-                                    width="1200" height="750" loading="lazy" decoding="async"
-                                    alt="《别接这通电话》首页：标题与一句导语，下面是 4 个场景、15 个陷阱、0 项信息采集三项数字">
-                            </div>
-                            <div class="work-info">
-                                <p class="work-kicker">新闻 · 交互新闻体验 · 2026</p>
-                                <p class="work-name">别接这通电话</p>
-                                <p class="work-brief">四段诈骗话术，15 个陷阱。读者亲手接一通电话、回一条微信，踩过的坑在结算时逐条复盘。</p>
-                                <dl class="work-facts">
-                                    <div><dt>类别</dt><dd>新闻</dd></div>
-                                    <div><dt>形态</dt><dd>移动端优先的互动新闻</dd></div>
-                                    <div><dt>时间</dt><dd>2026</dd></div>
-                                </dl>
-                                <div class="work-actions">
-                                    <a class="btn btn-primary" href="projects/dont-answer-this-call/" target="_blank" rel="noopener noreferrer">进入作品<span class="sr-only">（在新标签页打开）</span></a>
-                                    <button class="btn" type="button" data-detail-open="call">详情与试玩</button>
-                                    <button class="btn" type="button" data-view-open="news" aria-haspopup="dialog" aria-expanded="false">所属栏目：新闻</button>
-                                </div>
-                            </div>
-                            <button class="work-close" type="button" data-work-close aria-label="收起作品信息"><i class="x" aria-hidden="true"></i></button>
-                        </article>
+<!-- Recorded, not on show: these entries stay out of the stage and wait in their category.
+                         Each says only what is known about it; data-status="tbd" marks a project whose state
+                         has still to be confirmed by its author (see the list inside the category view). -->
+                    
+                    <article class="work" id="work-xuejing" data-work="xuejing" data-cat="digital" data-tags="效率工具" data-status="tbd" data-featured="false" data-order="4">
+                        <h3 class="work-title">「学境」学习跟踪工具</h3>
+                        <p class="work-brief">学习跟踪工具。</p>
+                        <dl class="work-facts">
+                            <div><dt>栏目</dt><dd>数字工具</dd></div>
+                            <div><dt>状态</dt><dd>状态待确认</dd></div>
+                        </dl>
+                        <ul class="work-tags" aria-label="标签"><li>效率工具</li></ul>
+                    </article>
 
-                    </div>
-                </div>
+                    <article class="work" id="work-glm-pet" data-work="glm-pet" data-cat="digital" data-tags="桌面插件" data-status="tbd" data-featured="false" data-order="5">
+                        <h3 class="work-title">GLM 娘化形象桌宠插件</h3>
+                        <p class="work-brief">GLM 娘化形象的桌宠插件。</p>
+                        <dl class="work-facts">
+                            <div><dt>栏目</dt><dd>数字工具</dd></div>
+                            <div><dt>状态</dt><dd>状态待确认</dd></div>
+                        </dl>
+                        <ul class="work-tags" aria-label="标签"><li>桌面插件</li></ul>
+                    </article>
 
-                <!-- the name rail and the arrows are written by main.js from the entries above -->
-                <div class="works-foot">
-                    <div class="works-rail" role="tablist" aria-label="选择作品" data-works-rail></div>
-                    <div class="works-tools" data-works-tools>
-                        <button class="icon-btn" type="button" data-works-prev aria-label="上一件作品"><i class="tri prev" aria-hidden="true"></i></button>
-                        <span class="works-count" data-works-count aria-live="polite" aria-atomic="true">1 / 2</span>
-                        <button class="icon-btn" type="button" data-works-next aria-label="下一件作品"><i class="tri next" aria-hidden="true"></i></button>
-                    </div>
-                </div>
-            </div>
+                    <article class="work" id="work-night-heron" data-work="night-heron" data-cat="digital" data-tags="Android 应用" data-status="tbd" data-featured="false" data-order="6">
+                        <h3 class="work-title">Android 端打卡养夜鹭应用</h3>
+                        <p class="work-brief">Android 端的打卡养夜鹭应用。</p>
+                        <dl class="work-facts">
+                            <div><dt>栏目</dt><dd>数字工具</dd></div>
+                            <div><dt>状态</dt><dd>状态待确认</dd></div>
+                        </dl>
+                        <ul class="work-tags" aria-label="标签"><li>Android 应用</li></ul>
+                    </article>                 </div>
+             </div>
 
-        </section>
+         </section>
 
-        <!-- ============ work details: the long story of a work, in the same kind of view as a category ============ -->
+         <!-- ============ work details: the long story of a work, in the same kind of view as a category ============ -->
         <dialog class="view detail" id="detail-diplomacy-2026" data-detail="diplomacy-2026" tabindex="-1" aria-labelledby="detail-title-diplomacy-2026">
             <div class="view-stage">
                 <!-- the picture leads, and three numbered notes read it -->
                 <figure class="annot">
-                    <div class="annot-media" data-annot>
+                    <div class="annot-media" data-annot data-dot="view">
                         <img src="assets/works/diplomacy-2026-m.webp"
                             srcset="assets/works/diplomacy-2026-m.webp 720w, assets/works/diplomacy-2026-l.webp 1200w"
                             sizes="(max-width: 860px) 100vw, 44vw"
@@ -321,15 +336,17 @@
 
             <div class="view-panel">
                 <header class="view-head">
-                    <p class="view-kicker"><span class="dot" aria-hidden="true"></span>新闻 · 数据可视化专题 · 2026</p>
+                    <p class="view-kicker"><span class="dot" aria-hidden="true"></span>文字与叙事 · 数据可视化专题 · 2026</p>
                     <h2 class="view-title" id="detail-title-diplomacy-2026">中国外交 2026</h2>
                     <p class="view-scope">把 2026 年的中国外交放进一只可以转动的地球：先看全年亮点，再按八个主题逐条阅读。</p>
                 </header>
 
                 <dl class="spread-facts">
-                    <div><dt>类别</dt><dd>新闻</dd></div>
+                    <div><dt>栏目</dt><dd>文字与叙事</dd></div>
                     <div><dt>形态</dt><dd>融媒体交互专题</dd></div>
                     <div><dt>时间</dt><dd>2026</dd></div>
+                    <div><dt>状态</dt><dd>已完成</dd></div>
+                    <div><dt>标签</dt><dd>融合新闻、数据可视化、交互叙事、专题报道、Web</dd></div>
                 </dl>
 
                 <div class="spread-text">
@@ -403,7 +420,7 @@
 
             <div class="view-panel">
                 <header class="view-head">
-                    <p class="view-kicker"><span class="dot" aria-hidden="true"></span>新闻 · 交互新闻体验 · 2026</p>
+                    <p class="view-kicker"><span class="dot" aria-hidden="true"></span>文字与叙事 · 交互新闻体验 · 2026</p>
                     <h2 class="view-title" id="detail-title-call">别接这通电话</h2>
                     <p class="view-scope">四段诈骗话术，15 个陷阱。读者亲手接一通电话、回一条微信，踩过的坑在结算时逐条复盘。</p>
                 </header>
@@ -425,9 +442,11 @@
                 </ol>
 
                 <dl class="spread-facts">
-                    <div><dt>类别</dt><dd>新闻</dd></div>
+                    <div><dt>栏目</dt><dd>文字与叙事</dd></div>
                     <div><dt>形态</dt><dd>移动端优先的互动新闻</dd></div>
                     <div><dt>时间</dt><dd>2026</dd></div>
+                    <div><dt>状态</dt><dd>已完成</dd></div>
+                    <div><dt>标签</dt><dd>交互新闻、公共议题表达、交互叙事、移动端、Web</dd></div>
                 </dl>
 
                 <div class="spread-text">
@@ -454,85 +473,73 @@
             <button class="view-close" type="button" data-detail-close aria-label="关闭作品详情"><i class="x" aria-hidden="true"></i></button>
         </dialog>
 
-        <!-- ============ the archive: a still index of the five categories ============ -->
+        <!-- ============ the archive: four categories, four sheets; every entry sits behind one of them ============ -->
         <section class="section band" id="archive" tabindex="-1" aria-labelledby="archive-title">
 
             <div class="wrap">
                 <header class="sec-head reveal">
                     <h2 class="sec-title" id="archive-title">档案</h2>
-                    <p class="sec-lead">五个栏目，收录全部作品与记录。五个入口都在这里，选择一个栏目，查看其中的内容。</p>
+                    <p class="sec-lead">四个栏目，收录全部作品与记录。四张卡片就是四个入口，选择一个栏目，查看其中的内容。</p>
                 </header>
 
-                <!-- nothing in this list moves by itself: all five are on the page at once, each saying
-                     what it collects and whether anything is in it yet -->
+                <!-- nothing in this list moves by itself: all four are on the page at once, each saying
+                     what it collects and — truthfully — how much is in it. The picture on each sheet is one of the four agreed
+                     cover drawings, used whole: its number, title and mark are part of the picture. -->
                 <ul class="cats">
-
                     <li class="reveal" style="--i: 0">
-                        <button class="cat" type="button" data-cat="news" data-view-open="news" aria-haspopup="dialog" aria-expanded="false">
+                        <button class="cat" type="button" data-cat="visual" data-view-open="visual" aria-haspopup="dialog" aria-expanded="false">
                             <span class="cat-media">
-                                <img src="assets/covers/news-m.webp"
-                                    srcset="assets/covers/news-m.webp 720w, assets/covers/news-l.webp 1200w"
-                                    sizes="(max-width: 1023px) 112px, 224px"
-                                    width="720" height="540" loading="lazy" decoding="async" alt="">
+                                <span class="cat-art" data-cover="visual" aria-hidden="true">
+                                    <img src="assets/covers/works-01-m.webp" srcset="assets/covers/works-01-m.webp 720w, assets/covers/works-01-l.webp 1200w" sizes="(min-width: 1024px) 19vw, (min-width: 641px) 46vw, min(100vw - 80px, 440px)" width="1217" height="1293" loading="lazy" decoding="async" alt="">
+                                </span>
                             </span>
-                            <span class="cat-line"><span class="cat-idx">01</span><span class="cat-name">新闻</span><span class="cat-en">News</span></span>
-                            <span class="cat-scope">信息、观察与记录</span>
-                            <span class="cat-count">已收录 2 件</span>
+                            <span class="cat-line"><span class="cat-name">视觉与数字创作</span></span>
+                            <span class="cat-scope">以视觉语言、图像、影像和数字创作为主要产出的作品。</span>
+                            <span class="cat-count"><span>待收录</span><span class="cat-go">查看栏目<i class="go" aria-hidden="true"></i></span></span>
                         </button>
                     </li>
 
                     <li class="reveal" style="--i: 1">
-                        <button class="cat" type="button" data-cat="creative" data-view-open="creative" aria-haspopup="dialog" aria-expanded="false">
+                        <button class="cat" type="button" data-cat="digital" data-view-open="digital" aria-haspopup="dialog" aria-expanded="false">
                             <span class="cat-media">
-                                <img src="assets/covers/creative-m.webp"
-                                    srcset="assets/covers/creative-m.webp 720w, assets/covers/creative-l.webp 1200w"
-                                    sizes="(max-width: 1023px) 112px, 224px"
-                                    width="720" height="480" loading="lazy" decoding="async" alt="">
+                                <span class="cat-art" data-cover="digital" aria-hidden="true">
+                                    <img src="assets/covers/works-02-m.webp" srcset="assets/covers/works-02-m.webp 720w, assets/covers/works-02-l.webp 1200w" sizes="(min-width: 1024px) 19vw, (min-width: 641px) 46vw, min(100vw - 80px, 440px)" width="1217" height="1293" loading="lazy" decoding="async" alt="">
+                                </span>
                             </span>
-                            <span class="cat-line"><span class="cat-idx">02</span><span class="cat-name">创意创作</span><span class="cat-en">Create</span></span>
-                            <span class="cat-scope">图像、影像与视觉表达</span>
-                            <span class="cat-count">待收录</span>
+                            <span class="cat-line"><span class="cat-name">数字工具</span></span>
+                            <span class="cat-scope">以可使用的数字产品、工具或技术系统为主要产出的作品。</span>
+                            <span class="cat-count"><span>已收录 3 件 · 3 件待确认</span><span class="cat-go">查看栏目<i class="go" aria-hidden="true"></i></span></span>
                         </button>
                     </li>
 
                     <li class="reveal" style="--i: 2">
-                        <button class="cat" type="button" data-cat="photography" data-view-open="photography" aria-haspopup="dialog" aria-expanded="false">
+                        <button class="cat" type="button" data-cat="research" data-view-open="research" aria-haspopup="dialog" aria-expanded="false">
                             <span class="cat-media">
-                                <img src="assets/covers/photography-m.webp"
-                                    sizes="(max-width: 1023px) 112px, 224px"
-                                    width="720" height="482" loading="lazy" decoding="async" alt="">
+                                <span class="cat-art" data-cover="research" aria-hidden="true">
+                                    <img src="assets/covers/works-03-m.webp" srcset="assets/covers/works-03-m.webp 720w, assets/covers/works-03-l.webp 1200w" sizes="(min-width: 1024px) 19vw, (min-width: 641px) 46vw, min(100vw - 80px, 440px)" width="1217" height="1293" loading="lazy" decoding="async" alt="">
+                                </span>
                             </span>
-                            <span class="cat-line"><span class="cat-idx">03</span><span class="cat-name">摄影</span><span class="cat-en">Photography</span></span>
-                            <span class="cat-scope">通过镜头观察与记录</span>
-                            <span class="cat-count">待收录</span>
+                            <span class="cat-line"><span class="cat-name">研究与探索</span></span>
+                            <span class="cat-scope">以知识生产、问题分析、理论探索和研究成果为主要产出的作品。</span>
+                            <span class="cat-count"><span>待收录</span><span class="cat-go">查看栏目<i class="go" aria-hidden="true"></i></span></span>
                         </button>
                     </li>
 
                     <li class="reveal" style="--i: 3">
-                        <button class="cat" type="button" data-cat="research" data-view-open="research" aria-haspopup="dialog" aria-expanded="false">
+                        <button class="cat" type="button" data-cat="communication" data-view-open="communication" aria-haspopup="dialog" aria-expanded="false">
                             <span class="cat-media">
-                                <span class="plate plate-research" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></span>
+                                <span class="cat-art" data-cover="communication" aria-hidden="true">
+                                    <img src="assets/covers/works-04-m.webp" srcset="assets/covers/works-04-m.webp 720w, assets/covers/works-04-l.webp 1200w" sizes="(min-width: 1024px) 19vw, (min-width: 641px) 46vw, min(100vw - 80px, 440px)" width="1217" height="1293" loading="lazy" decoding="async" alt="">
+                                </span>
                             </span>
-                            <span class="cat-line"><span class="cat-idx">04</span><span class="cat-name">学术研究</span><span class="cat-en">Research</span></span>
-                            <span class="cat-scope">文献、问题与研究实践</span>
-                            <span class="cat-count">待收录</span>
+                            <span class="cat-line"><span class="cat-name">文字与叙事</span></span>
+                            <span class="cat-scope">以文字写作、内容叙事和公共传播为主要产出的作品。</span>
+                            <span class="cat-count"><span>已收录 2 件</span><span class="cat-go">查看栏目<i class="go" aria-hidden="true"></i></span></span>
                         </button>
                     </li>
-
-                    <li class="reveal" style="--i: 4">
-                        <button class="cat" type="button" data-cat="practice" data-view-open="practice" aria-haspopup="dialog" aria-expanded="false">
-                            <span class="cat-media">
-                                <span class="plate plate-practice" aria-hidden="true"><i class="a"></i><i class="b"></i></span>
-                            </span>
-                            <span class="cat-line"><span class="cat-idx">05</span><span class="cat-name">数字实践</span><span class="cat-en">Practice</span></span>
-                            <span class="cat-scope">工具、技术与数字项目</span>
-                            <span class="cat-count">待收录</span>
-                        </button>
-                    </li>
-
                 </ul>
 
-                <noscript><p class="archive-note">展开栏目需要启用 JavaScript。已收录的两件作品也可以直接在上方「精选作品」中打开。</p></noscript>
+                <noscript><p class="archive-note">展开栏目需要启用 JavaScript。上方「精选作品」会直接列出全部已收录的作品。</p></noscript>
             </div>
 
         </section>
@@ -554,7 +561,7 @@
                     <dl class="about-facts" data-facts>
                         <div class="fact">
                             <dt><button type="button" class="fact-q" id="fact-q-1" aria-expanded="false" aria-controls="fact-1">我关注什么<i class="fact-mark" aria-hidden="true"></i></button></dt>
-                            <dd class="fact-a" id="fact-1" role="region" aria-labelledby="fact-q-1">公共议题与国际新闻，图像、影像里的细节，以及把资料整理清楚的方法。它们分别落在五个栏目里。</dd>
+                            <dd class="fact-a" id="fact-1" role="region" aria-labelledby="fact-q-1">公共议题与国际新闻，图像、影像里的细节，以及把资料整理清楚的方法。它们分别落在四个栏目里。</dd>
                         </div>
                         <div class="fact">
                             <dt><button type="button" class="fact-q" id="fact-q-2" aria-expanded="false" aria-controls="fact-2">正在做什么<i class="fact-mark" aria-hidden="true"></i></button></dt>
@@ -573,7 +580,7 @@
 
                     <div class="pcard-scene">
                         <i class="pcard-disc" aria-hidden="true"></i>
-                        <div class="pcard" data-card data-url="https://asss-iris.github.io/personal-digital-archive/" role="group" aria-label="Ebi 的个人名片">
+                        <div class="pcard" data-card data-dot="drag" data-url="https://asss-iris.github.io/personal-digital-archive/" role="group" aria-label="Ebi 的个人名片">
 
                             <i class="pcard-layer" aria-hidden="true"></i><i class="pcard-layer" aria-hidden="true"></i><i class="pcard-layer" aria-hidden="true"></i><i class="pcard-layer" aria-hidden="true"></i>
 
@@ -752,60 +759,31 @@
 
     </footer>
 
-    <!-- ============ category views: one dialog per category ============ -->
+    <!-- ============ category views: one dialog per category. The list inside each is written by main.js
+         from the entries in the works section: one primary category per entry, any number of tags, and
+         its state as it is. The picture on the stage is the same as on the entry's card. ============ -->
 
-    <dialog class="view" id="view-news" data-view="news" tabindex="-1" aria-labelledby="view-title-news">
+    <dialog class="view" id="view-visual" data-view="visual" tabindex="-1" aria-labelledby="view-title-visual">
         <div class="view-stage">
-            <img class="view-cover" src="assets/covers/news-m.webp"
-                srcset="assets/covers/news-m.webp 720w, assets/covers/news-l.webp 1200w"
-                sizes="(max-width: 860px) 100vw, 44vw"
-                width="720" height="540" loading="lazy" decoding="async" alt="新闻栏目封面">
+            <div class="view-cover is-art" data-view-art="visual" aria-hidden="true"></div>
         </div>
 
         <div class="view-panel">
             <header class="view-head">
-                <p class="view-kicker"><span class="dot" aria-hidden="true"></span>栏目 01 · News</p>
-                <h2 class="view-title" id="view-title-news">新闻</h2>
-                <p class="view-scope">信息、观察与记录。</p>
+                <p class="view-kicker"><span class="dot" aria-hidden="true"></span>栏目 01 · Visual & Digital Creation</p>
+                <h2 class="view-title" id="view-title-visual">视觉与数字创作</h2>
+                <p class="view-scope">以视觉语言、图像、影像和数字创作为主要产出的作品。</p>
             </header>
 
-            <p class="view-about">关注公共议题与国际新闻，通过资料整理、信息核验和专题表达，留下对现实世界的观察。</p>
+            <p class="view-about">摄影、AIGC 图片与视频、平面设计、视觉设计、影像实验与数字创作。保存个人创意作品与视觉实验，也保存日常影像记录，关注空间、人物、城市与生活中的视觉细节。原「创意创作」与「摄影」两个栏目的内容并入此处。</p>
 
             <h3 class="view-sub">收录内容</h3>
-            <!-- the list is written by main.js from the works that belong to this category -->
-            <ul class="view-list" data-cat-list="news"></ul>
-
-            <footer class="view-foot">
-                <button class="btn btn-small" type="button" data-view-step="-1">上一个栏目</button>
-                <button class="btn btn-small" type="button" data-view-step="1">下一个栏目</button>
-            </footer>
-        </div>
-
-        <button class="view-close" type="button" data-view-close aria-label="关闭栏目"><i class="x" aria-hidden="true"></i></button>
-    </dialog>
-
-    <dialog class="view" id="view-creative" data-view="creative" tabindex="-1" aria-labelledby="view-title-creative">
-        <div class="view-stage">
-            <img class="view-cover" src="assets/covers/creative-m.webp"
-                srcset="assets/covers/creative-m.webp 720w, assets/covers/creative-l.webp 1200w"
-                sizes="(max-width: 860px) 100vw, 44vw"
-                width="720" height="480" loading="lazy" decoding="async" alt="创意创作栏目封面">
-        </div>
-
-        <div class="view-panel">
-            <header class="view-head">
-                <p class="view-kicker"><span class="dot" aria-hidden="true"></span>栏目 02 · Create</p>
-                <h2 class="view-title" id="view-title-creative">创意创作</h2>
-                <p class="view-scope">图像、影像与视觉表达。</p>
-            </header>
-
-            <p class="view-about">保存个人创意作品与视觉实验，包括 AI 图像、视频创作、平面设计以及其他形式的数字内容。</p>
-
-            <h3 class="view-sub">收录内容</h3>
-            <div class="view-empty">
-                <span class="empty-mark" aria-hidden="true"></span>
-                <b>暂无收录</b>
-                <p>这个栏目还没有收录作品，内容整理后会在这里更新。</p>
+            <div class="view-index" data-cat-list="visual">
+                <div class="view-empty">
+                    <span class="empty-mark" aria-hidden="true"></span>
+                    <b>暂无收录</b>
+                    <p>这个栏目还没有收录作品，内容整理后会在这里更新。</p>
+                </div>
             </div>
 
             <footer class="view-foot">
@@ -817,28 +795,22 @@
         <button class="view-close" type="button" data-view-close aria-label="关闭栏目"><i class="x" aria-hidden="true"></i></button>
     </dialog>
 
-    <dialog class="view" id="view-photography" data-view="photography" tabindex="-1" aria-labelledby="view-title-photography">
+    <dialog class="view" id="view-digital" data-view="digital" tabindex="-1" aria-labelledby="view-title-digital">
         <div class="view-stage">
-            <img class="view-cover" src="assets/covers/photography-m.webp"
-                sizes="(max-width: 860px) 100vw, 44vw"
-                width="720" height="482" loading="lazy" decoding="async" alt="摄影栏目封面">
+            <div class="view-cover is-art" data-view-art="digital" aria-hidden="true"></div>
         </div>
 
         <div class="view-panel">
             <header class="view-head">
-                <p class="view-kicker"><span class="dot" aria-hidden="true"></span>栏目 03 · Photography</p>
-                <h2 class="view-title" id="view-title-photography">摄影</h2>
-                <p class="view-scope">通过镜头观察与记录。</p>
+                <p class="view-kicker"><span class="dot" aria-hidden="true"></span>栏目 02 · Digital Tools</p>
+                <h2 class="view-title" id="view-title-digital">数字工具</h2>
+                <p class="view-scope">以可使用的数字产品、工具或技术系统为主要产出的作品。</p>
             </header>
 
-            <p class="view-about">保存摄影作品与日常影像记录，关注空间、人物、城市与生活中的视觉细节。</p>
+            <p class="view-about">Web 应用、Android 应用、桌面程序与插件、效率工具，以及技术实践项目。记录工具搭建与数字产品实践，呈现想法如何转化为可运行的作品。进行中和规划中的项目只按它们当前的状态记录，不计入已完成的成果。</p>
 
             <h3 class="view-sub">收录内容</h3>
-            <div class="view-empty">
-                <span class="empty-mark" aria-hidden="true"></span>
-                <b>暂无收录</b>
-                <p>这个栏目还没有收录作品，内容整理后会在这里更新。</p>
-            </div>
+            <div class="view-index" data-cat-list="digital"></div>
 
             <footer class="view-foot">
                 <button class="btn btn-small" type="button" data-view-step="-1">上一个栏目</button>
@@ -851,25 +823,25 @@
 
     <dialog class="view" id="view-research" data-view="research" tabindex="-1" aria-labelledby="view-title-research">
         <div class="view-stage">
-            <div class="view-plate">
-                <span class="plate plate-research" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></span>
-            </div>
+            <div class="view-cover is-art" data-view-art="research" aria-hidden="true"></div>
         </div>
 
         <div class="view-panel">
             <header class="view-head">
-                <p class="view-kicker"><span class="dot" aria-hidden="true"></span>栏目 04 · Research</p>
-                <h2 class="view-title" id="view-title-research">学术研究</h2>
-                <p class="view-scope">文献、问题与研究实践。</p>
+                <p class="view-kicker"><span class="dot" aria-hidden="true"></span>栏目 03 · Research & Exploration</p>
+                <h2 class="view-title" id="view-title-research">研究与探索</h2>
+                <p class="view-scope">以知识生产、问题分析、理论探索和研究成果为主要产出的作品。</p>
             </header>
 
-            <p class="view-about">整理课程学习、文献阅读、研究问题与实验数据，记录从资料搜集到分析表达的过程。</p>
+            <p class="view-about">学术研究、文献研究、理论分析、实验数据研究、专题研究与方法探索。整理课程学习、文献阅读、研究问题与实验数据，记录从资料搜集到分析表达的过程。</p>
 
             <h3 class="view-sub">收录内容</h3>
-            <div class="view-empty">
-                <span class="empty-mark" aria-hidden="true"></span>
-                <b>暂无收录</b>
-                <p>这个栏目还没有收录作品，内容整理后会在这里更新。</p>
+            <div class="view-index" data-cat-list="research">
+                <div class="view-empty">
+                    <span class="empty-mark" aria-hidden="true"></span>
+                    <b>暂无收录</b>
+                    <p>这个栏目还没有收录作品，内容整理后会在这里更新。</p>
+                </div>
             </div>
 
             <footer class="view-foot">
@@ -881,28 +853,22 @@
         <button class="view-close" type="button" data-view-close aria-label="关闭栏目"><i class="x" aria-hidden="true"></i></button>
     </dialog>
 
-    <dialog class="view" id="view-practice" data-view="practice" tabindex="-1" aria-labelledby="view-title-practice">
+    <dialog class="view" id="view-communication" data-view="communication" tabindex="-1" aria-labelledby="view-title-communication">
         <div class="view-stage">
-            <div class="view-plate">
-                <span class="plate plate-practice" aria-hidden="true"><i class="a"></i><i class="b"></i></span>
-            </div>
+            <div class="view-cover is-art" data-view-art="communication" aria-hidden="true"></div>
         </div>
 
         <div class="view-panel">
             <header class="view-head">
-                <p class="view-kicker"><span class="dot" aria-hidden="true"></span>栏目 05 · Practice</p>
-                <h2 class="view-title" id="view-title-practice">数字实践</h2>
-                <p class="view-scope">工具、技术与数字项目。</p>
+                <p class="view-kicker"><span class="dot" aria-hidden="true"></span>栏目 04 · Text & Narrative</p>
+                <h2 class="view-title" id="view-title-communication">文字与叙事</h2>
+                <p class="view-scope">以文字写作、内容叙事和公共传播为主要产出的作品。</p>
             </header>
 
-            <p class="view-about">记录网站开发、工具搭建、数字产品实践与技术探索，呈现想法如何转化为可运行的作品。</p>
+            <p class="view-about">新闻作品、融合新闻、交互新闻、专题报道、交互叙事、公共议题表达与媒体内容创作。关注公共议题与国际新闻，通过资料整理、信息核验和专题表达，留下对现实世界的观察。</p>
 
             <h3 class="view-sub">收录内容</h3>
-            <div class="view-empty">
-                <span class="empty-mark" aria-hidden="true"></span>
-                <b>暂无收录</b>
-                <p>这个栏目还没有收录作品，内容整理后会在这里更新。</p>
-            </div>
+            <div class="view-index" data-cat-list="communication"></div>
 
             <footer class="view-foot">
                 <button class="btn btn-small" type="button" data-view-step="-1">上一个栏目</button>

@@ -91,16 +91,14 @@
         }
 
         /* each category owns one colour; it appears only as the small dot beside its name */
-        [data-cat="news"] { --cat: var(--olive); }
-        [data-cat="creative"] { --cat: var(--orange); }
-        [data-cat="photography"] { --cat: var(--olive-deep); }
+        [data-cat="communication"] { --cat: var(--olive); }
+        [data-cat="visual"] { --cat: var(--orange); }
+        [data-cat="digital"] { --cat: var(--sage); }
         [data-cat="research"] { --cat: var(--ink); }
-        [data-cat="practice"] { --cat: var(--sage); }
-        [data-view="news"] { --cat: var(--olive); }
-        [data-view="creative"] { --cat: var(--orange); }
-        [data-view="photography"] { --cat: var(--olive-deep); }
+        [data-view="communication"] { --cat: var(--olive); }
+        [data-view="visual"] { --cat: var(--orange); }
+        [data-view="digital"] { --cat: var(--sage); }
         [data-view="research"] { --cat: var(--ink); }
-        [data-view="practice"] { --cat: var(--sage); }
 
         /* ---------- 2. base ---------- */
         *, *::before, *::after { box-sizing: border-box; }
@@ -1219,7 +1217,7 @@
 
         /* ---------- 10. the archive: a still index of the five categories ----------
            Nothing in this section moves by itself. From 1024px the five posters stand side by side, all
-           of them on the page at once; below that they are five rows of an index list (see responsive).
+           of them on the page at once; below that they are four rows of an index list (see responsive).
            Either way each category says what it collects and whether anything is in it yet. */
         .cats {
             display: grid;
@@ -1230,19 +1228,20 @@
             margin-block: -10px -26px;
         }
 
-        /* the stagger of the original wall is kept: it is arrangement, not motion */
-        .cats > li { transform: translateY(var(--lift, 0px)); transition: transform .45s var(--ease); }
-        .cats > li:nth-child(5n+2), .cats > li:nth-child(5n+4) { --lift: 18px; }
-        .cats > li:hover, .cats > li:focus-within { transform: translateY(calc(var(--lift, 0px) - 8px)); }
 
         .cat { position: relative; display: block; width: 100%; text-align: left; }
 
         /* the box takes the proportions of the covers themselves, so none of them loses its edge — and the
            number printed in the top-right corner of each cover is never cut in half */
-        .cat-media { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--paper-3); }
+        .cat-media { position: relative; display: block; aspect-ratio: 1217 / 1293; overflow: hidden; border: 1px solid var(--rule); border-radius: 2px; transition: border-color .3s var(--ease); background: var(--paper-3); }
 
-        .cat-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .7s var(--ease); }
-        .cat:hover img, .cat:focus-visible img { transform: scale(1.045); }
+        .cat-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* the cover drawing is used whole: it fills the sheet at its own ratio, and nothing is cut off */
+.cat-art { position: absolute; inset: 0; overflow: hidden; }
+.cat-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; transition: filter .3s var(--ease); }
+        /* the sheet answers a pointer flatly: a little dimmer, the edge a little firmer; it never lifts or turns */
+.cat:hover .cat-media, .cat:focus-visible .cat-media { border-color: var(--rule-strong); }
+.cat:hover .cat-art img, .cat:focus-visible .cat-art img { filter: brightness(.955); }
 
         .cat-line {
             display: flex;
@@ -1255,15 +1254,13 @@
             transition: border-color .2s var(--ease);
         }
 
-        .cat-line::before { content: ""; align-self: center; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--cat); }
-        .cat-idx { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+        .cat-line::before { content: ""; align-self: center; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--cat); }
         .cat-name { font: 900 clamp(20px, 1.8vw, 26px) / 1.2 var(--font-display); }
-        .cat-en { margin-left: auto; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 
         /* what the category collects, and — truthfully — how much is in it */
         .cat-scope { display: block; margin-top: 6px; margin-left: 16px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
         .cat-count { display: block; margin-top: 8px; margin-left: 16px; font-size: 13.5px; font-weight: 700; color: var(--ink-3); transition: color .2s var(--ease); }
-        .cat[data-cat="news"] .cat-count { color: var(--ink); }
+        .cat[data-has="true"] .cat-count { color: var(--ink); }
 
         .cat:hover .cat-line, .cat:focus-visible .cat-line { border-color: var(--orange); }
         .cat:hover .cat-count, .cat:focus-visible .cat-count { color: var(--ink); }
@@ -1507,7 +1504,7 @@
         /* the lens needs a precise pointer; and what only answers a hover must not stick to a finger */
         @media (hover: none) {
             .lens { display: none; }
-            .cats > li:hover { transform: translateY(var(--lift, 0px)); }
+            .cat:hover .cat-art img { filter: none; }
             .note:hover { background: none; }
             .note:hover b { background: var(--ink); color: var(--paper); }
             .contact-card.is-live:hover { border-color: var(--rule-strong); }
@@ -1541,14 +1538,13 @@
                still on the page at once — the list only runs down the page instead of across it. */
             .cats { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0; margin-block: 0; border-top: 2px solid var(--ink); }
 
-            .cats > li { --lift: 0px; border-bottom: 1px solid var(--rule); }
-            .cats > li:hover, .cats > li:focus-within { transform: none; background: var(--paper); box-shadow: inset 3px 0 0 var(--orange); }
+            .cats > li { border-bottom: 1px solid var(--rule); }
+            .cats > li:hover, .cats > li:focus-within { background: var(--paper); box-shadow: inset 3px 0 0 var(--orange); }
 
-            .cat { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: "media line" "media scope" "media count"; column-gap: 20px; align-items: start; padding: 16px 0 16px 12px; }
+            .cat { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); grid-template-areas: "media line" "media scope" "media count"; column-gap: 20px; align-items: start; padding: 16px 0 16px 12px; }
             .cat-media { grid-area: media; }
             .cat-line { grid-area: line; margin-top: 0; padding-top: 0; border-top: 0; }
             .cat-name { font-size: 24px; }
-            .cat-en { margin-left: 0; }
             .cat-scope { grid-area: scope; margin: 4px 0 0; }
             .cat-count { grid-area: count; margin: 8px 0 0; }
         }
@@ -1582,12 +1578,8 @@
             .indexline button { flex: 1 1 auto; padding: 0 14px; letter-spacing: .12em; }
             .indexline button + button::before { display: none; }
 
-            .works-bar { flex-wrap: wrap; align-items: center; }
-            .works-tools { display: none; }
-            .works-tabs { flex-basis: 100%; }
-            .wtab-name { font-size: 22px; }
-            .wtab-meta { font-size: 12.5px; }
 
+            .work-title { font-size: 22px; }
             .annot-notes { grid-template-columns: minmax(0, 1fr); }
             .note { padding: 14px 16px 16px; border-left: 0; border-top: 1px solid var(--rule); }
             .note:first-child { border-top: 0; }
@@ -1641,7 +1633,6 @@
         @media (max-width: 380px) {
             .today { gap: 8px; font-size: 12px; }
             .indexline button { padding: 0 10px; letter-spacing: .1em; }
-            .cat { grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; }
             .spread-facts > div + div { padding-left: 10px; }
         }
 
@@ -1702,19 +1693,12 @@
         .il-name { font: 900 20px / 1 var(--font-display); letter-spacing: 0; color: var(--ink); transition: color .18s var(--ease); }
         .il-count { font: 500 12px / 1 var(--font-mono); letter-spacing: .08em; color: var(--ink-3); }
 
-        /* ---------- 19. selected works: the stage ---------- */
-        .works-stage { position: relative; overflow: hidden; border: 1px solid var(--rule-strong); background: var(--paper-3); }
-        .works-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; }
-        html.js .works-track { transition: transform .48s var(--ease); }
-        html.js .works-track.is-still { transition: none; }
-        html.js .work:not(.is-active) { visibility: hidden; }
-        html.js .work.is-archived { display: none; }
-
+        /* ---------- 19. selected works: the chosen few, each with its picture and its words side by side ---------- */
+        /* Nothing here opens, slides or waits: a work is a preview with its information beside or under it,
+           and the next work stands right there. The long story of a work is in its detail view (19b). */
+        .works-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
         .work { position: relative; margin: 0; }
-        .work-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-3); }
-
-        /* the picture darkens a little where the panel stands over it */
-        .work-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(20, 18, 12, .4), transparent 55%); opacity: 0; transition: opacity .3s var(--ease); }
+        .work-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--rule-strong); background: var(--paper-3); }
 
         /* the preview kinds: an image, a video, a live page behind a button, a document plate */
         .wv-image, .wv-video, .wv-live { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
@@ -1725,75 +1709,36 @@
         .wv-doc b { font: 900 clamp(22px, 3vw, 44px) / 1.2 var(--font-display); }
         .wv-doc span { max-width: 40em; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
 
-        /* the title is in the entry for the rail and the lists to read; the panel shows it */
-        .work-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-
-        /* the information panel: out on hover, on focus, or on a tap; never in the way by default */
-        .work-info {
-            position: absolute;
-            left: 20px;
-            bottom: 20px;
-            z-index: 2;
-            width: min(440px, calc(100% - 40px));
-            padding: 22px 24px 20px;
-            border: 1px solid var(--rule-strong);
-            border-radius: 6px;
-            background: var(--paper-2);
-            box-shadow: var(--shadow);
-            opacity: 0;
-            translate: 0 12px;
-            visibility: hidden;
-            transition: opacity .24s var(--ease), translate .24s var(--ease), visibility 0s .24s;
-        }
-        html.js .work.is-active:hover .work-info,
-        html.js .work.is-active:focus-within .work-info,
-        html.js .work.is-active.is-open .work-info { opacity: 1; translate: 0 0; visibility: visible; transition-delay: 0s; }
-        html.js .work.is-active:hover .work-stage::after,
-        html.js .work.is-active:focus-within .work-stage::after,
-        html.js .work.is-open .work-stage::after { opacity: 1; }
-
-        .work-name { font: 900 30px / 1.2 var(--font-display); }
-        .work-kicker { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+        /* the information stands in plain view next to its picture: what it is, one sentence, the facts, the way in */
+        .work-info { padding-top: 14px; }
+        .work-kicker { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
         .work-kicker::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
-        .work-brief { margin-top: 10px; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
-        .work-facts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; }
+        .work-title { margin: 6px 0 0; font: 900 24px / 1.25 var(--font-display); }
+        .work-brief { margin-top: 8px; font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
+        .work-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 12.5px; }
         .work-facts div { display: flex; gap: 6px; }
         .work-facts dt { color: var(--ink-3); }
-        .work-facts dd { font-weight: 700; }
-        .work-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-        .work-actions .btn { min-height: 44px; padding: 0 18px; font-size: 14.5px; }
+        .work-facts dd { margin: 0; font-weight: 700; }
+        .work-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .work-actions .btn { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
 
-        .work-close { display: none; position: absolute; right: 12px; top: 12px; z-index: 3; place-items: center; width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper-2); color: var(--ink); }
-        .work.is-open .work-close { display: grid; }
+        /* the work that About has named is pointed out for a moment */
+        .work.is-pointed { outline: 2px solid var(--orange); outline-offset: 10px; }
 
-        /* a finger has no hover: the panel comes out on a tap and stays until it is closed */
-        @media (hover: none) {
-            html.js .work.is-active:hover .work-info,
-            html.js .work.is-active:hover .work-stage::after { opacity: 0; translate: 0 12px; visibility: hidden; transition-delay: 0s, 0s, .24s; }
-            html.js .work.is-active.is-open .work-info,
-            html.js .work.is-open .work-stage::after { opacity: 1; translate: 0 0; visibility: visible; transition-delay: 0s; }
+        /* two works side by side where there is room; on a tablet the picture beside its information */
+        @media (min-width: 861px) {
+            .works-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 56px); }
+        }
+        @media (min-width: 641px) and (max-width: 860px) {
+            .work { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); grid-template-areas: "stage info"; column-gap: 24px; align-items: start; }
+            .work-stage { grid-area: stage; }
+            .work-info { grid-area: info; padding-top: 0; }
         }
 
-        /* without the script every entry follows the other with its information in plain view */
-        html:not(.js) .work-info { position: static; width: auto; opacity: 1; translate: 0 0; visibility: visible; background: none; border: 0; border-top: 2px solid var(--ink); border-radius: 0; box-shadow: none; }
-        html:not(.js) .works-stage { border: 0; background: none; }
-        html:not(.js) .work + .work { margin-top: 40px; }
-        html:not(.js) .works-rail, html:not(.js) .works-tools, html:not(.js) .work-close, html:not(.js) [data-detail-open], html:not(.js) [data-live] { display: none; }
+        /* without the script the detail views cannot open: their buttons step aside */
+        html:not(.js) [data-detail-open], html:not(.js) [data-live] { display: none; }
 
-        /* the name rail under the stage and the arrows beside it */
-        .works-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-top: 18px; }
-        .works-rail { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: 4px clamp(20px, 3.4vw, 48px); border-bottom: 1px solid var(--rule-strong); }
-        .works-rail [role="tab"] { position: relative; display: grid; gap: 3px; min-height: 60px; margin-bottom: -1px; padding: 6px 0 14px; text-align: left; color: var(--ink-3); transition: color .18s var(--ease); }
-        .works-rail [role="tab"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .32s var(--ease); }
-        .works-rail [role="tab"]:hover { color: var(--ink-2); }
-        .works-rail [role="tab"][aria-selected="true"] { color: var(--ink); }
-        .works-rail [role="tab"][aria-selected="true"]::after { transform: scaleX(1); }
-        .wtab-name { font: 900 clamp(22px, 2.4vw, 32px) / 1.2 var(--font-display); }
-        .wtab-meta { font-size: 13.5px; line-height: 1.5; }
-        .works-tools { display: flex; flex: none; align-items: center; gap: 12px; }
-        .works-count { min-width: 48px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-
-        /* ---------- 19b. work details: the long story, in a category view's clothes ---------- */
+/* ---------- 19b. work details: the long story, in a category view's clothes ---------- */
         .view.detail .annot { width: min(100%, 560px); border-color: var(--rule-strong); }
         .view.detail .phone { justify-self: center; }
         .view.detail .spread-lead { margin-top: 16px; font-size: 17px; }
@@ -1815,35 +1760,7 @@
         .view.is-flight.is-landing::backdrop { background: rgba(20, 18, 12, .5); }
         .view.is-flight.is-landing .view-panel, .view.is-flight.is-landing .view-close { opacity: 1; }
 
-        /* ---------- 20. the archive: cards with stock ---------- */
-        @media (min-width: 1024px) and (hover: hover) {
-            .cats > li { position: relative; }
-
-            /* the ground shadow: a drawn pool that spreads when the card lifts and tightens when it is pressed */
-            .cats > li::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: -16px; height: 30px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 18, 12, .45), transparent); opacity: .55; transform: scale(.94); transition: transform .4s var(--ease), opacity .4s var(--ease); pointer-events: none; }
-            .cats > li:hover::before { transform: translateY(8px) scale(1.05); opacity: .9; }
-
-            /* each card stands on its own 1000px of perspective; the second and the fourth stand 22px nearer */
-            .cat { transform-style: preserve-3d; transform: perspective(1000px) translateZ(calc(var(--depth, 0px) + var(--up, 0px))) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .45s var(--ease); }
-            .cats > li:nth-child(5n+2), .cats > li:nth-child(5n+4) { --depth: 22px; }
-            .cats > li:hover .cat { --up: 14px; }
-            .cat.is-tilting { transition: none; will-change: transform; }
-            .cat.is-press { --up: -5px; --rx: 0deg; --ry: 0deg; transition-duration: .12s; }
-
-            .cat-media { overflow: visible; transform-style: preserve-3d; }
-            .cat-media img { border-radius: 3px; }
-            .cat-media img, .cat:hover img { transform: none; transition: none; }
-            .cat-count { transform-style: preserve-3d; }
-
-            /* the four sides of the stock, 12px deep: right, left, top, bottom */
-            .cat::before, .cat::after, .cat-media::before, .cat-count::after { content: ""; position: absolute; background: var(--card-edge-2); pointer-events: none; }
-            .cat::before { inset: 0 auto 0 100%; width: 12px; transform-origin: left center; transform: rotateY(90deg); }
-            .cat::after { inset: 0 100% 0 auto; width: 12px; transform-origin: right center; transform: rotateY(-90deg); }
-            .cat-media::before { inset: auto 0 100% 0; height: 12px; background: var(--card-edge); transform-origin: center bottom; transform: rotateX(90deg); }
-            .cat-count::after { inset: 100% 0 auto 0; height: 12px; background: var(--card-edge); transform-origin: center top; transform: rotateX(-90deg); }
-        }
-
-        /* ---------- 21. about: a sentence and three subjects that fold ---------- */
+/* ---------- 21. about: a sentence and three subjects that fold ---------- */
         .about-grid { grid-template-areas: "text card"; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
         .about-text { grid-area: text; }
         .about-card { grid-area: card; }
@@ -1963,9 +1880,6 @@
             .indexline button { flex: none; min-height: 52px; padding: 0 12px; scroll-snap-align: start; }
             .strip-brand, .strip-sep { display: none; }
 
-            .works-foot { margin-top: 14px; }
-            .work-info { left: 10px; bottom: 10px; width: calc(100% - 20px); max-height: 82%; overflow-y: auto; padding: 18px 18px 16px; }
-            .work-name { font-size: 24px; }
 
             .about-grid { grid-template-areas: "text" "card"; }
 
@@ -1975,17 +1889,11 @@
         }
 
         @media print {
-            .works-rail, .works-tools, .work-close, .strip-brand, [data-detail-open], .contact-qr, .qr, dialog.detail { display: none !important; }
-            .works-track { display: block; }
-            html.js .work:not(.is-active) { visibility: visible; }
-            .work-info { position: static; width: auto; opacity: 1; translate: 0 0; visibility: visible; background: none; border: 0; border-top: 2px solid var(--ink); box-shadow: none; }
-            .work + .work { margin-top: 40px; }
+            .strip-brand, [data-detail-open], .contact-qr, .qr, dialog.detail { display: none !important; }
             .fact-a { display: block !important; }
             .contact-row { flex-wrap: wrap; gap: 12px 24px; }
             .contact { display: flex; align-items: center; gap: 12px; }
             .contact-pop { position: static; translate: none; opacity: 1; visibility: visible; box-shadow: none; border: 0; padding: 0; width: auto; }
-            .cat { transform: none !important; }
-            .cat::before, .cat::after, .cat-media::before, .cat-count::after, .cats > li::before { display: none; }
         }
         /* what each category collects, in the band itself */
         .il-scope { font-size: 14px; line-height: 1; color: var(--ink-2); }
@@ -1995,22 +1903,140 @@
 
         /* ---------- 27. detail round: one instrument for the stage, one mark for every panel ---------- */
 
-        /* the name rail measures the wait before the stage moves on by itself: a thin orange rule grows
-           under it while it waits and stands still while the stage is paused, so both can be seen */
-        .works-rail { position: relative; }
-        .works-rail::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; opacity: .55; pointer-events: none; }
-        .works-rail.is-waiting::after { animation: rail-wait linear var(--wait, 6000ms) both; }
-        html[data-motion="off"] .works-rail::after { display: none; }
-        @keyframes rail-wait { to { transform: scaleX(1); } }
 
         /* every panel that comes out on request wears the same small corner, in the one accent colour */
-        .work-info::before, .contact-pop::after, .qr::before { content: ""; position: absolute; left: -1px; top: -1px; width: 14px; height: 14px; border-top: 2px solid var(--orange); border-left: 2px solid var(--orange); border-top-left-radius: 6px; pointer-events: none; }
+        .contact-pop::after, .qr::before { content: ""; position: absolute; left: -1px; top: -1px; width: 14px; height: 14px; border-top: 2px solid var(--orange); border-left: 2px solid var(--orange); border-top-left-radius: 6px; pointer-events: none; }
         .qr { position: relative; border-radius: 6px; }
 
-        /* the entry title is read by the rail and the lists, never shown */
-        .work-title { clip-path: inset(50%); }
 
         /* on a phone the category rows keep a trace of the cards' stock */
-        @media (max-width: 1023px) { .cat-media { box-shadow: 3px 3px 0 var(--card-edge-2); } }
 
-        @media print { .works-rail::after { display: none; } }
+
+/* ---------- 28. the archive: four categories, four sheets, one design language ----------
+Each sheet is one of the four agreed cover drawings, used whole: its number, English name and mark are
+part of the picture. Under it the sheet says the same things — the Chinese name, one sentence, the true
+count — and the way in. The sheets lie flat: a hairline edge, no stock, no shadow, no tilt; order comes
+from the grid and the space between them. */
+
+        /* recorded but not on show: the entry leaves the stage and waits in its category */
+        html.js .work[data-featured="false"] { display: none; }
+
+        @media (min-width: 1024px) {
+            .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(36px, 4.6vw, 68px) clamp(28px, 4.2vw, 64px); }
+        }
+
+        .cat-art { position: absolute; inset: 0; overflow: hidden; border-radius: 1px; background: var(--paper-2); }
+        /* the sheet's own face: number, English name, Chinese name, one sentence, the count, the way in */
+        .cat-line { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "dot name"; align-items: center; gap: 10px; }
+        .cat-line::before { grid-area: dot; }
+        .cat-name { grid-area: name; margin-top: 2px; font-size: clamp(19px, 1.55vw, 22px); }
+        .cat-scope { margin: 10px 0 0; min-height: 3.3em; font-size: 13.5px; line-height: 1.65; }
+        .cat-count { display: grid; gap: 9px; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.4; text-wrap: balance; }
+
+        /* the way in: a word and a drawn mark; the mark steps when the sheet is chosen */
+        .cat-go { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); transition: color .18s var(--ease); }
+        .go { position: relative; flex: none; width: 20px; height: 8px; border-top: 1.5px solid currentColor; transition: translate .25s var(--ease); }
+        .go::after { content: ""; position: absolute; right: 0; top: -4px; width: 7px; height: 7px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+        .cat:hover .cat-go, .cat:focus-visible .cat-go { color: var(--orange-ink); }
+        .cat:hover .go, .cat:focus-visible .go { translate: 4px 0; }
+        .cat:focus-visible { outline-offset: 6px; }
+
+        /* the stage of a category view carries the same picture as its card */
+        .view-cover.is-art { position: relative; width: auto; height: min(520px, calc(100vh - 150px)); aspect-ratio: 1217 / 1293; overflow: hidden; background: var(--paper-2); }
+
+        /* the index inside a view: tags to narrow it by, and each entry with its tags and its state */
+        .tag-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+        .tag { min-height: 36px; padding: 0 13px; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; color: var(--ink-2); font: 500 13px / 1 var(--font-mono); letter-spacing: .04em; cursor: pointer; transition: background-color .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease); }
+        .tag:hover, .tag:focus-visible { border-color: var(--ink); color: var(--ink); }
+        .tag[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+        .view-item { align-items: start; }
+        .item-main { min-width: 0; }
+        .item-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+        .item-line b { display: inline; }
+        .item-flag, .item-status { flex: none; padding: 4px 8px; border: 1px solid var(--rule-strong); border-radius: 999px; font: 700 12px / 1 var(--font-mono); letter-spacing: .04em; color: var(--ink-2); }
+        .item-flag { border-color: var(--orange); color: var(--orange-ink); }
+        .view-item[data-status="doing"] .item-status { border-color: var(--sage); }
+        .view-item[data-status="tbd"] .item-status { border-style: dashed; }
+        .item-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+        .item-tags li, .work-tags li { padding: 5px 8px; border-radius: 3px; background: var(--paper-3); font: 500 12px / 1 var(--font-mono); color: var(--ink-2); }
+        .item-note { font-size: 13.5px; color: var(--ink-3); white-space: nowrap; }
+        .view-item[hidden] { display: none; }
+
+        .work-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+        .work-tags li { border: 1px solid var(--rule-strong); background: none; }
+
+        @media (max-width: 1023px) {
+            .cat-scope { min-height: 0; }
+        }
+
+        /* on a phone the whole cover stands above the words: its number, title and mark are part of the
+           drawing, so the sheet is not cut down to a strip */
+        @media (max-width: 640px) {
+            .cat { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "line" "scope" "count"; }
+            .cat-media { width: min(100%, 440px); }
+            .cat-line { margin-top: 14px; }
+        }
+
+        @media (max-width: 860px) {
+            .view-cover.is-art { width: min(100%, 272px); height: auto; }
+            .view-head { padding-right: 60px; }
+            .view-title { text-wrap: balance; }
+        }
+
+        @media print {
+            html.js .work[data-featured="false"] { display: block; }
+            .tag-bar { display: none; }
+            .cat-art { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        }
+
+        /* ---------- 29. the dot: the orange period of the mark, handed to the pointer ---------- */
+        /* The class is set by the script only while the dot really is with the pointer, so a page
+           without the script keeps its cursor. Where the cursor itself carries information the dot
+           cannot (text entry, frames, anything marked native) the cursor stays and the dot steps aside. */
+        html.has-dot, html.has-dot * { cursor: none !important; }
+        html.has-dot input, html.has-dot textarea, html.has-dot select, html.has-dot [contenteditable], html.has-dot iframe,
+        html.has-dot [data-dot="native"], html.has-dot [data-dot="native"] * { cursor: auto !important; }
+
+        /* one host, five pieces; each shape is a change of opacity and size, never a new element */
+        .ebi-dot { position: fixed; inset: 0 auto auto 0; z-index: 2147483647; width: 0; height: 0; margin: 0; padding: 0; border: 0; background: none; overflow: visible; pointer-events: none; transform-origin: 0 0; }
+        .ebi-dot > i { position: absolute; left: 0; top: 0; display: block; translate: -50% -50%; opacity: 0; pointer-events: none; transition: opacity .16s var(--ease), scale .2s var(--ease), rotate .22s var(--ease); will-change: transform, opacity; }
+        .ed-core { width: 14px; height: 14px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 1.5px var(--paper); transition: opacity .16s var(--ease), scale .2s var(--ease), box-shadow .3s var(--ease); }
+        .ebi-dot > .ed-core { opacity: 1; }
+        .ed-ring { width: 36px; height: 36px; border: 1.5px solid var(--orange); border-radius: 50%; box-shadow: inset 0 0 0 1px var(--paper), 0 0 0 1px var(--paper); scale: .5; }
+        .ed-bar { width: 2px; height: 20px; border-radius: 1px; background: var(--orange); box-shadow: 0 0 0 1px var(--paper); }
+        .ed-bar::before, .ed-bar::after { content: ""; position: absolute; left: 50%; width: 7px; height: 2px; margin-left: -3.5px; border-radius: 1px; background: var(--orange); box-shadow: 0 0 0 1px var(--paper); }
+        .ed-bar::before { top: -3px; }
+        .ed-bar::after { bottom: -3px; }
+        .ed-view { width: 42px; height: 42px; border: 1.5px dashed var(--orange); border-radius: 50%; box-shadow: 0 0 0 1px var(--paper), inset 0 0 0 1px var(--paper); scale: .6; }
+        .ed-wave { width: 36px; height: 36px; border: 1.5px solid var(--orange); border-radius: 50%; }
+
+        /* dot — the default; ring — a control; text — a reading mark; drag — the card that turns; view — a picture; light — a light source */
+        .ebi-dot[data-form="ring"] .ed-core, .ebi-dot[data-form="drag"] .ed-core, .ebi-dot[data-form="view"] .ed-core { scale: .36; }
+        .ebi-dot[data-form="ring"] .ed-ring, .ebi-dot[data-form="drag"] .ed-ring, .ebi-dot[data-form="drag"] .ed-bar, .ebi-dot[data-form="text"] .ed-bar, .ebi-dot[data-form="view"] .ed-view { opacity: 1; scale: 1; }
+        .ebi-dot[data-form="drag"] .ed-ring { scale: .72; }
+        .ebi-dot[data-form="drag"] .ed-bar { rotate: 90deg; height: 14px; }
+        .ebi-dot[data-form="text"] .ed-core, .ebi-dot[data-form="hide"] > i { opacity: 0; }
+        .ebi-dot[data-form="light"] .ed-core { width: 12px; height: 12px; box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 9px color-mix(in srgb, var(--orange) 24%, transparent), 0 0 20px 5px color-mix(in srgb, var(--orange) 60%, transparent); }
+        .ebi-dot.is-press .ed-core { scale: .74; }
+        .ebi-dot.is-press .ed-ring, .ebi-dot.is-press .ed-view { scale: .86; }
+        .ebi-dot.is-press[data-form="ring"] .ed-core, .ebi-dot.is-press[data-form="drag"] .ed-core, .ebi-dot.is-press[data-form="view"] .ed-core, .ebi-dot.is-press[data-form="light"] .ed-core { scale: .9; }
+
+        /* the mark keeps an empty place for its period while the period is with the pointer */
+        .mk-socket { opacity: 0; transition: opacity .3s var(--ease); }
+        html.is-dot-out .mk-socket { opacity: 1; }
+        html.is-dot-out .mk-period { opacity: 0; transition: opacity .16s var(--ease); }
+        html.is-dot-out .mk-ripple { animation: none; opacity: 0; }
+
+        /* the welcome ring of the hero is the dot's shape there: centred on the dot, the caption under it */
+        .lens-txt { translate: 0 34px; }
+
+        /* one short ring where a finger lands */
+        .ebi-touch { position: fixed; left: 0; top: 0; z-index: 80; display: block; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1.5px solid var(--orange); border-radius: 50%; background: color-mix(in srgb, var(--orange) 16%, transparent); opacity: 0; pointer-events: none; }
+
+        @media (hover: none) { .ebi-dot { display: none; } }
+        html[data-motion="off"] .ebi-dot, html[data-motion="off"] .ebi-touch, html[data-motion="off"] .mk-socket { display: none; }
+        html[data-motion="off"] .mk-period { opacity: 1; }
+        @media print {
+            .ebi-dot, .ebi-touch, .mk-socket { display: none !important; }
+            html.is-dot-out .mk-period { opacity: 1; }
+        }

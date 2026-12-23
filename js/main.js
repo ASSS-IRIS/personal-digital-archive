@@ -5,11 +5,12 @@
            channels work before a single line of this runs.
 
            Modules: Lock · clipboard · Prefs · Intro · Greet · Today · Spy · Reveal · Route ·
-                    Cue · Lens · Works · Annotate · Phone · Views · Card · Menu
+                    Cue · Lens · Dot · Works · Annotate · Phone · Views · Card · Menu
            Nothing on the page scrolls or plays by itself. What keeps moving: the clock in the
            dateline (one tick a second, paused in a hidden tab), three slow CSS loops (breathing
            dots, the disc, the scroll cue) and the ring of the waiting call in the preview until
            it is answered. All of them stop when the visitor turns motion off.
+           The dot moves only with the pointer, and rests when it leaves.
            ================================================================== */
         (function () {
             "use strict";
@@ -28,12 +29,16 @@
                 set(key, value) { try { localStorage.setItem(key, value); } catch (error) { /* storage blocked: keep the choice for this visit only */ } }
             };
 
-            /* ---------- scroll lock, shared by the menu sheet and the category views ---------- */
+            /* ---------- scroll lock, shared by the menu sheet and the category views; the dot listens
+               for every lock, so that it is above the dialog that caused it ---------- */
             const Lock = (() => {
                 let count = 0;
+                const opening = [];
+                const closing = [];
                 return {
-                    on() { count += 1; root.classList.add("is-locked"); },
-                    off() { count = Math.max(0, count - 1); if (!count) { root.classList.remove("is-locked"); } }
+                    on() { count += 1; root.classList.add("is-locked"); opening.forEach((run) => run()); },
+                    off() { count = Math.max(0, count - 1); if (!count) { root.classList.remove("is-locked"); closing.forEach((run) => run()); } },
+                    hook(open, close) { opening.push(open); closing.push(close); }
                 };
             })();
 
@@ -323,101 +328,52 @@
                 }
             };
 
-            /* ---------- the lens: a transparent ring that follows the pointer across the hero ---------- */
-            /* ---------- the lens and the plate ----------
-               The lens is a transparent ring that follows the pointer across the hero — or the keyboard
-               focus, so the welcome is not for the mouse alone. The same pointer tells the plate where it
-               is: the plate gets two numbers (−1 to 1), and the stylesheet decides how far each shape moves.
-               The ring is moved by writing its own transform, never a property on the hero. */
+            /* ---------- the plate answers the pointer and the page ----------
+               The same pointer that moves the dot tells the plate where it is: the plate gets two numbers
+               (−1 to 1), and the stylesheet decides how far each shape moves. The hero's box is read once
+               and kept until the page scrolls or resizes; nothing is written while the plate is still. */
             const Lens = (() => {
                 const hero = $(".hero");
-                const lens = $(".lens", hero);
-                if (!hero || !lens) { return { reset() {}, init() {} }; }
-                const plate = $(".hero-plate", hero);
-                let targetX = -999;
-                let targetY = -999;
-                let x = -999;
-                let y = -999;
-                let px = 0;
-                let py = 0;
+                const plate = hero ? $(".hero-plate", hero) : null;
+                if (!hero || !plate) { return { reset() {}, init() {} }; }
                 let aimX = 0;
                 let aimY = 0;
+                let px = 0;
+                let py = 0;
                 let frame = 0;
-                let box = 0;                   // the hero's box, read once and kept until the page scrolls or resizes
-                let inside = false;
+                let box = 0;
                 let scrollFrame = 0;
                 let lastScroll = -1;
 
-                const enabled = () => finePointer.matches && !motionOff();
-                const measure = () => { if (!box) { box = hero.getBoundingClientRect(); } return box; };
-
                 const tick = () => {
-                    x += (targetX - x) * 0.16;
-                    y += (targetY - y) * 0.16;
                     px += (aimX - px) * 0.1;
                     py += (aimY - py) * 0.1;
-                    lens.style.transform = "translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px)";
-                    if (plate) { plate.style.setProperty("--px", px.toFixed(3)); plate.style.setProperty("--py", py.toFixed(3)); }
-                    const moving = inside || Math.abs(targetX - x) > 0.5 || Math.abs(targetY - y) > 0.5 || Math.abs(aimX - px) > 0.002 || Math.abs(aimY - py) > 0.002;
-                    frame = moving ? requestAnimationFrame(tick) : 0;
+                    plate.style.setProperty("--px", px.toFixed(3));
+                    plate.style.setProperty("--py", py.toFixed(3));
+                    frame = Math.abs(aimX - px) > 0.002 || Math.abs(aimY - py) > 0.002 ? requestAnimationFrame(tick) : 0;
                 };
-
                 const wake = () => { if (!frame) { frame = requestAnimationFrame(tick); } };
 
-                /* the lens goes to a point of the hero, and the plate learns how far off its centre it is */
-                const aim = (left, top) => {
-                    const r = measure();
-                    targetX = left - r.left;
-                    targetY = top - r.top;
-                    aimX = clamp(targetX / r.width * 2 - 1, -1, 1);
-                    aimY = clamp(targetY / r.height * 2 - 1, -1, 1);
-                };
-
-                const reset = () => { inside = false; aimX = 0; aimY = 0; hero.classList.remove("is-pointing", "is-retract"); wake(); };
-                const drop = () => { box = 0; };
-
                 return {
-                    reset,
+                    reset() { aimX = 0; aimY = 0; wake(); },
                     init() {
-                        hero.addEventListener("pointerenter", (event) => {
-                            if (!enabled() || event.pointerType !== "mouse") { return; }
-                            aim(event.clientX, event.clientY);
-                            x = targetX;
-                            y = targetY;
-                            inside = true;
-                            hero.classList.add("is-pointing");
+                        const take = (event) => {
+                            if (!finePointer.matches || motionOff() || event.pointerType !== "mouse") { return; }
+                            const r = box || (box = hero.getBoundingClientRect());
+                            aimX = clamp((event.clientX - r.left) / r.width * 2 - 1, -1, 1);
+                            aimY = clamp((event.clientY - r.top) / r.height * 2 - 1, -1, 1);
                             wake();
-                        });
-                        hero.addEventListener("pointermove", (event) => {
-                            if (!enabled() || event.pointerType !== "mouse") { return; }
-                            aim(event.clientX, event.clientY);
-                            if (!inside) { inside = true; hero.classList.add("is-pointing"); }
-                            wake();
-                        });
-                        /* the lens steps back over anything that can be clicked */
-                        hero.addEventListener("pointerover", (event) => {
-                            hero.classList.toggle("is-retract", Boolean(event.target.closest("a, button")));
-                        });
-                        hero.addEventListener("pointerleave", reset);
-                        listen(finePointer, reset);
-
-                        /* the keyboard gets the same welcome: the lens glides to whatever is focused in the hero */
-                        hero.addEventListener("focusin", (event) => {
-                            if (!enabled() || !event.target.closest("a, button")) { return; }
-                            const r = event.target.getBoundingClientRect();
-                            aim(r.left + r.width / 2, r.top + r.height / 2);
-                            inside = true;
-                            hero.classList.remove("is-retract");
-                            hero.classList.add("is-pointing");
-                            wake();
-                        });
-                        hero.addEventListener("focusout", (event) => { if (!hero.contains(event.relatedTarget)) { reset(); } });
+                        };
+                        hero.addEventListener("pointerenter", take);
+                        hero.addEventListener("pointermove", take);
+                        hero.addEventListener("pointerleave", () => { box = 0; this.reset(); });
+                        listen(finePointer, Lens.reset);
 
                         /* scrolling on down the page carries the plate's shapes away at their own depths.
                            One read a frame at most, nothing written while the hero is out of sight. */
                         const onScroll = () => {
-                            drop();
-                            if (scrollFrame || !plate) { return; }
+                            box = 0;
+                            if (scrollFrame) { return; }
                             scrollFrame = requestAnimationFrame(() => {
                                 scrollFrame = 0;
                                 const depth = motionOff() ? 0 : Math.min(window.scrollY, window.innerHeight);
@@ -425,184 +381,341 @@
                             });
                         };
                         window.addEventListener("scroll", onScroll, { passive: true });
-                        window.addEventListener("resize", drop);
+                        window.addEventListener("resize", () => { box = 0; });
                     }
                 };
             })();
+            /* ---------- the dot: the orange period of the mark, handed to the pointer ----------
+               One follower for the whole page. It leaves the wordmark once the opening is over and the
+               pointer is known, follows from then on, takes its shape from what is under the pointer, and
+               goes back into the mark when the pointer leaves the window. On a touch screen and with
+               motion off it never leaves. The host sits in the top layer (a manual popover), so it stays
+               above the dialogs; where the top layer is not available the system cursor takes over while
+               a dialog is open. Nothing reads layout inside an animation frame. */
+            const Dot = (() => {
+                const DOT = 7;                     // the radius of the dot, in CSS pixels
+                const RATE = 26;                   // how quickly it follows the pointer, per second
+                const OUT = 420;                   // the handoff, from the mark to the pointer, in ms
+                const BACK = 320;                  // the way back
+                const NATIVE = "input, textarea, select, iframe, [contenteditable]:not([contenteditable='false'])";
+                const CONTROL = "a[href], button, [role='button'], [role='tab'], summary, label";
+                const TEXT = "p, li, dd, dt, small, b, strong, em, span, h1, h2, h3, h4, h5, h6, blockquote, figcaption, time, td, th, pre, code";
+                const TAPPABLE = "a[href], button, [role='button'], [role='tab'], label, .pcard, .work-stage, .cat-art";
+                const WAVE = [{ opacity: .7, scale: .5 }, { opacity: 0, scale: 1.9 }];
 
-            /* ---------- selected works: one spread on show ----------
-               The tabs, the arrows and the counter always agree. Without this file the tabs are hidden
-               and both spreads simply follow each other, so nothing here is needed to read the works. */
-            /* ---------- selected works: one stage, one work on show ----------
-               Every work is an <article class="work"> in the HTML. This moves the stage, brings the
-               information panel out, runs the previews, and lets the tab strip and the category lists
-               read the same entries, so a work is written once. */
-            const Works = (() => {
-                const stage = $("[data-works]");
-                if (!stage) { return { init() {} }; }
-                const track = $("[data-works-track]", stage);
-                const works = $$(".work", track).filter((work) => work.dataset.featured !== "false");
-                const rail = $("[data-works-rail]");
-                const tools = $("[data-works-tools]");
-                const counter = $("[data-works-count]", tools);
-                const previous = $("[data-works-prev]", tools);
-                const next = $("[data-works-next]", tools);
-                const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+                const host = document.createElement("div");
+                host.className = "ebi-dot";
+                host.setAttribute("aria-hidden", "true");
+                const layered = typeof host.showPopover === "function";
+                if (layered) { host.setAttribute("popover", "manual"); }     // its way into the top layer, above the dialogs
+                host.dataset.form = "hide";
+                host.innerHTML = '<i class="ed-core"></i><i class="ed-ring"></i><i class="ed-bar"></i><i class="ed-view"></i><i class="ed-wave"></i>';
+                const wave = $(".ed-wave", host);
+                const touch = document.createElement("i");
+                touch.className = "ebi-touch";
+                touch.setAttribute("aria-hidden", "true");
+                const hero = $(".hero");
+                const period = hero ? $(".mk-period", hero) : null;
+                const lens = hero ? $(".lens", hero) : null;
 
-                let index = Math.max(0, works.findIndex((work) => work.classList.contains("is-active")));
-                let timer = 0;
-                let wait = 6000;                 // before the stage moves on by itself; longer after the visitor has chosen
-                let inView = false;
-                let hovered = false;
-                let focused = false;
-                let engaged = false;             // something in the panel or the work itself is being used
+                let on = false;                     // the system runs on this device, right now
+                let held = false;                   // a dialog is open and the dot cannot be above it
+                let home = true;                    // the dot rests in the mark
+                let known = false;                  // a pointer position has been seen
+                let x = 0, y = 0, tx = 0, ty = 0;   // where the dot is, where the pointer is
+                let frame = 0;
+                let last = 0;
+                let pressed = false;
+                let form = "hide";
+                let inHero = false;
+                let heroBox = 0;
+                let flight = null;                  // { out, p, fromX, fromY, fromS, toX, toY, toS, ms }
 
-                /* the name rail is written from the entries */
-                works.forEach((work, i) => {
-                    const tab = document.createElement("button");
-                    tab.type = "button";
-                    tab.setAttribute("role", "tab");
-                    tab.id = "work-tab-" + i;
-                    tab.dataset.workTab = work.dataset.work;
-                    tab.setAttribute("aria-controls", work.id);
-                    tab.setAttribute("aria-selected", "false");
-                    tab.innerHTML = '<span class="wtab-name">' + esc($(".work-title", work).textContent) + '</span><span class="wtab-meta">' + esc($(".work-kicker", work).textContent) + '</span>';
-                    tab.addEventListener("click", () => show(i, false, true));
+                const enabled = () => finePointer.matches && !motionOff();
+                const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-                    /* on the rail the arrow keys move the selection together with the focus */
-                    tab.addEventListener("keydown", (event) => {
-                        let to = -1;
-                        if (event.key === "ArrowRight") { to = i + 1; }
-                        else if (event.key === "ArrowLeft") { to = i - 1; }
-                        else if (event.key === "Home") { to = 0; }
-                        else if (event.key === "End") { to = works.length - 1; }
-                        else { return; }
-                        event.preventDefault();
-                        show(to, true, true);
-                    });
-                    rail.appendChild(tab);
+                /* where the period of the wordmark is on screen, and how large compared with the dot */
+                const socket = () => {
+                    if (!period) { return null; }
+                    const r = period.getBoundingClientRect();
+                    if (!r.width) { return null; }
+                    return { x: r.left + r.width / 2, y: r.top + r.height / 2, s: r.width / (DOT * 2), seen: r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth };
+                };
+
+                const paint = () => {
+                    host.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0)";
+                    if (lens) {                     // the welcome ring keeps its place in the hero and is centred on the dot
+                        const b = heroBox || (heroBox = hero.getBoundingClientRect());
+                        lens.style.setProperty("--mx", (x - b.left).toFixed(1) + "px");
+                        lens.style.setProperty("--my", (y - b.top).toFixed(1) + "px");
+                    }
+                };
+
+                const rest = () => {
+                    flight = null;
+                    home = true;
+                    root.classList.remove("is-dot-out", "has-dot");
+                    if (hero) { hero.classList.remove("is-pointing", "is-retract"); }
+                    form = "hide";
+                    host.dataset.form = form;
+                    host.classList.remove("is-press");
+                    pressed = false;
+                    if (frame) { window.cancelAnimationFrame(frame); frame = 0; }
+                };
+
+                const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+
+                const tick = (now) => {
+                    const dt = Math.min(0.05, (now - last) / 1000) || 0.016;
+                    last = now;
+                    if (flight) {
+                        flight.p = Math.min(1, flight.p + dt * 1000 / flight.ms);
+                        const e = ease(flight.p);
+                        const gx = flight.out ? tx : flight.toX;        // leaving the mark, it aims at the pointer as it is now
+                        const gy = flight.out ? ty : flight.toY;
+                        x = flight.fromX + (gx - flight.fromX) * e;
+                        y = flight.fromY + (gy - flight.fromY) * e;
+                        host.style.scale = (flight.fromS + ((flight.out ? 1 : flight.toS) - flight.fromS) * e).toFixed(3);
+                        paint();
+                        if (flight.p < 1) { frame = requestAnimationFrame(tick); return; }
+                        const arrived = flight.out;
+                        flight = null;
+                        if (!arrived) { rest(); return; }
+                        look(document.elementFromPoint(x, y));            // the first thing it lands on
+                    }
+                    const k = 1 - Math.exp(-dt * (pressed ? 70 : RATE));
+                    x += (tx - x) * k;
+                    y += (ty - y) * k;
+                    paint();
+                    frame = Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05 ? requestAnimationFrame(tick) : 0;
+                };
+
+                /* the handoff: out of the mark, along a straight line, shrinking as it goes */
+                const depart = () => {
+                    if (!on || held || !home || !known || root.classList.contains("is-intro")) { return; }
+                    const s = socket();
+                    home = false;
+                    root.classList.add("is-dot-out", "has-dot");
+                    form = "dot";
+                    host.dataset.form = form;
+                    if (!s || !s.seen) {           // the mark is off screen: the dot simply is where the pointer is
+                        x = tx;
+                        y = ty;
+                        host.style.scale = "1";
+                        paint();
+                        if (host.animate) { host.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" }); }
+                        look(document.elementFromPoint(x, y));
+                        return;
+                    }
+                    x = s.x;
+                    y = s.y;
+                    host.style.scale = s.s.toFixed(3);
+                    paint();
+                    flight = { out: true, p: 0, fromX: s.x, fromY: s.y, fromS: s.s, toX: 0, toY: 0, toS: 1, ms: OUT };
+                    wake();
+                };
+
+                /* the pointer is gone: the dot returns to its place in the mark */
+                const returnHome = () => {
+                    if (home) { return; }
+                    pressed = false;
+                    host.classList.remove("is-press");
+                    const s = socket();
+                    if (s && s.seen) {
+                        flight = { out: false, p: 0, fromX: x, fromY: y, fromS: Number(host.style.scale) || 1, toX: s.x, toY: s.y, toS: s.s, ms: BACK };
+                        wake();
+                    } else if (host.animate) {
+                        host.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "ease-in" }).onfinish = rest;
+                    } else { rest(); }
+                };
+
+                const leave = () => { known = false; if (on && !home) { returnHome(); } };
+
+                /* the shape under a target: an explicit data-dot word wins, then a control (a ring), then
+                   text (a bar); a data-dot-form zone inside a control speaks for that control */
+                const shapeOf = (target) => {
+                    let zone = "";
+                    let texty = false;
+                    for (let element = target instanceof Element ? target : null, n = 0; element && element !== document.body && n < 16; element = element.parentElement, n += 1) {
+                        if (element.hasAttribute("data-dot")) { return element.dataset.dot; }
+                        if (element.matches(NATIVE)) { return "hide"; }
+                        if (element.matches(CONTROL)) { return zone || "ring"; }
+                        if (!zone && element.hasAttribute("data-dot-form")) { zone = element.dataset.dotForm; }
+                        if (element.matches(TEXT)) { texty = true; }
+                    }
+                    return zone || (texty ? "text" : "dot");
+                };
+
+                const look = (target) => {
+                    if (!on || home || (flight && flight.out) || !target) { return; }
+                    const zone = target instanceof Element ? target.closest("[data-dot-live]") : null;
+                    inHero = Boolean(hero && zone && zone.dataset.dotLive === "hero");
+                    const next = shapeOf(target);
+                    form = next === "native" ? "hide" : next;
+                    host.dataset.form = form;
+                    if (hero) {
+                        hero.classList.toggle("is-pointing", inHero && form === "lens");
+                        hero.classList.toggle("is-retract", inHero && form !== "lens");
+                    }
+                };
+
+                /* on a touch screen a tap leaves one short ring where the finger landed */
+                const ripple = (event) => {
+                    if (motionOff() || !(event.target instanceof Element) || !event.target.closest(TAPPABLE)) { return; }
+                    touch.style.transform = "translate3d(" + event.clientX + "px, " + event.clientY + "px, 0)";
+                    if (touch.animate) { touch.animate([{ opacity: .8, scale: .5 }, { opacity: 0, scale: 1.5 }], { duration: 380, easing: "cubic-bezier(.2,.7,.2,1)" }); }
+                };
+
+                document.addEventListener("pointermove", (event) => {
+                    if (event.pointerType === "touch") { return; }
+                    tx = event.clientX;
+                    ty = event.clientY;
+                    if (!on) { return; }
+                    known = true;
+                    if (home) { depart(); return; }
+                    if (flight && !flight.out) { return; }       // on its way back into the mark: it waits there
+                    wake();
+                }, { passive: true });
+                document.addEventListener("pointerover", (event) => { if (event.pointerType !== "touch") { look(event.target); } }, { passive: true });
+                document.addEventListener("pointerdown", (event) => {
+                    if (event.pointerType === "touch") { ripple(event); return; }
+                    if (!on || home) { return; }
+                    pressed = true;
+                    host.classList.add("is-press");
+                    if (flight && flight.out) { flight.p = 1; }  // a click does not wait for the handoff
+                    wake();
+                }, { passive: true });
+                const release = (again) => {
+                    if (!pressed) { return; }
+                    pressed = false;
+                    host.classList.remove("is-press");
+                    if (again && form !== "hide" && wave.animate) { wave.animate(WAVE, { duration: 460, easing: "cubic-bezier(.2,.7,.2,1)" }); }
+                };
+                document.addEventListener("pointerup", () => release(true), { passive: true });
+                document.addEventListener("pointercancel", () => release(false), { passive: true });
+
+                /* the pointer has left the window (a frame counts as leaving: the cursor there is not ours) */
+                let over = null;
+                document.addEventListener("pointerover", (event) => { over = event.target; }, { passive: true });
+                document.addEventListener("mouseout", (event) => {
+                    if (event.relatedTarget || (over instanceof Element && over.closest("iframe"))) { return; }
+                    leave();
                 });
-                const tabs = $$("[role=tab]", rail);
 
-                /* and so is the list inside each category view */
+                const sync = () => {
+                    if (document.hidden) { leave(); }
+                    if (!enabled() || held) { if (on || !home) { rest(); } on = false; return; }
+                    on = true;                                // it stays in the mark until the pointer moves
+                };
+
+                /* every dialog goes into the top layer after the dot. Once that dialog is open (the lock is
+                   taken a moment before showModal), the dot goes in again, on top of it */
+                let pending = 0;
+                const raiseNow = () => {
+                    pending = 0;
+                    try { if (host.matches(":popover-open")) { host.hidePopover(); } host.showPopover(); } catch (error) { /* not in the top layer: nothing to raise */ }
+                    if (!home) { look(document.elementFromPoint(x, y)); }
+                };
+                const raise = () => {
+                    if (!layered) { held = true; sync(); return; }
+                    if (!pending) { pending = window.setTimeout(raiseNow, 0); }
+                };
+                const settle = () => {
+                    if (!layered) { held = false; sync(); if (!home && known) { root.classList.add("has-dot"); look(document.elementFromPoint(x, y)); } }
+                };
+
+                /* the opening is over and the pointer is already here: the handoff happens by itself */
+                new MutationObserver(() => { if (on && known && home && !root.classList.contains("is-intro")) { depart(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
+
+                return {
+                    init() {
+                        document.body.appendChild(host);
+                        document.body.appendChild(touch);
+                        if (layered) { try { host.showPopover(); } catch (error) { /* it is raised when a dialog opens */ } }
+                        Lock.hook(raise, settle);
+                        Motion.on(sync);
+                        listen(finePointer, sync);
+                        document.addEventListener("visibilitychange", sync);
+                        const drop = () => { heroBox = 0; if (lens && !home) { paint(); } };
+                        window.addEventListener("scroll", drop, { passive: true });
+                        window.addEventListener("resize", drop);
+                        sync();
+                    },
+                    point() { return { x, y }; }
+                };
+            })();
+
+            /* ---------- selected works: the chosen few, each with its picture and its words side by side ----------
+            Every work is an <article class="work"> in the HTML, and nothing on show changes by itself. This
+            writes the index inside each category view from the same entries, so a work is written once, and
+            points out for a moment the work that About has named. */
+            const Works = (() => {
+                const holder = $("[data-works]");
+                if (!holder) { return { init() {} }; }
+                const entries = $$(".work", holder);
+const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const STATE = { done: "已完成", doing: "进行中", planned: "规划中", paused: "暂停", tbd: "状态待确认" };
+                const tagsOf = (work) => (work.dataset.tags || "").split("|").map((tag) => tag.trim()).filter(Boolean);
                 $$("dialog.view[data-view]").forEach((dialog) => {
-                    const mine = $$(".work", track).filter((work) => work.dataset.cat === dialog.dataset.view);
-                    if (!mine.length) { return; }
+                    const mine = $$(".work", holder).filter((work) => work.dataset.cat === dialog.dataset.view);
+                    const box = $("[data-cat-list]", dialog);
+                    if (!mine.length || !box) { return; }
                     const list = document.createElement("ul");
                     list.className = "view-list";
                     list.innerHTML = mine.map((work, i) => {
                         const link = $(".work-actions a", work);
-                        return '<li class="view-item"><span class="item-no">' + String(i + 1).padStart(2, "0") + '</span><p class="item-main"><b>' + esc($(".work-title", work).textContent) + '</b><small>' + esc($(".work-brief", work).textContent) + '</small></p><a class="btn btn-small" href="' + link.getAttribute("href") + '" target="_blank" rel="noopener noreferrer">打开作品<span class="sr-only">（在新标签页打开）</span></a></li>';
+                        const state = work.dataset.status || "";
+                        const brief = $(".work-brief", work);
+                        const way = link
+                            ? '<a class="btn btn-small" href="' + link.getAttribute("href") + '" target="_blank" rel="noopener noreferrer">打开作品<span class="sr-only">（在新标签页打开）</span></a>'
+                            : '<span class="item-note">' + (state === "tbd" ? "资料待补充" : "暂无公开入口") + "</span>";
+                        return '<li class="view-item" data-status="' + esc(state) + '"><span class="item-no">' + String(i + 1).padStart(2, "0") + '</span><div class="item-main"><p class="item-line"><b>' + esc($(".work-title", work).textContent) + "</b>" + (work.dataset.featured !== "false" ? '<span class="item-flag">精选</span>' : "") + (STATE[state] ? '<span class="item-status">' + STATE[state] + "</span>" : "") + "</p>" + (brief ? "<small>" + esc(brief.textContent) + "</small>" : "") + (tagsOf(work).length ? '<ul class="item-tags" aria-label="标签">' + tagsOf(work).map((tag) => "<li>" + esc(tag) + "</li>").join("") + "</ul>" : "") + "</div>" + way + "</li>";
                     }).join("");
-                    const old = $(".view-empty", dialog) || $("[data-cat-list]", dialog);
-                    if (old) { old.replaceWith(list); }
+
+                    /* one chip per tag in this category; a chip keeps the entries that carry its tag */
+                    const names = [...new Set(mine.flatMap(tagsOf))];
+                    const bar = document.createElement("div");
+                    bar.className = "tag-bar";
+                    bar.setAttribute("role", "group");
+                    bar.setAttribute("aria-label", "按标签筛选");
+                    bar.innerHTML = ['<button type="button" class="tag" aria-pressed="true" data-tag="">全部</button>'].concat(names.map((tag) => '<button type="button" class="tag" aria-pressed="false" data-tag="' + esc(tag) + '">' + esc(tag) + "</button>")).join("");
+                    bar.addEventListener("click", (event) => {
+                        const chip = event.target.closest("[data-tag]");
+                        if (!chip) { return; }
+                        $$("[data-tag]", bar).forEach((other) => other.setAttribute("aria-pressed", String(other === chip)));
+                        const tag = chip.dataset.tag;
+                        $$(".view-item", list).forEach((item, n) => { item.hidden = Boolean(tag) && !tagsOf(mine[n]).includes(tag); });
+                    });
+
+                    const empty = $(".view-empty", box);
+                    if (empty) { empty.remove(); }
+                    box.append(bar, list);
                 });
 
-                const clear = () => { window.clearTimeout(timer); timer = 0; rail.classList.remove("is-waiting"); };
-
-                /* the stage moves on by itself only when nobody is reading it */
-                const schedule = () => {
-                    clear();
-                    if (motionOff() || !inView || document.hidden || hovered || focused || engaged || works[index].classList.contains("is-open") || works.length < 2) { return; }
-                    /* the longer wait lasts until the stage really moves: leaving and re-entering does not shorten it */
-                    timer = window.setTimeout(() => { wait = 6000; show(index + 1 < works.length ? index + 1 : 0, false, false); }, wait);
-                    rail.style.setProperty("--wait", wait + "ms");   // the rule under the rail measures this wait
-                    rail.classList.remove("is-waiting");
-                    void rail.offsetWidth;
-                    rail.classList.add("is-waiting");
-                };
-
-                const refresh = () => {
-                    works.forEach((work, n) => Previews.run(work, n === index, n === index && (hovered || work.classList.contains("is-open"))));
-                };
-
-                const paint = () => {
-                    track.style.transform = "translateX(" + (-index * 100) + "%)";
-                    works.forEach((work, n) => {
-                        const on = n === index;
-                        work.classList.toggle("is-active", on);
-                        if (on) { work.removeAttribute("inert"); }
-                        else { work.setAttribute("inert", ""); work.classList.remove("is-open"); }
-                    });
-                    tabs.forEach((tab, n) => { tab.setAttribute("aria-selected", String(n === index)); tab.tabIndex = n === index ? 0 : -1; });
-                    counter.textContent = (index + 1) + " / " + works.length;
-                    previous.disabled = index <= 0;
-                    next.disabled = index >= works.length - 1;
-                    refresh();
-                };
-
-                const show = (i, focusTab, manual) => {
-                    index = clamp(i, 0, works.length - 1);
-                    track.classList.toggle("is-still", !motionOK());
-                    paint();
-                    if (focusTab) { tabs[index].focus(); }
-                    if (manual) { wait = 12000; }
-                    schedule();
-                };
-                const motionOK = () => !motionOff();
-
-                if (works.length < 2) { rail.hidden = true; tools.hidden = true; }
-                previous.addEventListener("click", () => show(index - 1, false, true));
-                next.addEventListener("click", () => show(index + 1, false, true));
-
-                /* About names a work: its link jumps to the section (Route draws the band) and puts that work on show */
+                /* the stage of a category view carries the same picture as the category's card */
+                $$("[data-view-art]").forEach((stageArt) => {
+                    const art = $('.cats .cat[data-cat="' + stageArt.dataset.viewArt + '"] .cat-art');
+                    if (art) {
+                        const copy = art.cloneNode(true);
+                        // the copy is shown larger than the card, so it asks for the larger file
+                        $$("img", copy).forEach((img) => { img.sizes = "(min-width: 861px) 560px, 272px"; });
+                        stageArt.appendChild(copy);
+                    }
+                });
+                /* About names a work: once the page has swept to this section, that work is pointed out for a moment */
+                let mark = 0;
                 document.addEventListener("click", (event) => {
                     const jump = event.target instanceof Element ? event.target.closest("[data-work-jump]") : null;
-                    if (!jump) { return; }
-                    const target = works.findIndex((work) => work.dataset.work === jump.dataset.workJump);
-                    if (target >= 0) { show(target, false, true); }
+                    const work = jump ? entries.find((entry) => entry.dataset.work === jump.dataset.workJump) : null;
+                    if (!work || work.dataset.featured === "false") { return; }
+                    window.clearTimeout(mark);
+                    const still = motionOff();
+                    // the band sweeps for 900 ms before the section stands where it will
+                    window.setTimeout(() => { work.scrollIntoView({ block: "nearest", behavior: "instant" }); }, still ? 0 : 950);
+                    work.classList.add("is-pointed");
+                    mark = window.setTimeout(() => { work.classList.remove("is-pointed"); }, still ? 1800 : 2800);
                 });
-
-                /* the picture itself is the button on a touch screen: a tap brings the panel out or puts it away */
-                stage.addEventListener("click", (event) => {
-                    const work = event.target.closest(".work");
-                    if (!work || work !== works[index]) { return; }
-                    if (event.target.closest("[data-work-close]")) { work.classList.remove("is-open"); refresh(); schedule(); return; }
-                    if (event.target.closest(".work-info")) { engaged = true; return; }
-                    if (event.target.closest("[data-live]")) { engaged = true; return; }
-                    work.classList.toggle("is-open");
-                    refresh();
-                    schedule();
-                });
-
-                /* the left and right arrows move the stage when the focus is on it, outside its own controls */
-                stage.addEventListener("keydown", (event) => {
-                    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") { return; }
-                    if (event.target.closest(".work-info, .phone")) { return; }
-                    event.preventDefault();
-                    show(index + (event.key === "ArrowRight" ? 1 : -1), false, true);
-                });
-
-                /* a mouse resting on the stage holds it still */
-                stage.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { hovered = true; refresh(); schedule(); } });
-                stage.addEventListener("pointerleave", (event) => {
-                    if (event.pointerType !== "mouse") { return; }
-                    hovered = false;
-                    engaged = false;
-                    works[index].classList.remove("is-open");
-                    refresh();
-                    schedule();
-                });
-                stage.addEventListener("focusin", () => { focused = true; schedule(); });
-                stage.addEventListener("focusout", (event) => { if (!stage.contains(event.relatedTarget)) { focused = false; engaged = false; schedule(); } });
-
-                /* using the work's own preview counts as using the work: the stage waits */
-                document.addEventListener("click", (event) => { if (event.target.closest("[data-phone]")) { engaged = true; } });
-
-                if ("IntersectionObserver" in window) {
-                    new IntersectionObserver((entries) => {
-                        inView = entries[0].intersectionRatio >= 0.5;
-                        if (!inView) { clear(); refresh(); }
-                        else { schedule(); }
-                    }, { threshold: [0, 0.5, 1] }).observe(stage);
-                } else { inView = true; }
-
-                return {
-                    init() {
-                        paint();
-                        Motion.on(() => { track.classList.toggle("is-still", !motionOK()); refresh(); schedule(); });
-                    }
-                };
+            return { init() {} };
             })();
 
             /* ---------- typed previews: each kind of work knows how to start, stop and reset itself ----------
@@ -714,7 +827,7 @@
                link opens it. The browser traps focus, blocks the page behind and returns focus to
                the button that opened the view when it closes. */
             const Views = (() => {
-                const dialogs = $$("dialog.view");
+                const dialogs = $$("dialog.view[data-view]");
                 if (!dialogs.length) { return { init() {} }; }
 
                 const order = dialogs.map((dialog) => dialog.dataset.view);
@@ -1190,53 +1303,7 @@
                 };
             })();
 
-            /* ---------- the archive cards lean towards the pointer and come back ---------- */
-            const Tilt = {
-                init() {
-                    if (!finePointer.matches) { return; }
-                    const drop = () => { Tilt.box = 0; };                 // one shared cache: a card's box is read once per visit
-                    window.addEventListener("scroll", drop, { passive: true });
-                    window.addEventListener("resize", drop);
-                    Tilt.box = 0;
-                    $$(".cats .cat").forEach((card) => {
-                        let targetX = 0;
-                        let targetY = 0;
-                        let rx = 0;
-                        let ry = 0;
-                        let frame = 0;
-                        const tick = () => {
-                            rx += (targetX - rx) * 0.14;
-                            ry += (targetY - ry) * 0.14;
-                            card.style.setProperty("--rx", rx.toFixed(2) + "deg");
-                            card.style.setProperty("--ry", ry.toFixed(2) + "deg");
-                            frame = Math.abs(targetX - rx) > 0.02 || Math.abs(targetY - ry) > 0.02 ? requestAnimationFrame(tick) : 0;
-                        };
-                        card.addEventListener("pointerenter", () => { Tilt.box = card.getBoundingClientRect(); card.classList.add("is-tilting"); });
-                        card.addEventListener("pointermove", (event) => {
-                            if (event.pointerType !== "mouse" || motionOff() || !Tilt.box) { return; }
-                            const box = Tilt.box;
-                            targetX = ((event.clientY - box.top) / box.height - 0.5) * 14;
-                            targetY = -((event.clientX - box.left) / box.width - 0.5) * 18;
-                            if (!frame) { frame = requestAnimationFrame(tick); }
-                        });
-                        const rest = () => {
-                            targetX = 0;
-                            targetY = 0;
-                            card.classList.remove("is-tilting");
-                            if (frame) { window.cancelAnimationFrame(frame); frame = 0; }
-                            card.style.setProperty("--rx", "0deg");
-                            card.style.setProperty("--ry", "0deg");
-                        };
-                        card.addEventListener("pointerleave", rest);
-                        card.addEventListener("pointerdown", () => card.classList.add("is-press"));
-                        card.addEventListener("pointerup", () => card.classList.remove("is-press"));
-                        card.addEventListener("pointercancel", () => card.classList.remove("is-press"));
-                        listen(reduce, rest);
-                    });
-                }
-            };
-
-            /* ---------- a category card opens into its view: the cover travels from the card to the stage,
+/* ---------- a category card opens into its view: the cover travels from the card to the stage,
                and travels back when the view closes. Without a card to start from (a shared link, the
                previous/next buttons) the view simply fades in as before. ---------- */
             const Flight = (() => {
@@ -1395,6 +1462,7 @@
                 Route.init();
                 Cue.init();
                 Lens.init();
+                Dot.init();
                 Works.init();
                 Previews.init();
                 Annotate.init();
@@ -1404,7 +1472,6 @@
                 Menu.init();
                 Copy.init();
                 Strip.init();
-                Tilt.init();
                 Facts.init();
                 Contact.init();
                 Motion.init();
