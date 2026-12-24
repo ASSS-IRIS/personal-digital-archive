@@ -1,0 +1,253 @@
+{
+ "total": 41,
+ "pass": 41,
+ "fail": 0,
+ "results": [
+  {
+   "id": "S-01",
+   "name": "主导航含「练习考核」且为四项核心模块加首页",
+   "pass": true,
+   "detail": "首页|知识|视觉|练习考核|作品"
+  },
+  {
+   "id": "S-02",
+   "name": "首页展示 EDUCATIONAL PURPOSE ONLY｜仅供学习与教学使用",
+   "pass": true,
+   "detail": "EDUCATIONAL PURPOSE ONLY|仅供学习与教学使用"
+  },
+  {
+   "id": "S-03",
+   "name": "考试中心包含六类入口",
+   "pass": true,
+   "detail": "全部存在"
+  },
+  {
+   "id": "S-04",
+   "name": "章节考试使用该章全部已审核题目，不抽 10 题",
+   "pass": true,
+   "detail": "PH-04 试卷 23 题（独立重算 23），覆盖 9/9 知识点"
+  },
+  {
+   "id": "S-05",
+   "name": "说明页如实显示题量与覆盖",
+   "pass": true,
+   "detail": "23题目 | 9/9知识点覆盖 | 34客观题分值 | 65主观题分值（自评） | 不限时考试时长"
+  },
+  {
+   "id": "S-06",
+   "name": "REVIEW 题不进入任何试卷",
+   "pass": true,
+   "detail": "综合模拟中 REVIEW 题数：0"
+  },
+  {
+   "id": "S-07",
+   "name": "生成试卷后进入答题页",
+   "pass": true,
+   "detail": "#/exam/run"
+  },
+  {
+   "id": "S-08",
+   "name": "考试过程中不显示对错反馈",
+   "pass": true,
+   "detail": "反馈元素数：0"
+  },
+  {
+   "id": "S-09",
+   "name": "未提交的考试不写入考试记录",
+   "pass": true,
+   "detail": "提交前记录数：0"
+  },
+  {
+   "id": "S-10",
+   "name": "提交前检查页列出未作答与待检查",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "S-11",
+   "name": "提交后进入成绩报告",
+   "pass": true,
+   "detail": "#/exam/report?rid=er-my0ev1j2-gj5"
+  },
+  {
+   "id": "S-12",
+   "name": "提交后写入一条已提交记录并清空进行中试卷",
+   "pass": true,
+   "detail": "{\"status\":\"submitted\",\"n\":8,\"obj\":{\"total\":13,\"earned\":13,\"count\":7,\"answered\":7,\"correct\":7}}"
+  },
+  {
+   "id": "S-13",
+   "name": "客观题判分正确（全部答对得满分）",
+   "pass": true,
+   "detail": "13/13"
+  },
+  {
+   "id": "S-14",
+   "name": "成绩报告包含任务书要求的全部板块",
+   "pass": true,
+   "detail": "全部存在"
+  },
+  {
+   "id": "S-15",
+   "name": "主观题提供自评入口且不自动给分",
+   "pass": true,
+   "detail": "存在"
+  },
+  {
+   "id": "S-16",
+   "name": "考试记录列出已提交试卷",
+   "pass": true,
+   "detail": "记录条目：1"
+  },
+  {
+   "id": "S-17",
+   "name": "模式为 M / Av / Tv / P，不使用 A / S",
+   "pass": true,
+   "detail": "M|Av|Tv|P"
+  },
+  {
+   "id": "S-18",
+   "name": "部件共 12 项且含主拨盘与速控转盘",
+   "pass": true,
+   "detail": "12 项"
+  },
+  {
+   "id": "S-19",
+   "name": "页面声明教学简化模拟，不代表完整复刻真实设备",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "S-20",
+   "name": "主参考机型为 Canon EOS 850D，备选为 Pentax K-30",
+   "pass": true,
+   "detail": "主参考机型Canon EOS 850D / 备选对照机型Pentax K-30"
+  },
+  {
+   "id": "S-21",
+   "name": "未出现错误型号 EOS 605D",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "S-22",
+   "name": "ISO 作为独立参数并说明不改变进光量",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "S-23",
+   "name": "明确声明不是佳能或宾得的真实算法",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "S-24",
+   "name": "3D 模型成功加载",
+   "pass": true,
+   "detail": "canvas 存在"
+  },
+  {
+   "id": "S-25",
+   "name": "切换备选机型不改变 850D 机身的模式与部件",
+   "pass": true,
+   "detail": "M|Av|Tv|P / 12 项"
+  },
+  {
+   "id": "S-26",
+   "name": "v2 数据升级到 v3 且旧字段全部保留",
+   "pass": true,
+   "detail": "{\"version\":3,\"read\":3,\"lastChapter\":\"PH-03\",\"labs\":1,\"attempts\":1,\"history\":1,\"analysis\":1,\"camPart\":\"iso\",\"camParams\":{\"aperture\":2,\"shutter\":5,\"iso\":3,\"mode\":1,\"ev\":0},\"examSchema\":1,\"notice\":\"migrated-v3\",\"backups\":1}"
+  },
+  {
+   "id": "S-27",
+   "name": "升级时备份原文",
+   "pass": true,
+   "detail": "备份键数：1"
+  },
+  {
+   "id": "S-28",
+   "name": "升级给出可见提示",
+   "pass": true,
+   "detail": "migrated-v3"
+  },
+  {
+   "id": "S-29",
+   "name": "未知版本只备份不覆盖（原文完整保留在备份键中）",
+   "pass": true,
+   "detail": "{\"notice\":\"unknown\",\"read\":0,\"backupVersion\":99,\"backupChapters\":[\"PH-09\"],\"backups\":1}"
+  },
+  {
+   "id": "S-30",
+   "name": "全流程无页面错误",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "S-31",
+   "name": "知识索引提供「知识总览 · 复习」入口",
+   "pass": true,
+   "detail": "入口存在"
+  },
+  {
+   "id": "S-32",
+   "name": "知识总览覆盖全部章节、知识点与核心知识点",
+   "pass": true,
+   "detail": "章 12/12 · 知识点 81/81 · 核心 31/31"
+  },
+  {
+   "id": "S-33",
+   "name": "每章提供章节正文、本章练习与章节考试入口",
+   "pass": true,
+   "detail": "三入口齐全的章节 12/12"
+  },
+  {
+   "id": "S-34",
+   "name": "每个知识点都有对应的知识点练习入口",
+   "pass": true,
+   "detail": "练习链接 81 / 知识点 81"
+  },
+  {
+   "id": "S-35",
+   "name": "关键词筛选只保留匹配的章节与条目",
+   "pass": true,
+   "detail": "显示 5 章 · 41 条"
+  },
+  {
+   "id": "S-36",
+   "name": "章节筛选只显示所选章节",
+   "pass": true,
+   "detail": "可见章节：PH-04；当前筛选：PH-04"
+  },
+  {
+   "id": "S-37",
+   "name": "视觉入口提供「经典作品图库」入口",
+   "pass": true,
+   "detail": "入口存在"
+  },
+  {
+   "id": "S-38",
+   "name": "经典作品图库收录 6 件已核查的公有领域经典作品",
+   "pass": true,
+   "detail": "页面 6 件 / 清单 6 件"
+  },
+  {
+   "id": "S-39",
+   "name": "经典作品图片全部本地加载成功",
+   "pass": true,
+   "detail": "已加载 6 / 6"
+  },
+  {
+   "id": "S-40",
+   "name": "每件经典作品都标注作者、年代、用途、许可来源与关联章节知识点",
+   "pass": true,
+   "detail": "字段齐全 6 / 6"
+  },
+  {
+   "id": "S-41",
+   "name": "未覆盖的 4 个主题在图库页如实列出",
+   "pass": true,
+   "detail": "已列出"
+  }
+ ]
+}

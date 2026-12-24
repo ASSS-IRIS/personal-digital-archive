@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="day">
 <head>
@@ -190,13 +191,13 @@
                 <span class="strip-brand" aria-hidden="true"><svg class="mark" viewBox="0 0 262 122" focusable="false"><use href="#ebi-mark"/></svg>作品、影像，与值得留下的想法</span>
                 <i class="strip-sep" aria-hidden="true"></i>
                 <button type="button" data-cat="visual" data-view-open="visual" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">01</span><span class="il-name">视觉与数字创作</span><span class="il-scope">摄影、AIGC 与数字创作</span><span class="il-count">待收录</span></button>
-                <button type="button" data-cat="digital" data-view-open="digital" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">02</span><span class="il-name">数字工具</span><span class="il-scope">应用、插件与效率工具</span><span class="il-count">已收录 3 件</span></button>
+                <button type="button" data-cat="digital" data-view-open="digital" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">02</span><span class="il-name">数字工具</span><span class="il-scope">应用、插件与效率工具</span><span class="il-count">已收录 4 件</span></button>
                 <button type="button" data-cat="research" data-view-open="research" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">03</span><span class="il-name">研究与探索</span><span class="il-scope">文献、问题与研究实践</span><span class="il-count">待收录</span></button>
                 <button type="button" data-cat="communication" data-view-open="communication" aria-haspopup="dialog" aria-expanded="false"><span class="il-idx">04</span><span class="il-name">文字与叙事</span><span class="il-scope">新闻写作、内容叙事与公共传播</span><span class="il-count">已收录 2 件</span></button>
             </div>
         </nav>
 
-                 <!-- ============ selected works: the chosen few, each with its picture and its words side by side ============ -->
+        <!-- ============ selected works: the chosen few, each with its picture and its words side by side ============ -->
         <section class="section" id="works" tabindex="-1" aria-labelledby="works-title">
 
             <div class="wrap">
@@ -204,12 +205,12 @@
                     <h2 class="sec-title" id="works-title">精选作品</h2>
                 </header>
 
-                 <!-- Each work is one entry: what it is, its picture, its way in. The category lists are read from
+                <!-- Each work is one entry: what it is, its picture, its way in. The category lists are read from
                      these entries by main.js. A work that is no longer selected keeps its entry with data-featured="false":
                      it leaves this section, not the archive. Without the script every entry follows the other with its
                      information in plain view. -->
                 <div class="works-list" data-works>
-<article class="work reveal" id="work-diplomacy-2026" data-work="diplomacy-2026" data-cat="communication" data-tags="融合新闻|数据可视化|交互叙事|专题报道|Web" data-status="done" data-format="image" data-year="2026" data-featured="true" data-order="1" aria-labelledby="work-title-diplomacy-2026">
+                    <article class="work reveal" id="work-diplomacy-2026" data-work="diplomacy-2026" data-cat="communication" data-tags="融合新闻|数据可视化|交互叙事|专题报道|Web" data-status="done" data-format="image" data-year="2026" data-featured="true" data-order="1" aria-labelledby="work-title-diplomacy-2026">
                         <div class="work-stage" data-dot="view">
                             <img class="wv-image" src="assets/works/diplomacy-2026-m.webp"
                                 srcset="assets/works/diplomacy-2026-m.webp 720w, assets/works/diplomacy-2026-l.webp 1200w"
@@ -235,7 +236,7 @@
                         </div>
                     </article>
 
-<article class="work reveal" id="work-call" data-work="call" data-cat="communication" data-tags="交互新闻|公共议题表达|交互叙事|移动端|Web" data-status="done" data-format="image" data-year="2026" data-featured="true" data-order="2" aria-labelledby="work-title-call">
+                    <article class="work reveal" id="work-call" data-work="call" data-cat="communication" data-tags="交互新闻|公共议题表达|交互叙事|移动端|Web" data-status="done" data-format="image" data-year="2026" data-featured="true" data-order="2" aria-labelledby="work-title-call">
                         <div class="work-stage" data-dot="view">
                             <img class="wv-image" src="assets/works/dont-answer-this-call-m.webp"
                                 srcset="assets/works/dont-answer-this-call-m.webp 720w, assets/works/dont-answer-this-call-l.webp 1200w"
@@ -261,10 +262,10 @@
                         </div>
                     </article>
 
-<!-- Recorded, not on show: these entries stay out of the stage and wait in their category.
+                    <!-- Recorded, not on show: these entries stay out of the stage and wait in their category.
                          Each says only what is known about it; data-status="tbd" marks a project whose state
                          has still to be confirmed by its author (see the list inside the category view). -->
-                    
+
                     <article class="work" id="work-xuejing" data-work="xuejing" data-cat="digital" data-tags="效率工具" data-status="tbd" data-featured="false" data-order="4">
                         <h3 class="work-title">「学境」学习跟踪工具</h3>
                         <p class="work-brief">学习跟踪工具。</p>
@@ -293,12 +294,50 @@
                             <div><dt>状态</dt><dd>状态待确认</dd></div>
                         </dl>
                         <ul class="work-tags" aria-label="标签"><li>Android 应用</li></ul>
-                    </article>                 </div>
-             </div>
+                    </article>
 
-         </section>
+        
+<!-- Photography Learning Lab: completed digital learning tool, recorded in the archive only. -->
+<article class="work" id="work-photography-learning-lab"
+    data-work="photography-learning-lab"
+    data-cat="digital"
+    data-tags="摄影教学|摄影基础|视觉分析|学习工具"
+    data-status="done"
+    data-featured="false"
+    data-order="7">
 
-         <!-- ============ work details: the long story of a work, in the same kind of view as a category ============ -->
+    <h3 class="work-title">Photography Learning Lab</h3>
+    <p class="work-brief">
+        摄影基础学习与视觉分析实验室。通过结构化知识内容与交互练习，帮助学习者理解摄影基础知识，开展视觉分析与知识复习。
+    </p>
+
+    <dl class="work-facts">
+        <div><dt>栏目</dt><dd>数字工具</dd></div>
+        <div><dt>形态</dt><dd>摄影教学 Web 应用</dd></div>
+        <div><dt>时间</dt><dd>2026</dd></div>
+        <div><dt>状态</dt><dd>已完成</dd></div>
+    </dl>
+
+    <ul class="work-tags" aria-label="标签">
+        <li>摄影教学</li>
+        <li>摄影基础</li>
+        <li>视觉分析</li>
+        <li>学习工具</li>
+    </ul>
+
+    <div class="work-actions">
+        <a class="btn btn-small"
+            href="projects/Photography-Learning-Lab/Photography-Learning-Lab-V2.1/index.html"
+            target="_blank"
+            rel="noopener noreferrer">打开作品</a>
+    </div>
+</article>
+</div>
+
+</section>
+
+
+        <!-- ============ work details: the long story of a work, in the same kind of view as a category ============ -->
         <dialog class="view detail" id="detail-diplomacy-2026" data-detail="diplomacy-2026" tabindex="-1" aria-labelledby="detail-title-diplomacy-2026">
             <div class="view-stage">
                 <!-- the picture leads, and three numbered notes read it -->
@@ -389,7 +428,7 @@
                                     <i class="ph-glyph hang" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><span>挂断</span>
                                 </button>
                                 <button type="button" class="ph-btn is-take" data-ph="take">
-                                    <i class="ph-glyph take" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><span>接听</span>
+                                    <i class="ph-glyph take" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A12.84 12.84 0 0 1 22 16.92z"/></svg></i><span>接听</span>
                                 </button>
                             </div>
                         </div>
@@ -508,7 +547,7 @@
                             </span>
                             <span class="cat-line"><span class="cat-name">数字工具</span></span>
                             <span class="cat-scope">以可使用的数字产品、工具或技术系统为主要产出的作品。</span>
-                            <span class="cat-count"><span>已收录 3 件 · 3 件待确认</span><span class="cat-go">查看栏目<i class="go" aria-hidden="true"></i></span></span>
+                            <span class="cat-count"><span>已收录 4 件 · 3 件待确认</span><span class="cat-go">查看栏目<i class="go" aria-hidden="true"></i></span></span>
                         </button>
                     </li>
 
@@ -678,7 +717,7 @@
 
                     <li class="contact" data-channel="github">
                         <a class="contact-icon" href="https://github.com/asss-iris" target="_blank" rel="noopener noreferrer" aria-label="GitHub" aria-expanded="false" aria-controls="contact-pop-github" data-contact>
-                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653 1.245 2.873 1.23 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                         </a>
                         <div class="contact-pop" id="contact-pop-github">
                             <b>GitHub</b>

@@ -1,0 +1,503 @@
+{
+  "pass": 62,
+  "total": 62,
+  "pageErrors": [],
+  "results": [
+    {
+      "id": "A-01",
+      "name": "首页展示教育用途标识",
+      "method": "读取 .edu-badge 与页脚 .foot-edu 文本",
+      "pass": true,
+      "detail": "首页徽标「EDUCATIONAL PURPOSE ONLY | 仅供学习与教学使用」；页脚同样包含该标识",
+      "unverified": ""
+    },
+    {
+      "id": "A-02",
+      "name": "首页学习路径为五个阶段",
+      "method": "统计 .path-stage 数量",
+      "pass": true,
+      "detail": "共 5 个阶段",
+      "unverified": ""
+    },
+    {
+      "id": "A-03",
+      "name": "首页展示四个核心模块入口",
+      "method": "统计 .mod-row 数量",
+      "pass": true,
+      "detail": "共 4 个模块入口",
+      "unverified": ""
+    },
+    {
+      "id": "A-04",
+      "name": "首页不显示虚假百分比",
+      "method": "检查 #main 文本中是否出现「数字%」形式",
+      "pass": true,
+      "detail": "未出现百分比",
+      "unverified": ""
+    },
+    {
+      "id": "A-05",
+      "name": "主导航收敛为首页加四个核心模块，About 不在一级导航",
+      "method": "读取主导航链接并去重（桌面与移动两套导航）",
+      "pass": true,
+      "detail": "主导航（去重）：#/home #/learn #/visual #/practice #/works",
+      "unverified": ""
+    },
+    {
+      "id": "A-06",
+      "name": "知识索引按五个阶段分组并覆盖 PH-01 至 PH-12",
+      "method": "统计 .ch-group 与 .ch-item，读取章节 id",
+      "pass": true,
+      "detail": "分组 5 个，章节 12 个：           ",
+      "unverified": ""
+    },
+    {
+      "id": "A-07",
+      "name": "章节页为教材式两栏结构，含目录锚点",
+      "method": "读取 .ch-toc 链接数、.ch-sec 区块数与正文长度",
+      "pass": true,
+      "detail": "目录锚点 9 个，区块 9 个，正文 1346 字",
+      "unverified": ""
+    },
+    {
+      "id": "A-08",
+      "name": "章节深链接可定位到指定区块",
+      "method": "访问 #/learn/PH-04#relations，检查滚动位置与目标元素",
+      "pass": true,
+      "detail": "目标区块存在，scrollY=1006",
+      "unverified": ""
+    },
+    {
+      "id": "A-09",
+      "name": "视觉学习包含相机教具、参数实验、图片分析三个方向",
+      "method": "统计 .vis-track 数量与指向",
+      "pass": true,
+      "detail": "方向卡 3 个：#/camera #/lab #/analysis",
+      "unverified": ""
+    },
+    {
+      "id": "A-10",
+      "name": "相机页含 12 个部件、3 个曝光参数、曝光补偿与四档模式",
+      "method": "读取部件条、参数滑块、EV 滑块、模式按钮数量",
+      "pass": true,
+      "detail": "部件 12 / 参数 3 / EV 有 / 模式 4",
+      "unverified": ""
+    },
+    {
+      "id": "A-11",
+      "name": "3D 模型按需加载（进入相机页后才载入）",
+      "method": "进入相机页后检查 window.PLL.Camera3D 是否可用",
+      "pass": true,
+      "detail": "Camera3D 已载入",
+      "unverified": ""
+    },
+    {
+      "id": "A-11b",
+      "name": "首页不加载 3D 包，进入相机页才按需载入",
+      "method": "在全新会话中先访问首页检查 Camera3D 与 script 标签，再进入相机页复查",
+      "pass": true,
+      "detail": "首页 Camera3D=false，首页脚本不含 camera3d；进入相机页后 Camera3D=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-12",
+      "name": "相机部件深链接定位到指定部件并显示全部关联内容",
+      "method": "访问 #/camera?part=shutter，读取部件面板标题与关联入口数",
+      "pass": true,
+      "detail": "面板标题「快门按钮」，关联入口 2 个",
+      "unverified": ""
+    },
+    {
+      "id": "A-13",
+      "name": "实验索引列出七个实验",
+      "method": "统计 .exp-item 数量",
+      "pass": true,
+      "detail": "共 7 个实验",
+      "unverified": ""
+    },
+    {
+      "id": "A-14",
+      "name": "实验页为工作台结构，解释常驻不折叠",
+      "method": "检查画布、滑块、解释区、折叠元素数量",
+      "pass": true,
+      "detail": "画布 有，滑块 3 个，解释区 常驻，details.fold 0 个",
+      "unverified": ""
+    },
+    {
+      "id": "A-15",
+      "name": "标记完成后写入学习记录且按钮变为已完成",
+      "method": "点击 #labDone，检查按钮状态与存储",
+      "pass": true,
+      "detail": "按钮 disabled=true，labs.completed.exposure 已记录",
+      "unverified": ""
+    },
+    {
+      "id": "A-16",
+      "name": "恢复初始按钮把参数复位",
+      "method": "先改参数再点 #labReset，读取光圈滑块值",
+      "pass": true,
+      "detail": "光圈滑块回到索引 4（f/5.6）",
+      "unverified": ""
+    },
+    {
+      "id": "A-17",
+      "name": "图片分析入口提供上传区、格式限制与隐私说明",
+      "method": "读取 #anFile 的 accept 属性、.an-privacy 文本，并确认没有图片时不渲染分析画布",
+      "pass": true,
+      "detail": "accept=\" image/jpeg,image/png,image/webp \"；隐私说明 44 字；无图片时不出现 #anImg",
+      "unverified": ""
+    },
+    {
+      "id": "A-17b",
+      "name": "隐私说明明确图片不上传服务器",
+      "method": "检查 .an-privacy 文本是否说明本地处理",
+      "pass": true,
+      "detail": "说明开头：「图片只在本机浏览器中读取与显示，不会上传到任何服务器，也不写入本地存储；关闭页面即释放。…」",
+      "unverified": ""
+    },
+    {
+      "id": "A-18",
+      "name": "非图片文件被拒绝且不进入分析",
+      "method": "上传一个 .txt 文件，检查是否出现分析画布与提示",
+      "pass": true,
+      "detail": "未出现 #anImg；提示「仅支持 JPG、PNG、WebP 图片」",
+      "unverified": ""
+    },
+    {
+      "id": "A-19",
+      "name": "上传 JPG 后进入分析界面并显示图片信息",
+      "method": "上传 assets/works/pepper30.jpg，检查 #anImg 尺寸与 .an-meta",
+      "pass": true,
+      "detail": "图片 1262×1600；信息「1262×1600 · 图片仅在本地浏览器中处理，不会上传到任何服务器。」",
+      "unverified": ""
+    },
+    {
+      "id": "A-20",
+      "name": "分析流程为五步：观察 → 描述 → 识别 → 解释 → 评价",
+      "method": "读取步骤导航文本",
+      "pass": true,
+      "detail": "01 观察 / 02 描述 / 03 识别 / 04 解释 / 05 评价",
+      "unverified": ""
+    },
+    {
+      "id": "A-21",
+      "name": "STEP 03 识别提供结构化选项且每个字段都允许「不确定」",
+      "method": "读取识别步骤的字段列表，统计「不确定」出现次数",
+      "pass": true,
+      "detail": "字段 9 个，「不确定」出现 9 次：景别 远景 全景 中景 近景 特写 大特写 不确定 | 拍摄角度 平拍 俯拍 仰拍 不确定 | 构图方式 三分法 中心对称 对角线引导 框架/前景遮挡 重复与节奏 留白 不确定",
+      "unverified": ""
+    },
+    {
+      "id": "A-22",
+      "name": "五步完成后导航显示完成标记",
+      "method": "统计 .an-nav-ok 数量",
+      "pass": true,
+      "detail": "已完成标记 4 个（识别步以选择字段判定）",
+      "unverified": ""
+    },
+    {
+      "id": "A-23",
+      "name": "构图辅助线可在五档之间循环切换",
+      "method": "连续点击 #anGuide 五次，记录名称与 SVG 图元数量（初始为「无」）",
+      "pass": true,
+      "detail": "三分线(4) → 中心十字(2) → 对角线(2) → 黄金分割(4) → 无(0)",
+      "unverified": ""
+    },
+    {
+      "id": "A-24",
+      "name": "点击可打开大图查看",
+      "method": "点击 #anZoom，检查灯箱是否显示且含图片",
+      "pass": true,
+      "detail": "灯箱已显示；提示「点击图片可在放大与原始大小之间切换；滚动查看局部。」",
+      "unverified": ""
+    },
+    {
+      "id": "A-25",
+      "name": "大图可用 Escape 关闭",
+      "method": "按 Escape 后检查灯箱 hidden 属性",
+      "pass": true,
+      "detail": "hidden=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-26",
+      "name": "分析草稿自动保存到本地",
+      "method": "等待 700ms 后读取 analysis.draft",
+      "pass": true,
+      "detail": "草稿含观察步骤 24 字，步骤索引 2",
+      "unverified": ""
+    },
+    {
+      "id": "A-27",
+      "name": "完成分析后生成完整记录页",
+      "method": "点击完成，读取记录页内容",
+      "pass": true,
+      "detail": "路由 #/analysis/record/an-1798046785483，记录正文 157 字",
+      "unverified": ""
+    },
+    {
+      "id": "A-28",
+      "name": "记录页明确声明系统不自动判断分析正确性",
+      "method": "检查记录页是否含「不会自动评价 / 不代表对你分析的判断」类声明，且不含自动评分声明",
+      "pass": true,
+      "detail": "含免责声明",
+      "unverified": ""
+    },
+    {
+      "id": "A-29",
+      "name": "重新进入分析页时不恢复已完成的草稿图片",
+      "method": "完成记录后回到 #/analysis，检查是否残留旧图片",
+      "pass": true,
+      "detail": "回到上传入口",
+      "unverified": ""
+    },
+    {
+      "id": "A-30",
+      "name": "可从作品赏析载入站内图片进行分析",
+      "method": "访问 #/analysis?work=pepper，检查图片来源",
+      "pass": true,
+      "detail": "src=assets/works/pepper30.jpg，宽 1280；信息「1280×1623 · 图片仅在本地浏览器中处理，不会上传到任何服务器。」",
+      "unverified": ""
+    },
+    {
+      "id": "A-31",
+      "name": "练习中心提供随机练习与六种题型入口",
+      "method": "统计 [data-type] 数量与随机练习按钮",
+      "pass": true,
+      "detail": "题型入口 6 个，随机练习按钮 有",
+      "unverified": ""
+    },
+    {
+      "id": "A-32",
+      "name": "原始 47 道题完整保留且无重复 ID",
+      "method": "读取 PLL.QUESTIONS，校验 Q01–Q47 是否齐全、ID 是否重复",
+      "pass": true,
+      "detail": "原题 47 道，缺失 无，重复 无；总题量 161",
+      "unverified": ""
+    },
+    {
+      "id": "A-33",
+      "name": "题库保留 VERIFIED / REVIEW / CORRECTED 状态",
+      "method": "统计各 status 数量",
+      "pass": true,
+      "detail": "VERIFIED 154 / REVIEW 3 / CORRECTED 4",
+      "unverified": ""
+    },
+    {
+      "id": "A-34",
+      "name": "六种题型均有题目",
+      "method": "统计各 type 数量",
+      "pass": true,
+      "detail": "truefalse 44 / single 72 / multiple 16 / definition 4 / short 14 / case 11",
+      "unverified": ""
+    },
+    {
+      "id": "A-35",
+      "name": "PH-10 与 PH-12 题量已补充",
+      "method": "统计 PH-10 / PH-12 章节题量",
+      "pass": true,
+      "detail": "PH-10 15 题，PH-12 16 题；题量最少的章节：PH-07 6、PH-11 10、PH-02 11",
+      "unverified": ""
+    },
+    {
+      "id": "A-36",
+      "name": "客观题提交后答案锁定，不能重复提交",
+      "method": "选 A → 提交 → 检查选项是否全部禁用、提交按钮是否不可用",
+      "pass": true,
+      "detail": "选项 4 个，提交后全部 disabled=true，提交按钮不可用=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-37",
+      "name": "锁定后再次点击选项不会产生新记录",
+      "method": "提交后强制点击另一个选项，检查 practice.attempts 是否只增加一次",
+      "pass": true,
+      "detail": "attempts 记录 1 条",
+      "unverified": ""
+    },
+    {
+      "id": "A-38",
+      "name": "主观题不显示关键词命中提示",
+      "method": "检查主观题页是否存在 .coverage / .hit 元素",
+      "pass": true,
+      "detail": "答题框 有，关键词命中元素 0 个",
+      "unverified": ""
+    },
+    {
+      "id": "A-39",
+      "name": "输入答案过程中不出现命中勾选",
+      "method": "填写主观题答案后检查是否出现命中标记",
+      "pass": true,
+      "detail": "命中元素 0 个",
+      "unverified": ""
+    },
+    {
+      "id": "A-40",
+      "name": "主观题提交后给出参考答案与可勾选自评量表，不产生机器分数",
+      "method": "提交后读取量表行、自评按钮与页面是否出现「得分：数字」",
+      "pass": true,
+      "detail": "量表 4 项：知识准确性 4 分 档位折算关系无错误 达成 | 内容完整性 3 分 三个参数的副作用都提到 达成 | 逻辑结构 2 分 先讲折算再讲差异，层次清楚 达成；无机器得分=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-41",
+      "name": "自评结果可保存到学习记录",
+      "method": "勾选一项后点击 #recordSelf，读取 practice.selfAssess 长度",
+      "pass": true,
+      "detail": "自评记录 1 条",
+      "unverified": ""
+    },
+    {
+      "id": "A-42",
+      "name": "跳过题目被记录且计入分母处理",
+      "method": "点击 #skipBtn 后检查是否进入结果页",
+      "pass": true,
+      "detail": "跳过后进入结果页=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-43",
+      "name": "涉及图片的案例题提供真实可见图片",
+      "method": "进入 EX-C03，检查 .q-fig img 是否加载成功",
+      "pass": true,
+      "detail": "图片 assets/works/pepper30.jpg（宽 1280）；说明「Edward Weston, Pepper No. 30, 1930」",
+      "unverified": ""
+    },
+    {
+      "id": "A-44",
+      "name": "练习历史记录题目清单与自评",
+      "method": "读取历史页，检查是否包含题号与自评信息",
+      "pass": true,
+      "detail": "历史条目 4 个，含题号=true，含自评=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-45",
+      "name": "作品赏析按有图 / 无图分组，共八件",
+      "method": "统计作品数、分组数、有图与无图数量",
+      "pass": true,
+      "detail": "作品 8 件：有图 4 / 无图 4",
+      "unverified": ""
+    },
+    {
+      "id": "A-46",
+      "name": "所有嵌入图片均真实加载成功",
+      "method": "滚动到底后逐张检查 naturalWidth",
+      "pass": true,
+      "detail": "pepper30.jpg 1280px；migrant-mother.jpg 960px；steerage.jpg 1280px；powerhouse.jpg 1280px",
+      "unverified": ""
+    },
+    {
+      "id": "A-47",
+      "name": "无图作品明确标注「图片未嵌入」并说明文字来自文献",
+      "method": "读取 .work-noimg 数量与分组说明",
+      "pass": true,
+      "detail": "无图说明块 4 个；分组说明：「这些作品没有嵌入图片，页面只提供创作背景、摄影语言与艺术价值的文献性介绍，不描述具体画面细节，避免把文献记述当作对原作的…」",
+      "unverified": ""
+    },
+    {
+      "id": "A-48",
+      "name": "有图作品标「画面分析」，无图作品标「画面记述（据文献）」",
+      "method": "逐件读取作品内「画面…」标签与是否有图",
+      "pass": true,
+      "detail": "pepper：有图 / 画面分析；migrant-mother：有图 / 画面分析；steerage：有图 / 画面分析；powerhouse：有图 / 画面分析；moonrise：无图 / 画面记述（据文献）；saint-lazare：无图 / 画面记述（据文献）；cunningham：无图 / 画面记述（据文献）；violon：无图 / 画面记述（据文献）",
+      "unverified": ""
+    },
+    {
+      "id": "A-49",
+      "name": "作品深链接滚动到指定作品",
+      "method": "访问 #/works/steerage，检查滚动位置与目标元素",
+      "pass": true,
+      "detail": "目标存在，scrollY=3489",
+      "unverified": ""
+    },
+    {
+      "id": "A-50",
+      "name": "有图作品提供「用这张作品练习图片分析」入口",
+      "method": "读取 #steerage 内的分析入口链接",
+      "pass": true,
+      "detail": "链接 #/analysis?work=steerage",
+      "unverified": ""
+    },
+    {
+      "id": "A-51",
+      "name": "旧 #/gallery 路由仍能打开作品赏析",
+      "method": "访问 #/gallery，检查渲染内容与作品数量",
+      "pass": true,
+      "detail": "地址保持 #/gallery，标题「作品赏析」，渲染作品 8 件",
+      "unverified": ""
+    },
+    {
+      "id": "A-52",
+      "name": "About 含完整中英文教育声明",
+      "method": "读取 About 文本，检查中英文声明",
+      "pass": true,
+      "detail": "中文声明=true，英文声明=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-53",
+      "name": "About 保留 YHMX 参考说明与 Ebi 署名",
+      "method": "检查两个 YHMX 链接与 Ebi 署名",
+      "pass": true,
+      "detail": "YHMX 链接=true，Ebi 署名=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-54",
+      "name": "About 区分代码许可与视觉素材 / 文档许可",
+      "method": "检查是否出现「代码许可」与「视觉素材」区分说明",
+      "pass": true,
+      "detail": "许可区分说明=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-55",
+      "name": "存储可用且为 localStorage",
+      "method": "读取 PLL.store.state()",
+      "pass": true,
+      "detail": "state=localStorage，notice=null",
+      "unverified": ""
+    },
+    {
+      "id": "A-56",
+      "name": "v1 数据自动迁移到 v3 且不丢字段",
+      "method": "预置 version:1 的 localStorage 后加载页面，检查迁移结果",
+      "pass": true,
+      "detail": "notice=migrated，version=3，章节 PH-01，实验 exposure，labs.records 1 条，attempts 1 条",
+      "unverified": ""
+    },
+    {
+      "id": "A-57",
+      "name": "未知版本不静默覆盖：原文备份并给出提示",
+      "method": "预置 version:99 的 localStorage 后加载，检查备份键与当前数据",
+      "pass": true,
+      "detail": "notice=unknown，备份 1 份（原 version=99），当前数据不含未知字段=true",
+      "unverified": ""
+    },
+    {
+      "id": "A-58",
+      "name": "未知版本时页面给出可见提示",
+      "method": "读取 #toast 文本与是否处于显示状态",
+      "pass": true,
+      "detail": "提示「检测到无法识别的本地记录版本。原始数据已另存备份，未被覆盖；本次使用默认设置。」",
+      "unverified": ""
+    },
+    {
+      "id": "A-59",
+      "name": "损坏数据被备份且应用以默认值正常启动",
+      "method": "预置非法 JSON 后加载，检查备份与运行状态",
+      "pass": true,
+      "detail": "notice=corrupt，备份 1 份，默认 version=3，页面错误 0 条",
+      "unverified": ""
+    },
+    {
+      "id": "A-60",
+      "name": "脏数据类型被拒绝，合法字段仍保留",
+      "method": "预置 text 为字符串、practice.attempts 为字符串，检查合并结果与页面是否报错",
+      "pass": true,
+      "detail": "text 类型=object，attempts 为数组=true，labs.completed 保留 1 项，页面错误 0 条",
+      "unverified": ""
+    }
+  ]
+}

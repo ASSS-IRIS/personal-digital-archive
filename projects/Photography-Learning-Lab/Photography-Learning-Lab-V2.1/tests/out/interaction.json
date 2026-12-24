@@ -1,0 +1,103 @@
+{
+  "pass": 12,
+  "total": 12,
+  "pageErrors": [],
+  "results": [
+    {
+      "id": "C-01",
+      "name": "七个视口 × 全部页面均无横向溢出",
+      "method": "在 360/375/390/430（移动）与 1280/1440/1920（桌面）下逐页比较 scrollWidth 与 clientWidth；考试答题页、提交前检查与成绩报告用应用自身接口生成真实试卷后测量",
+      "pass": true,
+      "detail": "共检查 154 个「视口 × 页面」组合，全部无溢出",
+      "unverified": ""
+    },
+    {
+      "id": "C-02",
+      "name": "移动端滚到底时底部导航不遮挡页脚内容",
+      "method": "390px 视口逐页反复滚到底直到页面高度稳定，比较页脚最后一行底部与底部导航顶部位置",
+      "pass": true,
+      "detail": "十一页全部滚到底且无遮挡；页脚底边高出导航顶部 34px（首页）",
+      "unverified": ""
+    },
+    {
+      "id": "C-03",
+      "name": "移动端点选相机部件后部件说明滚入可见区域",
+      "method": "390px 视口滚到顶部后点选「闪光灯」，等待滚动完成，检查部件面板可见高度",
+      "pass": true,
+      "detail": "面板标题「闪光灯」，可见高度 349px（面板 top=76，导航 top=720）",
+      "unverified": ""
+    },
+    {
+      "id": "C-04",
+      "name": "移动端可打开全屏大图并滚动查看局部",
+      "method": "390px 视口上传图片后点击「局部放大」，检查灯箱尺寸与图片宽度",
+      "pass": true,
+      "detail": "灯箱 390×780（视口 390×780），图片宽 358px，可滚动=true",
+      "unverified": ""
+    },
+    {
+      "id": "C-05",
+      "name": "移动端可点击目标高度不小于 40px",
+      "method": "390px 触控视口下测量按钮、选项、导航、部件条等元素的渲染高度",
+      "pass": true,
+      "detail": "pointer:coarse=true；测量 12 个元素，低于 40px 的 0 个",
+      "unverified": ""
+    },
+    {
+      "id": "C-06",
+      "name": "卡片类容器圆角不超过 20px",
+      "method": "遍历首页所有元素，统计卡片类选择器的最大 border-radius",
+      "pass": true,
+      "detail": "卡片最大圆角 0px（首页没有卡片类容器）；全页最大圆角 6px（edu-badge，按钮与胶囊标签使用 --r-pill）",
+      "unverified": ""
+    },
+    {
+      "id": "C-07",
+      "name": "阴影只用于需要浮起语义的对象",
+      "method": "统计首页使用 box-shadow 的元素数量占全部元素的比例",
+      "pass": true,
+      "detail": "共 241 个元素，使用阴影 0 个（0.0%）",
+      "unverified": ""
+    },
+    {
+      "id": "C-08",
+      "name": "无全局错峰上浮动画",
+      "method": "读取首页全部 animation 的名称、时长、延迟与 keyframes 定义，检查是否存在多个不同延迟或含位移的入场动画",
+      "pass": true,
+      "detail": "首页运行动画 1 个：page-in 0.14s（page home-page）；不同延迟数 1，含位移的 0 个",
+      "unverified": "保留的 page-in 为 140ms 整体淡入，不含位移与错峰；是否需要完全移除属于设计取舍，未在本项中断言。"
+    },
+    {
+      "id": "C-09",
+      "name": "已确认的色彩方案未被改动",
+      "method": "读取 CSS 变量 --paper / --yellow / --ink",
+      "pass": true,
+      "detail": "--paper=#f5f5f3，--yellow=#ffef00，--ink=#171819，--r-lg=20px",
+      "unverified": ""
+    },
+    {
+      "id": "C-10",
+      "name": "不同页面使用不同布局结构",
+      "method": "读取六个页面顶层容器类名序列，比较是否互不相同",
+      "pass": true,
+      "detail": "首页：hero>home-start>home-path>home-modules ｜ 章节：lab-top>page-head>ch-layout ｜ 实验：lab-top>page-head>lab-bench>lab-read>lab-scope ｜ 相机：lab-top>page-head>cam-layout>cam-iso>lab-scope ｜ 答题：q-top>q-title>q-card> ｜ 作品：page-head>works-jump>works-legend>works-group>",
+      "unverified": ""
+    },
+    {
+      "id": "C-11",
+      "name": "系统开启「减少动态效果」时动画与过渡时长被压到不可见",
+      "method": "以 reducedMotion:reduce 启动浏览器，读取所有 animation-duration 与 transition-duration",
+      "pass": true,
+      "detail": "prefers-reduced-motion=true；最长动画时长 0.01ms，最长过渡时长 0.01ms（CSS 兜底规则为 .01ms）",
+      "unverified": ""
+    },
+    {
+      "id": "C-12",
+      "name": "导出桌面与移动端截图供人工复核",
+      "method": "在 1440 与 390 两个视口逐页截图",
+      "pass": true,
+      "detail": "共 38 张，存于 tests/out/shots/（desktop 19 / mobile 19）",
+      "unverified": "配色对比度、字体层级、间距节奏等纯审美判断无法自动断言，需人工查看截图。"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "pass": 16,
+  "total": 16,
+  "results": [
+    {
+      "id": "D-01",
+      "name": "CSS 中没有确认未使用的类",
+      "method": "提取三个 CSS 文件中的类名，用词边界在全部 JS、HTML 与 3D 源码中搜索",
+      "pass": true,
+      "detail": "共 406 个类名，全部在源码中有引用",
+      "unverified": "动态拼接的类名若完全不出现在任何字符串中，静态扫描无法发现；差集为空不代表绝对没有死类。"
+    },
+    {
+      "id": "D-02",
+      "name": "图标库中没有未使用的图标",
+      "method": "提取 icons.js 中定义的图标名，与 PLL.icon(\"…\") 的直接调用及配置项 icon:\"…\" 求差集",
+      "pass": true,
+      "detail": "共 13 个图标，全部被调用：home, camera, book, eye, quiz, image, info, menu, close, check, cross, search, grid",
+      "unverified": ""
+    },
+    {
+      "id": "D-03",
+      "name": "3D 源码与打包产物保持一致",
+      "method": "比较 src/camera3d.js 是否可被 esbuild 重新打包为 js/camera3d.js（此处仅核对源码存在且导出契约一致）",
+      "pass": true,
+      "detail": "src/camera3d.js 21.8 KB；js/camera3d.js 579.1 KB",
+      "unverified": "未在本项中重新执行打包比对；修改 src 后需重新打包。"
+    },
+    {
+      "id": "D-04",
+      "name": "源码中没有遗留的笔误、死分支与待办标记",
+      "method": "扫描全部 JS 是否包含 `$$=$$`、`if(false)`、`TODO` / `FIXME` / `XXX`",
+      "pass": true,
+      "detail": "未发现",
+      "unverified": ""
+    },
+    {
+      "id": "D-05",
+      "name": "首屏脚本体积在 V1.2 预算内，大型资源按需加载",
+      "method": "统计 index.html 同步加载的 JS / CSS 总体积与 3D 包体积",
+      "pass": true,
+      "detail": "首屏同步加载 515 KB（不含 3D，预算 520 KB）；3D 包 579 KB 按需加载；作品图片 1583 KB",
+      "unverified": "预算较 V1.1 上调，原因是 V1.2 的题库与考试数据必须同步加载；详见 KNOWN-ISSUES。"
+    },
+    {
+      "id": "D-06",
+      "name": "数据文件交叉引用全部有效",
+      "method": "加载全部数据文件，检查题目/阶段引用的章节与实验是否存在、图片文件是否存在",
+      "pass": true,
+      "detail": "题库 161 题、知识 12 章、实验 7 个、作品 8 件、阶段 5 个、分析步骤 5 步，引用全部有效",
+      "unverified": ""
+    },
+    {
+      "id": "D-07",
+      "name": "图片分析为五步且顺序正确",
+      "method": "读取 PLL.ANALYSIS_STEPS 的 id 序列",
+      "pass": true,
+      "detail": "步骤序列：observe → describe → identify → explain → evaluate",
+      "unverified": ""
+    },
+    {
+      "id": "D-08",
+      "name": "不依赖任何外部资源，可完全离线运行",
+      "method": "拦截全部非本地请求，依次访问七个页面，记录被拦截的外部 URL 数量与页面错误",
+      "pass": true,
+      "detail": "七个页面共发起 0 个外部请求，页面错误 0 条",
+      "unverified": ""
+    },
+    {
+      "id": "D-09",
+      "name": "直接双击打开（file://）可完整运行",
+      "method": "用 file:// 协议打开 index.html，依次访问首页、作品页、相机页",
+      "pass": true,
+      "detail": "协议 file:；首页阶段 5 个，作品 8 件，3D 已渲染，存储 localStorage，错误 0 条",
+      "unverified": ""
+    },
+    {
+      "id": "D-10",
+      "name": "高频写入被节流，400ms 后统一落盘",
+      "method": "连续调用 PLL.store.set 20 次，立即读 localStorage 应未变化，700ms 后应已写入",
+      "pass": true,
+      "detail": "连续 20 次写入后立即读取：尚未落盘；700ms 后：已落盘，值为 part19",
+      "unverified": ""
+    },
+    {
+      "id": "D-11",
+      "name": "实验页不再写入从不读取的 labs.records",
+      "method": "操作滑块并标记完成后读取 labs.records 长度，并扫描 js/labs.js 是否仍有写入代码",
+      "pass": true,
+      "detail": "操作后 labs.records 长度 0；源码中无写入调用",
+      "unverified": ""
+    },
+    {
+      "id": "D-12",
+      "name": "所有可见按钮点击后都有实际响应",
+      "method": "遍历十二个页面的全部可见按钮，每个都在干净状态下单独点击，比较点击前后的 DOM、路由、本地存储、提示与文件选择器",
+      "pass": true,
+      "detail": "共检查 65 个按钮，全部有响应；另有 1 个已激活选项（aria-pressed=\"true\"）点击后无变化，符合预期",
+      "unverified": "「无响应」可能是变化发生在下一步操作中（如需要先选择图片才能清除），需人工复核。"
+    },
+    {
+      "id": "D-13",
+      "name": "按钮都有可读文本或 aria-label",
+      "method": "统计既无文本也无 id / aria-label 的按钮",
+      "pass": true,
+      "detail": "全部 65 个按钮都有文本或标签",
+      "unverified": ""
+    },
+    {
+      "id": "D-14",
+      "name": "全流程无控制台错误与资源加载失败",
+      "method": "汇总离线、file://、节流、按钮遍历四轮测试收集到的 pageerror / console.error / 资源失败",
+      "pass": true,
+      "detail": "四轮共 0 条错误",
+      "unverified": ""
+    },
+    {
+      "id": "D-15",
+      "name": "交付目录包含运行所需的全部核心文件",
+      "method": "检查核心文件清单是否存在",
+      "pass": true,
+      "detail": "核心文件 17 个全部存在",
+      "unverified": ""
+    },
+    {
+      "id": "D-16",
+      "name": "挂到子目录（/pll/）下仍可完整运行",
+      "method": "启动带 /pll/ 前缀的静态服务器，依次访问六个页面，检查标题、样式是否生效、图片是否加载、3D 包是否以相对路径从子目录加载",
+      "pass": true,
+      "detail": "六个页面标题均正常、样式已生效；作品页已加载图片 2 张（其余为懒加载，未进入视口）；3D 包路径 http://127.0.0.1:12992/pll/js/camera3d.js；页面错误 0 条",
+      "unverified": "只验证了 /pll/ 一级子目录；更深层级或带查询串的挂载方式未验证。"
+    }
+  ],
+  "buttons": 65,
+  "inert": 0
+}

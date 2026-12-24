@@ -1,0 +1,47 @@
+{
+  "suites": [
+    {
+      "label": "A 功能测试",
+      "file": "functional.cjs",
+      "pass": 62,
+      "total": 62,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "label": "B 教学正确性测试",
+      "file": "teaching.cjs",
+      "pass": 36,
+      "total": 36,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "label": "C 交互与视觉测试",
+      "file": "interaction.cjs",
+      "pass": 12,
+      "total": 12,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "label": "D 工程测试",
+      "file": "engineering.cjs",
+      "pass": 16,
+      "total": 16,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "label": "E V1.2 冒烟测试",
+      "file": "v12-smoke.cjs",
+      "pass": 41,
+      "total": 41,
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "pass": 167,
+  "total": 167,
+  "allPass": true
+}

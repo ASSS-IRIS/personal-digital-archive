@@ -1,0 +1,61 @@
+/* Photography Learning Lab · V2.1 响应式与触控适配 */
+@media(max-width:400px){
+  .brand-text b{font-size:13px}
+  .brand-text small{font-size:9.5px}
+  .page-head h1{font-size:26px}
+  .hero h1{font-size:30px}
+  .q-text{font-size:16.5px}
+  .panel,.part-panel,.cam-params,.lab-panel,.q-card,.feedback{padding:18px}
+  .work{padding:var(--s5) 0}
+  .type-list{grid-template-columns:1fr}
+  .stat-row{gap:var(--s4) var(--s5)}
+  .an-nav-zh{font-size:12px}
+  .an-howlist li{grid-template-columns:1fr;gap:4px}}
+
+
+@media(min-width:401px) and (max-width:760px){
+  .type-list{grid-template-columns:repeat(2,1fr)}}
+
+
+@media(min-width:761px) and (max-width:1000px){
+  .cam-layout,.lab-bench,.an-layout{grid-template-columns:1fr}
+  .cam-stage,.lab-stage,.an-view{position:static}
+  .cam3d{height:min(54vh,420px)}
+  .ch-layout{grid-template-columns:1fr}
+  .ch-toc{position:static}}
+
+
+@media(pointer:coarse){
+  .chip{min-height:42px}
+  .ko-chip,.cl-kp{min-height:42px}
+  .btn{min-height:48px}
+  .opt{min-height:56px}
+  .tabbar a{min-height:48px}
+  .cam-parts button{min-height:46px}
+  .an-opts button{min-height:44px}
+  .hot{width:34px;height:34px;margin:-17px 0 0 -17px}
+  .mode-row button{min-height:48px}}
+
+
+@media(max-height:470px) and (orientation:landscape){
+  :root{--tab:58px}
+  .hero{padding-top:var(--s4)}
+  .tabbar{height:calc(52px + env(safe-area-inset-bottom))}
+  .an-lightbox .an-lb-tip{display:none}}
+
+
+@media(prefers-contrast:more){
+  :root{--paper-2:#dedbd3;--ink-2:#2c2f32;--muted:#4a4d50}
+  .q-card,.feedback,.vis-track,.an-drop{box-shadow:0 0 0 2px var(--ink)}}
+
+
+.panel,.part-panel,.cam-params,.lab-panel,.q-card,.feedback,.work,.ch-body,.an-steps{overflow-wrap:anywhere}
+.mono,.ro-line b,.an-meta{overflow-wrap:anywhere}
+
+
+#main,.site-foot,.topbar{min-width:0}
+table{max-width:100%}
+
+
+@supports(padding-top:env(safe-area-inset-top)){
+  .topbar{padding-top:env(safe-area-inset-top);height:calc(var(--top) + env(safe-area-inset-top))}}
